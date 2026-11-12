@@ -1,0 +1,16 @@
+{
+  "browser": "Chromium headless",
+  "checks": [
+    "browser_registration",
+    "cookie_api_csrf_and_admin_isolation",
+    "catalog_detail_cover_fallback",
+    "real_python_result_explanation_compare_three",
+    "weight_change_new_result_history",
+    "admin_edit_old_snapshot_unchanged_ownership",
+    "browser_logout_and_no_credentials_in_server_logs"
+  ],
+  "passed": 7,
+  "failed": 0,
+  "skipped": 0,
+  "mobileWidth": 390
+}

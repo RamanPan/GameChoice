@@ -1,0 +1,23 @@
+{
+  "candidates": 200,
+  "activeGoals": 8,
+  "warmupRuns": 1,
+  "measuredRuns": 5,
+  "javaVersion": "21.0.10",
+  "availableProcessors": 16,
+  "pythonExecutable": "C:\\Python314\\python.exe",
+  "elapsedMs": [
+    632.4925,
+    635.6767,
+    1075.5675,
+    718.8847,
+    522.8629
+  ],
+  "preparedStatements": [
+    211,
+    211,
+    211,
+    211,
+    211
+  ]
+}
