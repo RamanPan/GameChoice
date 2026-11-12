@@ -1,0 +1,47 @@
+spring:
+  application:
+    name: game-selector
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  liquibase:
+    enabled: true
+    change-log: classpath:db/changelog/db.changelog-master.yml
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+      fail-on-numbers-for-enums: true
+
+server:
+  servlet:
+    session:
+      cookie:
+        http-only: true
+        same-site: lax
+        secure: ${JWT_COOKIE_SECURE:true}
+  error:
+    include-message: never
+    include-stacktrace: never
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:}
+    ttl: ${JWT_TTL:15m}
+    issuer: game-selector
+    audience: game-selector
+    cookie-name: game_selector_token
+    cookie-secure: ${JWT_COOKIE_SECURE:true}
+    cookie-domain: ${JWT_COOKIE_DOMAIN:}
+  python:
+    executable: ${PYTHON_EXECUTABLE:python3}
+    script: ${PYTHON_SCRIPT:python/selection_engine.py}
+    timeout: ${PYTHON_TIMEOUT:5s}
+    max-stdin-bytes: ${PYTHON_MAX_STDIN_BYTES:1048576}
+    max-stdout-bytes: ${PYTHON_MAX_STDOUT_BYTES:4194304}
+    max-stderr-bytes: ${PYTHON_MAX_STDERR_BYTES:8192}
+    max-processes: ${PYTHON_MAX_PROCESSES:2}

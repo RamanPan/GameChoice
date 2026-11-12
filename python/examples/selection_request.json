@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "70000000-0000-4000-8000-000000000007",
+  "criterionGoals": [
+    {
+      "code": "PRICE_RUB",
+      "goalType": "UPPER",
+      "target": 1000,
+      "weight": 1,
+      "scale": 1000
+    },
+    {
+      "code": "PLAYER_RATING",
+      "goalType": "LOWER",
+      "target": 80,
+      "weight": 1,
+      "scale": 100
+    },
+    {
+      "code": "CRITIC_RATING",
+      "goalType": "LOWER",
+      "target": 80,
+      "weight": 1,
+      "scale": 100
+    },
+    {
+      "code": "MAIN_STORY_HOURS",
+      "goalType": "RANGE",
+      "min": 10,
+      "max": 20,
+      "weight": 1,
+      "scale": 10
+    },
+    {
+      "code": "GENRE_MATCH",
+      "goalType": "LOWER",
+      "target": 80,
+      "weight": 1,
+      "scale": 100
+    },
+    {
+      "code": "DIFFICULTY",
+      "goalType": "EXACT",
+      "target": 3,
+      "weight": 1,
+      "scale": 4
+    },
+    {
+      "code": "RELEASE_YEAR",
+      "goalType": "LOWER",
+      "target": 2020,
+      "weight": 1,
+      "scale": 10
+    },
+    {
+      "code": "DISK_GB",
+      "goalType": "UPPER",
+      "target": 100,
+      "weight": 1,
+      "scale": 100
+    }
+  ],
+  "candidates": [
+    {
+      "gameId": 101,
+      "values": {
+        "PRICE_RUB": 1500,
+        "PLAYER_RATING": 30,
+        "CRITIC_RATING": 80,
+        "MAIN_STORY_HOURS": 15,
+        "GENRE_MATCH": 80,
+        "DIFFICULTY": 3,
+        "RELEASE_YEAR": 2020,
+        "DISK_GB": 100
+      }
+    },
+    {
+      "gameId": 102,
+      "values": {
+        "PRICE_RUB": 1000,
+        "PLAYER_RATING": 80,
+        "CRITIC_RATING": 17.5,
+        "MAIN_STORY_HOURS": 15,
+        "GENRE_MATCH": 80,
+        "DIFFICULTY": 3,
+        "RELEASE_YEAR": 2020,
+        "DISK_GB": 100
+      }
+    },
+    {
+      "gameId": 103,
+      "values": {
+        "PRICE_RUB": 1500,
+        "PLAYER_RATING": 55,
+        "CRITIC_RATING": 80,
+        "MAIN_STORY_HOURS": 15,
+        "GENRE_MATCH": 80,
+        "DIFFICULTY": 3,
+        "RELEASE_YEAR": 2020,
+        "DISK_GB": 100
+      }
+    }
+  ],
+  "excludedCount": 2
+}

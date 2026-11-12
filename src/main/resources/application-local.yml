@@ -1,0 +1,18 @@
+spring:
+  config:
+    import: optional:file:.env[.properties]
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:${POSTGRES_PORT:5432}/${POSTGRES_DB:game_selector}}
+    username: ${DB_USERNAME:${POSTGRES_USER:game_selector}}
+    password: ${DB_PASSWORD:${POSTGRES_PASSWORD}}
+  thymeleaf:
+    cache: false
+
+app:
+  jwt:
+    cookie-secure: ${JWT_COOKIE_SECURE:false}
+server:
+  servlet:
+    session:
+      cookie:
+        secure: ${JWT_COOKIE_SECURE:false}

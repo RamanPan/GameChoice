@@ -1,0 +1,10 @@
+# Explicit web-context-only profile. Does not verify PostgreSQL, JPA or Liquibase.
+# Retained only for ApplicationSmokeTest; PostgreSQL tests use their own profile.
+spring:
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration
+      - org.springframework.boot.autoconfigure.orm.jpa.HibernateJpaAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.jpa.JpaRepositoriesAutoConfiguration
+  liquibase:
+    enabled: false

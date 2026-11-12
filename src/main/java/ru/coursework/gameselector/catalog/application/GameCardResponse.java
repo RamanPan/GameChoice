@@ -1,0 +1,11 @@
+package ru.coursework.gameselector.catalog.application;
+
+import java.math.BigDecimal;
+import java.time.Instant;
+import java.util.List;
+import com.fasterxml.jackson.annotation.JsonProperty;
+
+public record GameCardResponse(Long id, String title, String coverUrl, int releaseYear, BigDecimal priceRub,
+        List<GenreResponse> genres, Integer playerRating, Integer criticRating, List<String> platforms,
+        @JsonProperty("is_demo") boolean demo, String dataSource, Instant dataUpdatedAt) {
+}

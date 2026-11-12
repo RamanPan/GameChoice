@@ -1,0 +1,3 @@
+<!DOCTYPE html><html lang="ru" xmlns:th="http://www.thymeleaf.org"><body>
+<div th:fragment="error(field)" th:id="${field+'-error'}" class="invalid-feedback d-block"><span th:if="${#fields.hasErrors(field)}" role="alert" th:errors="*{__${field}__}"></span></div>
+<div th:fragment="summary" th:if="${#fields.hasAnyErrors()}" class="alert alert-danger" role="alert">Проверьте отмеченные поля.<ul th:if="${#fields.hasGlobalErrors()}"><li th:each="error:${#fields.globalErrors()}" th:text="${error}"></li></ul></div></body></html>
