@@ -96,12 +96,12 @@ class PostgresPersistenceTest {
         assertThat(tables).contains("users", "roles", "user_roles", "user_profiles", "games", "genres",
                 "game_genres", "game_languages", "game_platforms", "game_modes", "profile_preferred_genres",
                 "selection_scenarios", "scenario_criteria", "selection_results", "result_items");
-        assertThat(jdbc.queryForObject("select count(*) from databasechangelog", Integer.class)).isEqualTo(6);
+        assertThat(jdbc.queryForObject("select count(*) from databasechangelog", Integer.class)).isEqualTo(7);
         SpringLiquibase secondLoad = new SpringLiquibase();
         secondLoad.setDataSource(dataSource);
         secondLoad.setChangeLog("classpath:db/changelog/db.changelog-master.yml");
         secondLoad.afterPropertiesSet();
-        assertThat(jdbc.queryForObject("select count(*) from databasechangelog", Integer.class)).isEqualTo(6);
+        assertThat(jdbc.queryForObject("select count(*) from databasechangelog", Integer.class)).isEqualTo(7);
         assertThat(roles.findAll()).extracting(role -> role.getCode()).containsExactlyInAnyOrder(RoleCode.USER, RoleCode.ADMIN);
         assertThat(jdbc.queryForObject("select count(*) from games", Integer.class)).isZero();
     }

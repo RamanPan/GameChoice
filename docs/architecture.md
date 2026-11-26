@@ -79,9 +79,11 @@ Python рассчитывает отклонения, z, сумму и ранж�
 Запись результата и его элементов — короткая транзакция после успешной
 валидации ответа. Не держать транзакцию/соединение БД во время Python-процесса.
 Снимок хранит цели, веса, масштабы, фильтры, значимые характеристики и версию
-алгоритма для воспроизводимости. Возможны локальные Spring-события
-`SelectionCalculated` и `CatalogGameUpdated` после фиксации транзакции;
-на этапе 1 событий нет.
+алгоритма для воспроизводимости. Локальные Spring-события `SelectionCalculated`
+и `CatalogGameUpdated` публикуются внутри транзакций записи, обработчики
+`@TransactionalEventListener` логируют только после commit. Rollback не
+порождает запись об успешной операции. В логах только result/game ID,
+status/count/operation, без owner/email/целей/паролей/JWT. Внешний брокер не нужен.
 
 ## Python и JSON
 
@@ -180,7 +182,7 @@ logout/бизнес-маршруты требуют JWT-cookie и CSRF для и
 | `GET /games`, `/games/{id}` | Каталог и карточка |
 | `GET /scenarios`, `/scenarios/new`, `/scenarios/{id}/edit` | Сценарии владельца |
 | `POST /scenarios`, `/scenarios/{id}`, `/scenarios/{id}/delete`, `/scenarios/{id}/copy` | Формы владельца с CSRF |
-| `POST /selections`, `GET /selections`, `/selections/{id}` | Расчёт/история/результат владельца |
+| `POST /scenarios/{id}/run`, `GET /selections`, `/selections/{id}` | Расчёт/история/результат владельца |
 | `GET /selections/{id}/compare` | Сравнение минимум трёх игр из собственного результата |
 | `GET /admin/games`, `/admin/games/new`, `/admin/games/{id}/edit`, `/admin/genres` | ADMIN формы |
 | `POST /admin/games`, `/admin/games/{id}`, `/admin/games/{id}/delete`, `/admin/genres`, `/admin/genres/{id}`, `/admin/genres/{id}/delete` | ADMIN изменения с CSRF |

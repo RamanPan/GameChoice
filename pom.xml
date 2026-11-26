@@ -84,6 +84,12 @@
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-maven-plugin</artifactId>
         <version>3.5.16</version>
+        <configuration>
+          <profiles>
+            <profile>local</profile>
+            <profile>demo</profile>
+          </profiles>
+        </configuration>
       </plugin>
     </plugins>
   </build>

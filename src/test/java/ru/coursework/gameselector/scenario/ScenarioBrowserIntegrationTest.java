@@ -243,7 +243,7 @@ class ScenarioBrowserIntegrationTest {
         var edit=form("/scenarios/"+id,8,cookie());edit.with(request->{request.setParameter("rows[0].weight","5");return request;});
         mvc.perform(edit).andExpect(status().is3xxRedirection());
         mvc.perform(get("/scenarios/"+id+"/edit").cookie(cookie())).andExpect(status().isOk())
-                .andExpect(content().string(org.hamcrest.Matchers.containsString("RPG")));
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("Ролевые игры")));
         assertThat(jdbc.queryForObject("select name from scenario_preferred_genres where scenario_id=?",String.class,id)).isEqualTo("RPG");
         mvc.perform(form("/scenarios/"+id,8,cookie())).andExpect(status().isConflict());
     }
@@ -283,14 +283,17 @@ class ScenarioBrowserIntegrationTest {
                 .andExpect(content().string(org.hamcrest.Matchers.containsString("максимальный взвешенный")));
         var ids=games.findAll().stream().map(game->game.getId().toString()).toArray(String[]::new);
         mvc.perform(get(path+"/compare").cookie(cookie()).param("gameIds",ids)).andExpect(status().isOk()).andExpect(view().name("selection/compare"))
-                .andExpect(content().string(org.hamcrest.Matchers.containsString("WINDOWS")))
-                .andExpect(content().string(org.hamcrest.Matchers.containsString("RPG")));
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("PC")))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("Ролевые игры")))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("Русский")));
         mvc.perform(get(path+"/compare").cookie(cookie())).andExpect(status().isBadRequest());
         mvc.perform(get(path+"/compare").cookie(cookie()).param("gameIds",ids[0],ids[1])).andExpect(status().isBadRequest());
         mvc.perform(get(path+"/compare").cookie(cookie()).param("gameIds",ids[0],ids[0],ids[1])).andExpect(status().isBadRequest());
         mvc.perform(get(path+"/compare").cookie(cookie()).param("gameIds",ids[0],ids[1],"999999")).andExpect(status().isBadRequest());
         mvc.perform(get(path+"/compare").cookie(foreign()).param("gameIds",ids)).andExpect(status().isNotFound());
-        mvc.perform(get("/selections").cookie(cookie())).andExpect(status().isOk()).andExpect(content().string(org.hamcrest.Matchers.containsString("Browser scenario")));
+        String history=mvc.perform(get("/selections").cookie(cookie())).andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString();
+        assertThat(history).contains("Browser scenario","text-bg-success","Успешно").doesNotContain("SUCCESS","UTC");
         mvc.perform(get("/selections").cookie(foreign())).andExpect(status().isOk()).andExpect(content().string(org.hamcrest.Matchers.containsString("Пока нет результатов")));
         var changed=games.findAll().getFirst();changed.setTitle("Changed live title");games.saveAndFlush(changed);
         mvc.perform(get(path).cookie(cookie())).andExpect(status().isOk()).andExpect(content().string(org.hamcrest.Matchers.not(org.hamcrest.Matchers.containsString("Changed live title"))));

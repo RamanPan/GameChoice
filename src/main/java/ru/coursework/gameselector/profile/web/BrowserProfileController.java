@@ -23,7 +23,7 @@ public class BrowserProfileController {
         this.profiles=profiles;this.auth=auth;this.references=references;
     }
     @InitBinder("profileForm") void bind(WebDataBinder binder) {
-        binder.setAllowedFields("displayName","preferredGenreIds","preferredLanguages","preferredPlatforms","cpu","gpu","ramGb","diskGb");
+        binder.setAllowedFields("displayName","preferredGenreIds","preferredLanguages","preferredPlatforms");
     }
     @GetMapping("/profile") String get(@AuthenticationPrincipal Jwt jwt,Model model) {
         UUID owner=UUID.fromString(jwt.getSubject());
@@ -37,7 +37,7 @@ public class BrowserProfileController {
         // ExtendedServletRequestDataBinder can also expose request headers as suppressed fields.
         // Reject unexpected form/query parameters, not unrelated browser headers.
         var allowedParameters=java.util.Set.of("displayName","preferredGenreIds","preferredLanguages","preferredPlatforms",
-                "cpu","gpu","ramGb","diskGb","_csrf","_preferredGenreIds","_preferredLanguages","_preferredPlatforms");
+                "_csrf","_preferredGenreIds","_preferredLanguages","_preferredPlatforms");
         if(request.getParameterMap().keySet().stream().anyMatch(field->!allowedParameters.contains(field))){
             errors.reject("unsupported","Недопустимые поля формы.");
         }

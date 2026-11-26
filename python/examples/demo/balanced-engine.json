@@ -1,0 +1,404 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "70000000-0000-4000-8000-000000000007",
+  "criterionGoals": [
+    {
+      "code": "PRICE_RUB",
+      "goalType": "UPPER",
+      "target": 1000,
+      "weight": 1,
+      "scale": 1000
+    },
+    {
+      "code": "PLAYER_RATING",
+      "goalType": "LOWER",
+      "target": 80,
+      "weight": 1,
+      "scale": 100
+    },
+    {
+      "code": "CRITIC_RATING",
+      "goalType": "LOWER",
+      "target": 80,
+      "weight": 1,
+      "scale": 100
+    },
+    {
+      "code": "MAIN_STORY_HOURS",
+      "goalType": "RANGE",
+      "min": 20,
+      "max": 60,
+      "weight": 1,
+      "scale": 40
+    },
+    {
+      "code": "GENRE_MATCH",
+      "goalType": "LOWER",
+      "target": 100,
+      "weight": 1,
+      "scale": 100
+    },
+    {
+      "code": "DIFFICULTY",
+      "goalType": "EXACT",
+      "target": 3,
+      "weight": 1,
+      "scale": 4
+    },
+    {
+      "code": "RELEASE_YEAR",
+      "goalType": "LOWER",
+      "target": 2020,
+      "weight": 1,
+      "scale": 10
+    },
+    {
+      "code": "DISK_GB",
+      "goalType": "UPPER",
+      "target": 50,
+      "weight": 1,
+      "scale": 50
+    }
+  ],
+  "candidates": [
+    {
+      "gameId": 900001,
+      "values": {
+        "PRICE_RUB": 1000,
+        "PLAYER_RATING": 98,
+        "CRITIC_RATING": 95,
+        "MAIN_STORY_HOURS": 8,
+        "GENRE_MATCH": 100,
+        "DIFFICULTY": 2,
+        "RELEASE_YEAR": 2011,
+        "DISK_GB": 8
+      }
+    },
+    {
+      "gameId": 900002,
+      "values": {
+        "PRICE_RUB": 1500,
+        "PLAYER_RATING": 98,
+        "CRITIC_RATING": 89,
+        "MAIN_STORY_HOURS": 50,
+        "GENRE_MATCH": 0,
+        "DIFFICULTY": 2,
+        "RELEASE_YEAR": 2016,
+        "DISK_GB": 1
+      }
+    },
+    {
+      "gameId": 900003,
+      "values": {
+        "PRICE_RUB": 2000,
+        "PLAYER_RATING": 96,
+        "CRITIC_RATING": 93,
+        "MAIN_STORY_HOURS": 50,
+        "GENRE_MATCH": 0,
+        "DIFFICULTY": 3,
+        "RELEASE_YEAR": 2015,
+        "DISK_GB": 50
+      }
+    },
+    {
+      "gameId": 900004,
+      "values": {
+        "PRICE_RUB": 1000,
+        "PLAYER_RATING": 97,
+        "CRITIC_RATING": 83,
+        "MAIN_STORY_HOURS": 50,
+        "GENRE_MATCH": 100,
+        "DIFFICULTY": 3,
+        "RELEASE_YEAR": 2011,
+        "DISK_GB": 1
+      }
+    },
+    {
+      "gameId": 900005,
+      "values": {
+        "PRICE_RUB": 1500,
+        "PLAYER_RATING": 97,
+        "CRITIC_RATING": 87,
+        "MAIN_STORY_HOURS": 27,
+        "GENRE_MATCH": 100,
+        "DIFFICULTY": 4,
+        "RELEASE_YEAR": 2017,
+        "DISK_GB": 9
+      }
+    },
+    {
+      "gameId": 900006,
+      "values": {
+        "PRICE_RUB": 1500,
+        "PLAYER_RATING": 97,
+        "CRITIC_RATING": 92,
+        "MAIN_STORY_HOURS": 8,
+        "GENRE_MATCH": 100,
+        "DIFFICULTY": 5,
+        "RELEASE_YEAR": 2018,
+        "DISK_GB": 2
+      }
+    },
+    {
+      "gameId": 900007,
+      "values": {
+        "PRICE_RUB": 2000,
+        "PLAYER_RATING": 98,
+        "CRITIC_RATING": 93,
+        "MAIN_STORY_HOURS": 22,
+        "GENRE_MATCH": 0,
+        "DIFFICULTY": 4,
+        "RELEASE_YEAR": 2020,
+        "DISK_GB": 15
+      }
+    },
+    {
+      "gameId": 900008,
+      "values": {
+        "PRICE_RUB": 2000,
+        "PLAYER_RATING": 97,
+        "CRITIC_RATING": 89,
+        "MAIN_STORY_HOURS": 15,
+        "GENRE_MATCH": 100,
+        "DIFFICULTY": 4,
+        "RELEASE_YEAR": 2018,
+        "DISK_GB": 2
+      }
+    },
+    {
+      "gameId": 900009,
+      "values": {
+        "PRICE_RUB": 1800,
+        "PLAYER_RATING": 97,
+        "CRITIC_RATING": 89,
+        "MAIN_STORY_HOURS": 12,
+        "GENRE_MATCH": 0,
+        "DIFFICULTY": 4,
+        "RELEASE_YEAR": 2019,
+        "DISK_GB": 1
+      }
+    },
+    {
+      "gameId": 900010,
+      "values": {
+        "PRICE_RUB": 1500,
+        "PLAYER_RATING": 95,
+        "CRITIC_RATING": 90,
+        "MAIN_STORY_HOURS": 6,
+        "GENRE_MATCH": 0,
+        "DIFFICULTY": 4,
+        "RELEASE_YEAR": 2018,
+        "DISK_GB": 1
+      }
+    },
+    {
+      "gameId": 900011,
+      "values": {
+        "PRICE_RUB": 1000,
+        "PLAYER_RATING": 95,
+        "CRITIC_RATING": 84,
+        "MAIN_STORY_HOURS": 12,
+        "GENRE_MATCH": 0,
+        "DIFFICULTY": 5,
+        "RELEASE_YEAR": 2012,
+        "DISK_GB": 1
+      }
+    },
+    {
+      "gameId": 900012,
+      "values": {
+        "PRICE_RUB": 3000,
+        "PLAYER_RATING": 98,
+        "CRITIC_RATING": 90,
+        "MAIN_STORY_HOURS": 50,
+        "GENRE_MATCH": 0,
+        "DIFFICULTY": 4,
+        "RELEASE_YEAR": 2020,
+        "DISK_GB": 3
+      }
+    },
+    {
+      "gameId": 900013,
+      "values": {
+        "PRICE_RUB": 3000,
+        "PLAYER_RATING": 97,
+        "CRITIC_RATING": 87,
+        "MAIN_STORY_HOURS": 60,
+        "GENRE_MATCH": 0,
+        "DIFFICULTY": 4,
+        "RELEASE_YEAR": 2018,
+        "DISK_GB": 1
+      }
+    },
+    {
+      "gameId": 900014,
+      "values": {
+        "PRICE_RUB": 3000,
+        "PLAYER_RATING": 86,
+        "CRITIC_RATING": 88,
+        "MAIN_STORY_HOURS": 25,
+        "GENRE_MATCH": 0,
+        "DIFFICULTY": 3,
+        "RELEASE_YEAR": 2016,
+        "DISK_GB": 23
+      }
+    },
+    {
+      "gameId": 900015,
+      "values": {
+        "PRICE_RUB": 3500,
+        "PLAYER_RATING": 90,
+        "CRITIC_RATING": 91,
+        "MAIN_STORY_HOURS": 60,
+        "GENRE_MATCH": 0,
+        "DIFFICULTY": 4,
+        "RELEASE_YEAR": 2020,
+        "DISK_GB": 8
+      }
+    },
+    {
+      "gameId": 900016,
+      "values": {
+        "PRICE_RUB": 4000,
+        "PLAYER_RATING": 93,
+        "CRITIC_RATING": 96,
+        "MAIN_STORY_HOURS": 60,
+        "GENRE_MATCH": 0,
+        "DIFFICULTY": 5,
+        "RELEASE_YEAR": 2022,
+        "DISK_GB": 60
+      }
+    },
+    {
+      "gameId": 900017,
+      "values": {
+        "PRICE_RUB": 4000,
+        "PLAYER_RATING": 96,
+        "CRITIC_RATING": 96,
+        "MAIN_STORY_HOURS": 65,
+        "GENRE_MATCH": 100,
+        "DIFFICULTY": 4,
+        "RELEASE_YEAR": 2023,
+        "DISK_GB": 150
+      }
+    },
+    {
+      "gameId": 900018,
+      "values": {
+        "PRICE_RUB": 3500,
+        "PLAYER_RATING": 85,
+        "CRITIC_RATING": 86,
+        "MAIN_STORY_HOURS": 25,
+        "GENRE_MATCH": 0,
+        "DIFFICULTY": 3,
+        "RELEASE_YEAR": 2020,
+        "DISK_GB": 70
+      }
+    },
+    {
+      "gameId": 900019,
+      "values": {
+        "PRICE_RUB": 2500,
+        "PLAYER_RATING": 94,
+        "CRITIC_RATING": 81,
+        "MAIN_STORY_HOURS": 30,
+        "GENRE_MATCH": 0,
+        "DIFFICULTY": 3,
+        "RELEASE_YEAR": 2016,
+        "DISK_GB": 12
+      }
+    },
+    {
+      "gameId": 900020,
+      "values": {
+        "PRICE_RUB": 2500,
+        "PLAYER_RATING": 95,
+        "CRITIC_RATING": 93,
+        "MAIN_STORY_HOURS": 60,
+        "GENRE_MATCH": 100,
+        "DIFFICULTY": 4,
+        "RELEASE_YEAR": 2017,
+        "DISK_GB": 60
+      }
+    },
+    {
+      "gameId": 900021,
+      "values": {
+        "PRICE_RUB": 2500,
+        "PLAYER_RATING": 94,
+        "CRITIC_RATING": 91,
+        "MAIN_STORY_HOURS": 23,
+        "GENRE_MATCH": 0,
+        "DIFFICULTY": 2,
+        "RELEASE_YEAR": 2019,
+        "DISK_GB": 20
+      }
+    },
+    {
+      "gameId": 900022,
+      "values": {
+        "PRICE_RUB": 2000,
+        "PLAYER_RATING": 95,
+        "CRITIC_RATING": 85,
+        "MAIN_STORY_HOURS": 16,
+        "GENRE_MATCH": 100,
+        "DIFFICULTY": 3,
+        "RELEASE_YEAR": 2020,
+        "DISK_GB": 8
+      }
+    },
+    {
+      "gameId": 900023,
+      "values": {
+        "PRICE_RUB": 2000,
+        "PLAYER_RATING": 96,
+        "CRITIC_RATING": 87,
+        "MAIN_STORY_HOURS": 30,
+        "GENRE_MATCH": 100,
+        "DIFFICULTY": 3,
+        "RELEASE_YEAR": 2018,
+        "DISK_GB": 20
+      }
+    },
+    {
+      "gameId": 900024,
+      "values": {
+        "PRICE_RUB": 1500,
+        "PLAYER_RATING": 96,
+        "CRITIC_RATING": 86,
+        "MAIN_STORY_HOURS": 12,
+        "GENRE_MATCH": 100,
+        "DIFFICULTY": 3,
+        "RELEASE_YEAR": 2013,
+        "DISK_GB": 12
+      }
+    },
+    {
+      "gameId": 900025,
+      "values": {
+        "PRICE_RUB": 1000,
+        "PLAYER_RATING": 96,
+        "CRITIC_RATING": 92,
+        "MAIN_STORY_HOURS": 7,
+        "GENRE_MATCH": 0,
+        "DIFFICULTY": 3,
+        "RELEASE_YEAR": 2015,
+        "DISK_GB": 1
+      }
+    },
+    {
+      "gameId": 900026,
+      "values": {
+        "PRICE_RUB": 1800,
+        "PLAYER_RATING": 96,
+        "CRITIC_RATING": 88,
+        "MAIN_STORY_HOURS": 11,
+        "GENRE_MATCH": 0,
+        "DIFFICULTY": 5,
+        "RELEASE_YEAR": 2017,
+        "DISK_GB": 4
+      }
+    }
+  ],
+  "excludedCount": 1
+}

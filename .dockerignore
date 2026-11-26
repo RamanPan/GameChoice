@@ -1,0 +1,8 @@
+*
+!pom.xml
+!src/
+!src/main/
+!src/main/**
+!python/
+!python/selection_engine.py
+!Dockerfile

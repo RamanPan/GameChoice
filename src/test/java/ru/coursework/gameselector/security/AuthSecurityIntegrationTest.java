@@ -110,10 +110,9 @@ class AuthSecurityIntegrationTest {
         var page=mvc.perform(get("/profile").cookie(cookie)).andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
         assertThat(page).contains("href=\"/selections\"");
         assertThat(page).contains(EMAIL,"method=\"post\"","readonly","name=\"viewport\"")
-                .doesNotContain(cookie.getValue(),"localStorage","sessionStorage");
+                .doesNotContain(cookie.getValue(),"localStorage","sessionStorage","Мой компьютер","id=\"cpu\"","id=\"gpu\"","id=\"ramGb\"","id=\"diskGb\"");
         mvc.perform(post("/profile").cookie(cookie).param("displayName","New" )).andExpect(status().isForbidden());
-        mvc.perform(post("/profile").cookie(cookie).with(csrf()).param("displayName","New").param("cpu","Test CPU")
-                .param("gpu","Test GPU").param("ramGb","16").param("diskGb","512"))
+        mvc.perform(post("/profile").cookie(cookie).with(csrf()).param("displayName","New"))
                 .andExpect(status().is3xxRedirection()).andExpect(redirectedUrl("/profile"));
         mvc.perform(get("/profile").cookie(cookie)).andExpect(status().isOk()).andExpect(content().string(containsString("value=\"New\"")));
         mvc.perform(post("/profile").cookie(cookie).with(csrf()).param("displayName"," ").param("ramGb","-1"))
@@ -143,6 +142,26 @@ class AuthSecurityIntegrationTest {
         mvc.perform(post("/profile").cookie(cookie).with(csrf()).param("displayName","New"))
                 .andExpect(status().is3xxRedirection());
         assertThat(profile.getPreferredLanguages()).isEmpty();
+    }
+    @Test void profileOffersAndSavesConsolePreferencesWithoutCatalogGames() throws Exception {
+        register(EMAIL);
+        var shooter=genres.findByNameIgnoreCase("Shooter").orElseThrow();
+        var jrpg=genres.findByNameIgnoreCase("JRPG").orElseThrow();
+        String token=login();
+        var cookie=new Cookie(COOKIE,token);
+        String html=mvc.perform(get("/profile").cookie(cookie)).andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString();
+        assertThat(html).contains("Шутеры","JRPG — японские ролевые игры","PS5","Xbox Series X|S","Nintendo Switch 2");
+        mvc.perform(post("/profile").cookie(cookie).with(csrf()).param("displayName","Console player")
+                .param("preferredPlatforms","PS5","XBOX_SERIES","NINTENDO_SWITCH_2")
+                .param("preferredGenreIds",shooter.getId().toString(),jrpg.getId().toString()))
+                .andExpect(status().is3xxRedirection());
+        mvc.perform(get("/api/v1/profile").header("Authorization","Bearer "+token))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.preferredPlatforms.length()").value(3))
+                .andExpect(jsonPath("$.preferredGenreIds.length()").value(2));
+        mvc.perform(post("/profile").cookie(cookie).with(csrf()).param("displayName","Console player")
+                .param("preferredPlatforms","UNKNOWN"))
+                .andExpect(status().isBadRequest());
     }
     @Test void csrfRenderedByThymeleafWorksWithoutTestTokenPostprocessor() throws Exception {
         register(EMAIL);
@@ -282,6 +301,11 @@ class AuthSecurityIntegrationTest {
                 .andExpect(jsonPath("$.computerCharacteristics.ramGb").value(16));
         mvc.perform(get("/api/v1/profile").header("Authorization", "Bearer " + token))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.displayName").value("Updated"));
+        mvc.perform(post("/profile").cookie(new Cookie(COOKIE, token)).with(csrf()).param("displayName", "Updated"))
+                .andExpect(status().is3xxRedirection());
+        mvc.perform(get("/api/v1/profile").header("Authorization", "Bearer " + token))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.computerCharacteristics.cpu").value("CPU"))
+                .andExpect(jsonPath("$.computerCharacteristics.ramGb").value(16));
         assertThat(profiles.findById(otherId).orElseThrow().getDisplayName()).isEqualTo("Player");
         for (String rejected : List.of("{\"ownerId\":\"" + otherId + "\"}", "{\"roles\":[\"ADMIN\"]}",
                 "{\"preferredGenreIds\":[999999]}", "{\"preferredLanguages\":[\"unknown\"]}",

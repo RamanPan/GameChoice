@@ -21,7 +21,11 @@ public class AdminCatalogPages {
             "priceRub","playerRating","criticRating","criticRatingSource","criticRatingUpdatedAt","mainStoryHours","difficulty","diskGb",
             "minSystemRequirements","platforms","languages","genreIds","modes","ageRating","dataSource","dataUpdatedAt","demo","version");
     public AdminCatalogPages(GameAdminService games,GenreAdminService genres,CatalogReferenceService refs){this.games=games;this.genres=genres;this.refs=refs;}
-    @InitBinder("gameForm") void bind(WebDataBinder binder){binder.setAllowedFields(GAME_FIELDS.toArray(String[]::new));binder.registerCustomEditor(String.class,new StringTrimmerEditor(true));}
+    @InitBinder("gameForm") void bind(WebDataBinder binder){
+        binder.setAllowedFields(GAME_FIELDS.toArray(String[]::new));
+        binder.registerCustomEditor(String.class,new StringTrimmerEditor(true));
+        binder.registerCustomEditor(java.time.Instant.class,new UtcInstantEditor());
+    }
     @GetMapping("/games/new") String createForm(Model model){model.addAttribute("gameForm",new GameForm());options(model,null);return "catalog/form";}
     @GetMapping("/games/{id}/edit") String edit(@PathVariable Long id,Model model){model.addAttribute("gameForm",GameForm.from(games.get(id)));options(model,id);return "catalog/form";}
     @PostMapping("/games") String create(@Valid @ModelAttribute GameForm gameForm,BindingResult errors,Model model,

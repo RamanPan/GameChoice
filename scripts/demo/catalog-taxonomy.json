@@ -1,0 +1,53 @@
+{
+  "genres": {
+    "Shooter": "Шутеры", "FPS": "Шутеры от первого лица", "Third-Person Shooter": "Шутеры от третьего лица",
+    "JRPG": "JRPG — японские ролевые игры", "Action RPG": "Ролевые экшены", "Tactical RPG": "Тактические RPG",
+    "CRPG": "Классические компьютерные RPG", "Turn-Based RPG": "Пошаговые RPG", "Metroidvania": "Метроидвании",
+    "Roguelike": "Рогалики", "Roguelite": "Роглайты", "Soulslike": "Соулслайки", "Open World": "Открытый мир",
+    "Stealth": "Стелс", "Survival": "Выживание", "Horror": "Ужасы", "Puzzle": "Головоломки",
+    "Platformer": "Платформеры", "Card Game": "Карточные игры", "Deckbuilder": "Коллекционирование колоды",
+    "Turn-Based Strategy": "Пошаговые стратегии", "Real-Time Strategy": "Стратегии в реальном времени",
+    "Grand Strategy": "Глобальные стратегии", "Sandbox": "Песочницы", "Colony Sim": "Симуляторы колонии",
+    "Automation": "Автоматизация", "Farming Sim": "Симуляторы фермы", "Walking Sim": "Исследовательские приключения",
+    "Racing": "Гонки", "Sports": "Спорт", "Fighting": "Файтинги", "Visual Novel": "Визуальные новеллы", "Rhythm": "Ритм-игры"
+  },
+  "games": {
+    "620": {"genres": ["Puzzle", "Platformer"], "platforms": ["PS3", "XBOX_360", "NINTENDO_SWITCH"]},
+    "413150": {"genres": ["Farming Sim", "Sandbox"], "platforms": ["PS4", "XBOX_ONE", "PS_VITA", "NINTENDO_SWITCH"]},
+    "292030": {"genres": ["Action RPG", "Open World"], "platforms": ["PS4", "PS5", "XBOX_ONE", "XBOX_SERIES", "NINTENDO_SWITCH", "NINTENDO_SWITCH_2"]},
+    "105600": {"genres": ["Sandbox", "Survival", "Platformer"], "platforms": ["PS3", "PS4", "PS_VITA", "XBOX_360", "XBOX_ONE", "NINTENDO_SWITCH"]},
+    "367520": {"genres": ["Metroidvania", "Platformer", "Soulslike"], "platforms": ["PS4", "XBOX_ONE", "NINTENDO_SWITCH"]},
+    "504230": {"genres": ["Platformer"], "platforms": ["PS4", "XBOX_ONE", "NINTENDO_SWITCH"]},
+    "1145360": {"genres": ["Action RPG", "Roguelite"], "platforms": ["PS4", "PS5", "XBOX_ONE", "XBOX_SERIES", "NINTENDO_SWITCH"]},
+    "588650": {"genres": ["Roguelite", "Metroidvania", "Platformer"], "platforms": ["PS4", "XBOX_ONE", "NINTENDO_SWITCH"]},
+    "646570": {"genres": ["Card Game", "Deckbuilder", "Roguelike", "Turn-Based Strategy"], "platforms": ["PS4", "XBOX_ONE", "NINTENDO_SWITCH"]},
+    "590380": {"genres": ["Turn-Based Strategy", "Roguelike", "Puzzle"], "platforms": ["NINTENDO_SWITCH"]},
+    "212680": {"genres": ["Roguelike", "Real-Time Strategy"], "platforms": []},
+    "427520": {"genres": ["Automation", "Sandbox", "Survival"], "platforms": ["NINTENDO_SWITCH"]},
+    "294100": {"genres": ["Colony Sim", "Sandbox", "Survival"], "platforms": ["PS4", "XBOX_ONE"]},
+    "289070": {"genres": ["Turn-Based Strategy", "Grand Strategy"], "platforms": ["PS4", "XBOX_ONE", "NINTENDO_SWITCH"]},
+    "1158310": {"genres": ["Grand Strategy", "Sandbox"], "platforms": ["PS5", "XBOX_SERIES"]},
+    "1245620": {"genres": ["Action RPG", "Soulslike", "Open World"], "platforms": ["PS4", "PS5", "XBOX_ONE", "XBOX_SERIES", "NINTENDO_SWITCH_2"]},
+    "1086940": {"genres": ["CRPG", "Tactical RPG", "Turn-Based RPG"], "platforms": ["PS5", "XBOX_SERIES"]},
+    "1091500": {"genres": ["Shooter", "FPS", "Action RPG", "Open World", "Stealth"], "platforms": ["PS4", "PS5", "XBOX_ONE", "XBOX_SERIES", "NINTENDO_SWITCH_2"]},
+    "489830": {"genres": ["Action RPG", "Open World", "Sandbox"], "platforms": ["PS4", "PS5", "XBOX_ONE", "XBOX_SERIES", "NINTENDO_SWITCH"]},
+    "435150": {"genres": ["CRPG", "Tactical RPG", "Turn-Based RPG"], "platforms": ["PS4", "XBOX_ONE", "NINTENDO_SWITCH"]},
+    "632470": {"genres": ["CRPG"], "platforms": ["PS4", "PS5", "XBOX_ONE", "XBOX_SERIES", "NINTENDO_SWITCH"]},
+    "753640": {"genres": ["Open World", "Puzzle"], "platforms": ["PS4", "PS5", "XBOX_ONE", "XBOX_SERIES", "NINTENDO_SWITCH"]},
+    "264710": {"genres": ["Survival", "Open World", "Sandbox"], "platforms": ["PS4", "PS5", "XBOX_ONE", "XBOX_SERIES", "NINTENDO_SWITCH"]},
+    "203160": {"genres": ["Shooter", "Third-Person Shooter", "Stealth"], "platforms": ["PS3", "PS4", "XBOX_360", "XBOX_ONE"]},
+    "391540": {"genres": ["Turn-Based RPG", "Puzzle"], "platforms": ["PS4", "PS_VITA", "XBOX_ONE", "NINTENDO_SWITCH"]},
+    "268910": {"genres": ["Shooter", "Platformer"], "platforms": ["PS4", "XBOX_ONE", "NINTENDO_SWITCH"]},
+    "383870": {"genres": ["Walking Sim"], "platforms": ["PS4", "XBOX_ONE", "NINTENDO_SWITCH"]}
+  },
+  "sources": [
+    "https://support.cdprojektred.com/en/cyberpunk/xbox/sp-technical/issue/2239/cyberpunk-2077-on-previous-gen-consoles",
+    "https://en.bandainamcoent.eu/cyberpunk/cyberpunk-2077",
+    "https://www.bandainamcoent.asia/sea/games/elden-ring",
+    "https://www.stardewvalley.net/faq/",
+    "https://www.supergiantgames.com/blog/hades-faq/",
+    "https://www.thewitcher.com/us/en/witcher3",
+    "https://www.celestegame.com/",
+    "https://dead-cells.com/"
+  ]
+}

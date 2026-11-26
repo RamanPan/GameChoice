@@ -192,7 +192,7 @@ try:
     evaluate('document.querySelectorAll("input[name=gameIds]").forEach(x=>x.checked=true)')
     fill({},result_path+'/compare')
     wait('location.pathname.endsWith("/compare") && document.readyState==="complete"')
-    assert evaluate('document.body.textContent.includes("QA third") && document.body.textContent.includes("Preferred") && document.body.textContent.includes("WINDOWS")')
+    assert evaluate('document.body.textContent.includes("QA third") && document.body.textContent.includes("Preferred") && document.body.textContent.includes("PC")')
     assert evaluate('document.documentElement.scrollWidth<=innerWidth')
     Path('target/qa/compare-mobile.png').write_bytes(base64.b64decode(call('Page.captureScreenshot',{'format':'png','captureBeyondViewport':True})['data']))
     assert evaluate('fetch('+json.dumps(result_path+'/compare?gameIds='+str(game_ids[0])+'&gameIds='+str(game_ids[1])+'&gameIds=999999')+').then(r=>r.status)')==400

@@ -1,0 +1,2618 @@
+[
+  {
+    "appid": 620,
+    "title": "Portal 2",
+    "developers": [
+      "Valve"
+    ],
+    "publishers": [
+      "Valve"
+    ],
+    "releaseDate": {
+      "coming_soon": false,
+      "date": "Apr 18, 2011"
+    },
+    "platforms": {
+      "windows": true,
+      "mac": false,
+      "linux": true
+    },
+    "languages": "English<strong>*</strong>, French<strong>*</strong>, German<strong>*</strong>, Spanish - Spain<strong>*</strong>, Czech, Danish, Dutch, Finnish, Hungarian, Italian, Japanese, Korean, Norwegian, Polish, Portuguese - Portugal, Romanian, Russian<strong>*</strong>, Simplified Chinese, Swedish, Thai, Traditional Chinese, Turkish, Bulgarian, Greek, Portuguese - Brazil, Spanish - Latin America, Ukrainian<br><strong>*</strong>languages with full audio support",
+    "genres": [
+      {
+        "id": "1",
+        "description": "Action"
+      },
+      {
+        "id": "25",
+        "description": "Adventure"
+      }
+    ],
+    "categories": [
+      {
+        "id": 2,
+        "description": "Single-player"
+      },
+      {
+        "id": 1,
+        "description": "Multi-player"
+      },
+      {
+        "id": 9,
+        "description": "Co-op"
+      },
+      {
+        "id": 38,
+        "description": "Online Co-op"
+      },
+      {
+        "id": 39,
+        "description": "Shared/Split Screen Co-op"
+      },
+      {
+        "id": 24,
+        "description": "Shared/Split Screen"
+      },
+      {
+        "id": 22,
+        "description": "Steam Achievements"
+      },
+      {
+        "id": 28,
+        "description": "Full controller support"
+      },
+      {
+        "id": 29,
+        "description": "Steam Trading Cards"
+      },
+      {
+        "id": 13,
+        "description": "Captions available"
+      },
+      {
+        "id": 51,
+        "description": "Steam Workshop"
+      },
+      {
+        "id": 30,
+        "description": "Steam Workshop"
+      },
+      {
+        "id": 67,
+        "description": "Camera Comfort"
+      },
+      {
+        "id": 68,
+        "description": "Custom Volume Controls"
+      },
+      {
+        "id": 74,
+        "description": "Playable without Timed Input"
+      },
+      {
+        "id": 55,
+        "description": "DualShock Controller Support"
+      },
+      {
+        "id": 56,
+        "description": "DualShock Controller Support"
+      },
+      {
+        "id": 57,
+        "description": "DualSense Controller Support"
+      },
+      {
+        "id": 58,
+        "description": "DualSense Controller Support"
+      },
+      {
+        "id": 79,
+        "description": "Save Anytime"
+      },
+      {
+        "id": 59,
+        "description": "Steam Input API Support"
+      },
+      {
+        "id": 69,
+        "description": "Stereo Sound"
+      },
+      {
+        "id": 70,
+        "description": "Surround Sound"
+      },
+      {
+        "id": 23,
+        "description": "Steam Cloud"
+      },
+      {
+        "id": 15,
+        "description": "Stats"
+      },
+      {
+        "id": 17,
+        "description": "Includes level editor"
+      },
+      {
+        "id": 14,
+        "description": "Commentary available"
+      },
+      {
+        "id": 41,
+        "description": "Remote Play on Phone"
+      },
+      {
+        "id": 42,
+        "description": "Remote Play on Tablet"
+      },
+      {
+        "id": 43,
+        "description": "Remote Play on TV"
+      },
+      {
+        "id": 44,
+        "description": "Remote Play Together"
+      },
+      {
+        "id": 62,
+        "description": "Family Sharing"
+      }
+    ],
+    "sourceUrl": "https://store.steampowered.com/app/620/",
+    "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/620/faffc0f560786e2f05104a8d2fac837c6969bf13/header.jpg?t=1790187113",
+    "fetchedAt": "2026-11-13"
+  },
+  {
+    "appid": 413150,
+    "title": "Stardew Valley",
+    "developers": [
+      "ConcernedApe"
+    ],
+    "publishers": [
+      "ConcernedApe"
+    ],
+    "releaseDate": {
+      "coming_soon": false,
+      "date": "26 Feb, 2016"
+    },
+    "platforms": {
+      "windows": true,
+      "mac": true,
+      "linux": true
+    },
+    "languages": "English, German, Spanish - Spain, Japanese, Portuguese - Brazil, Russian, Simplified Chinese, French, Italian, Hungarian, Korean, Turkish",
+    "genres": [
+      {
+        "id": "23",
+        "description": "Indie"
+      },
+      {
+        "id": "3",
+        "description": "RPG"
+      },
+      {
+        "id": "28",
+        "description": "Simulation"
+      }
+    ],
+    "categories": [
+      {
+        "id": 2,
+        "description": "Single-player"
+      },
+      {
+        "id": 1,
+        "description": "Multi-player"
+      },
+      {
+        "id": 9,
+        "description": "Co-op"
+      },
+      {
+        "id": 38,
+        "description": "Online Co-op"
+      },
+      {
+        "id": 48,
+        "description": "LAN Co-op"
+      },
+      {
+        "id": 39,
+        "description": "Shared/Split Screen Co-op"
+      },
+      {
+        "id": 24,
+        "description": "Shared/Split Screen"
+      },
+      {
+        "id": 22,
+        "description": "Steam Achievements"
+      },
+      {
+        "id": 28,
+        "description": "Full controller support"
+      },
+      {
+        "id": 29,
+        "description": "Steam Trading Cards"
+      },
+      {
+        "id": 23,
+        "description": "Steam Cloud"
+      },
+      {
+        "id": 41,
+        "description": "Remote Play on Phone"
+      },
+      {
+        "id": 42,
+        "description": "Remote Play on Tablet"
+      },
+      {
+        "id": 44,
+        "description": "Remote Play Together"
+      },
+      {
+        "id": 62,
+        "description": "Family Sharing"
+      }
+    ],
+    "sourceUrl": "https://store.steampowered.com/app/413150/",
+    "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/413150/header.jpg?t=1786554168",
+    "fetchedAt": "2026-11-13"
+  },
+  {
+    "appid": 292030,
+    "title": "The Witcher 3: Wild Hunt — Remastered",
+    "developers": [
+      "CD PROJEKT RED"
+    ],
+    "publishers": [
+      "CD PROJEKT RED"
+    ],
+    "releaseDate": {
+      "coming_soon": false,
+      "date": "May 18, 2015"
+    },
+    "platforms": {
+      "windows": true,
+      "mac": false,
+      "linux": false
+    },
+    "languages": "English<strong>*</strong>, French<strong>*</strong>, Italian, German<strong>*</strong>, Spanish - Spain, Arabic, Czech, Hungarian, Japanese<strong>*</strong>, Korean<strong>*</strong>, Polish<strong>*</strong>, Portuguese - Brazil<strong>*</strong>, Russian<strong>*</strong>, Traditional Chinese, Turkish, Simplified Chinese<strong>*</strong>, Spanish - Latin America, Ukrainian<br><strong>*</strong>languages with full audio support",
+    "genres": [
+      {
+        "id": "3",
+        "description": "RPG"
+      }
+    ],
+    "categories": [
+      {
+        "id": 2,
+        "description": "Single-player"
+      },
+      {
+        "id": 22,
+        "description": "Steam Achievements"
+      },
+      {
+        "id": 29,
+        "description": "Steam Trading Cards"
+      },
+      {
+        "id": 30,
+        "description": "Steam Workshop"
+      },
+      {
+        "id": 64,
+        "description": "Adjustable Text Size"
+      },
+      {
+        "id": 67,
+        "description": "Camera Comfort"
+      },
+      {
+        "id": 66,
+        "description": "Color Alternatives"
+      },
+      {
+        "id": 68,
+        "description": "Custom Volume Controls"
+      },
+      {
+        "id": 78,
+        "description": "Adjustable Difficulty"
+      },
+      {
+        "id": 74,
+        "description": "Playable without Timed Input"
+      },
+      {
+        "id": 57,
+        "description": "DualSense Controller Support"
+      },
+      {
+        "id": 58,
+        "description": "DualSense Controller Support"
+      },
+      {
+        "id": 79,
+        "description": "Save Anytime"
+      },
+      {
+        "id": 69,
+        "description": "Stereo Sound"
+      },
+      {
+        "id": 70,
+        "description": "Surround Sound"
+      },
+      {
+        "id": 18,
+        "description": "Partial Controller Support"
+      },
+      {
+        "id": 23,
+        "description": "Steam Cloud"
+      },
+      {
+        "id": 42,
+        "description": "Remote Play on Tablet"
+      },
+      {
+        "id": 43,
+        "description": "Remote Play on TV"
+      },
+      {
+        "id": 61,
+        "description": "HDR available"
+      },
+      {
+        "id": 62,
+        "description": "Family Sharing"
+      }
+    ],
+    "sourceUrl": "https://store.steampowered.com/app/292030/",
+    "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/292030/4b5b1ba5061b8a992cc69ac58b4245434edb4296/header.jpg?t=1793900434",
+    "fetchedAt": "2026-11-13"
+  },
+  {
+    "appid": 105600,
+    "title": "Terraria",
+    "developers": [
+      "Re-Logic"
+    ],
+    "publishers": [
+      "Re-Logic"
+    ],
+    "releaseDate": {
+      "coming_soon": false,
+      "date": "May 16, 2011"
+    },
+    "platforms": {
+      "windows": true,
+      "mac": true,
+      "linux": true
+    },
+    "languages": "English, French, Italian, German, Spanish - Spain, Polish, Portuguese - Brazil, Russian, Simplified Chinese, Japanese, Korean, Traditional Chinese",
+    "genres": [
+      {
+        "id": "1",
+        "description": "Action"
+      },
+      {
+        "id": "25",
+        "description": "Adventure"
+      },
+      {
+        "id": "23",
+        "description": "Indie"
+      },
+      {
+        "id": "3",
+        "description": "RPG"
+      }
+    ],
+    "categories": [
+      {
+        "id": 2,
+        "description": "Single-player"
+      },
+      {
+        "id": 1,
+        "description": "Multi-player"
+      },
+      {
+        "id": 49,
+        "description": "PvP"
+      },
+      {
+        "id": 36,
+        "description": "Online PvP"
+      },
+      {
+        "id": 9,
+        "description": "Co-op"
+      },
+      {
+        "id": 38,
+        "description": "Online Co-op"
+      },
+      {
+        "id": 22,
+        "description": "Steam Achievements"
+      },
+      {
+        "id": 28,
+        "description": "Full controller support"
+      },
+      {
+        "id": 29,
+        "description": "Steam Trading Cards"
+      },
+      {
+        "id": 30,
+        "description": "Steam Workshop"
+      },
+      {
+        "id": 23,
+        "description": "Steam Cloud"
+      },
+      {
+        "id": 41,
+        "description": "Remote Play on Phone"
+      },
+      {
+        "id": 42,
+        "description": "Remote Play on Tablet"
+      },
+      {
+        "id": 43,
+        "description": "Remote Play on TV"
+      },
+      {
+        "id": 62,
+        "description": "Family Sharing"
+      }
+    ],
+    "sourceUrl": "https://store.steampowered.com/app/105600/",
+    "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/105600/header.jpg?t=1792530636",
+    "fetchedAt": "2026-11-13"
+  },
+  {
+    "appid": 367520,
+    "title": "Hollow Knight",
+    "developers": [
+      "Team Cherry"
+    ],
+    "publishers": [
+      "Team Cherry"
+    ],
+    "releaseDate": {
+      "coming_soon": false,
+      "date": "24 Feb, 2017"
+    },
+    "platforms": {
+      "windows": true,
+      "mac": true,
+      "linux": true
+    },
+    "languages": "English<strong>*</strong>, French<strong>*</strong>, German<strong>*</strong>, Spanish - Spain<strong>*</strong>, Korean<strong>*</strong>, Simplified Chinese<strong>*</strong>, Italian<strong>*</strong>, Portuguese - Brazil<strong>*</strong>, Russian<strong>*</strong>, Japanese<strong>*</strong>, Traditional Chinese<strong>*</strong><br><strong>*</strong>languages with full audio support",
+    "genres": [
+      {
+        "id": "1",
+        "description": "Action"
+      },
+      {
+        "id": "25",
+        "description": "Adventure"
+      },
+      {
+        "id": "23",
+        "description": "Indie"
+      }
+    ],
+    "categories": [
+      {
+        "id": 2,
+        "description": "Single-player"
+      },
+      {
+        "id": 22,
+        "description": "Steam Achievements"
+      },
+      {
+        "id": 28,
+        "description": "Full controller support"
+      },
+      {
+        "id": 29,
+        "description": "Steam Trading Cards"
+      },
+      {
+        "id": 23,
+        "description": "Steam Cloud"
+      },
+      {
+        "id": 41,
+        "description": "Remote Play on Phone"
+      },
+      {
+        "id": 42,
+        "description": "Remote Play on Tablet"
+      },
+      {
+        "id": 43,
+        "description": "Remote Play on TV"
+      },
+      {
+        "id": 62,
+        "description": "Family Sharing"
+      }
+    ],
+    "sourceUrl": "https://store.steampowered.com/app/367520/",
+    "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/367520/3c3489495136b26b34f8a9543c7f5645b99d388c/header.jpg?t=1776125684",
+    "fetchedAt": "2026-11-13"
+  },
+  {
+    "appid": 504230,
+    "title": "Celeste",
+    "developers": [
+      "Maddy Makes Games Inc.",
+      "Extremely OK Games, Ltd."
+    ],
+    "publishers": [
+      "Maddy Makes Games Inc."
+    ],
+    "releaseDate": {
+      "coming_soon": false,
+      "date": "25 Jan, 2018"
+    },
+    "platforms": {
+      "windows": true,
+      "mac": true,
+      "linux": true
+    },
+    "languages": "English, French, Italian, German, Spanish - Spain, Japanese, Portuguese - Brazil, Russian, Simplified Chinese",
+    "genres": [
+      {
+        "id": "1",
+        "description": "Action"
+      },
+      {
+        "id": "25",
+        "description": "Adventure"
+      },
+      {
+        "id": "23",
+        "description": "Indie"
+      }
+    ],
+    "categories": [
+      {
+        "id": 2,
+        "description": "Single-player"
+      },
+      {
+        "id": 22,
+        "description": "Steam Achievements"
+      },
+      {
+        "id": 28,
+        "description": "Full controller support"
+      },
+      {
+        "id": 29,
+        "description": "Steam Trading Cards"
+      },
+      {
+        "id": 55,
+        "description": "DualShock Controller Support"
+      },
+      {
+        "id": 56,
+        "description": "DualShock Controller Support"
+      },
+      {
+        "id": 57,
+        "description": "DualSense Controller Support"
+      },
+      {
+        "id": 58,
+        "description": "DualSense Controller Support"
+      },
+      {
+        "id": 23,
+        "description": "Steam Cloud"
+      },
+      {
+        "id": 41,
+        "description": "Remote Play on Phone"
+      },
+      {
+        "id": 42,
+        "description": "Remote Play on Tablet"
+      },
+      {
+        "id": 43,
+        "description": "Remote Play on TV"
+      },
+      {
+        "id": 62,
+        "description": "Family Sharing"
+      }
+    ],
+    "sourceUrl": "https://store.steampowered.com/app/504230/",
+    "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/504230/header.jpg?t=1714089525",
+    "fetchedAt": "2026-11-13"
+  },
+  {
+    "appid": 1145360,
+    "title": "Hades",
+    "developers": [
+      "Supergiant Games"
+    ],
+    "publishers": [
+      "Supergiant Games"
+    ],
+    "releaseDate": {
+      "coming_soon": false,
+      "date": "Sep 17, 2020"
+    },
+    "platforms": {
+      "windows": true,
+      "mac": true,
+      "linux": false
+    },
+    "languages": "English<strong>*</strong>, French, Italian, German, Spanish - Spain, Korean, Portuguese - Brazil, Russian, Simplified Chinese, Polish, Japanese<br><strong>*</strong>languages with full audio support",
+    "genres": [
+      {
+        "id": "1",
+        "description": "Action"
+      },
+      {
+        "id": "23",
+        "description": "Indie"
+      },
+      {
+        "id": "3",
+        "description": "RPG"
+      }
+    ],
+    "categories": [
+      {
+        "id": 2,
+        "description": "Single-player"
+      },
+      {
+        "id": 22,
+        "description": "Steam Achievements"
+      },
+      {
+        "id": 28,
+        "description": "Full controller support"
+      },
+      {
+        "id": 29,
+        "description": "Steam Trading Cards"
+      },
+      {
+        "id": 13,
+        "description": "Captions available"
+      },
+      {
+        "id": 23,
+        "description": "Steam Cloud"
+      },
+      {
+        "id": 41,
+        "description": "Remote Play on Phone"
+      },
+      {
+        "id": 42,
+        "description": "Remote Play on Tablet"
+      },
+      {
+        "id": 43,
+        "description": "Remote Play on TV"
+      },
+      {
+        "id": 62,
+        "description": "Family Sharing"
+      }
+    ],
+    "sourceUrl": "https://store.steampowered.com/app/1145360/",
+    "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1145360/header.jpg?t=1758127023",
+    "fetchedAt": "2026-11-13"
+  },
+  {
+    "appid": 588650,
+    "title": "Dead Cells",
+    "developers": [
+      "Motion Twin"
+    ],
+    "publishers": [
+      "Motion Twin"
+    ],
+    "releaseDate": {
+      "coming_soon": false,
+      "date": "6 Aug, 2018"
+    },
+    "platforms": {
+      "windows": true,
+      "mac": true,
+      "linux": true
+    },
+    "languages": "English<strong>*</strong>, French<strong>*</strong>, Simplified Chinese<strong>*</strong>, Italian<strong>*</strong>, German<strong>*</strong>, Spanish - Spain<strong>*</strong>, Japanese<strong>*</strong>, Portuguese - Portugal<strong>*</strong>, Russian<strong>*</strong>, Turkish<strong>*</strong>, Korean<strong>*</strong>, Traditional Chinese<strong>*</strong>, Portuguese - Brazil<strong>*</strong>, Spanish - Latin America<strong>*</strong>, Polish<strong>*</strong><br><strong>*</strong>languages with full audio support",
+    "genres": [
+      {
+        "id": "1",
+        "description": "Action"
+      },
+      {
+        "id": "25",
+        "description": "Adventure"
+      },
+      {
+        "id": "23",
+        "description": "Indie"
+      }
+    ],
+    "categories": [
+      {
+        "id": 2,
+        "description": "Single-player"
+      },
+      {
+        "id": 22,
+        "description": "Steam Achievements"
+      },
+      {
+        "id": 28,
+        "description": "Full controller support"
+      },
+      {
+        "id": 29,
+        "description": "Steam Trading Cards"
+      },
+      {
+        "id": 30,
+        "description": "Steam Workshop"
+      },
+      {
+        "id": 23,
+        "description": "Steam Cloud"
+      },
+      {
+        "id": 41,
+        "description": "Remote Play on Phone"
+      },
+      {
+        "id": 42,
+        "description": "Remote Play on Tablet"
+      },
+      {
+        "id": 43,
+        "description": "Remote Play on TV"
+      },
+      {
+        "id": 62,
+        "description": "Family Sharing"
+      }
+    ],
+    "sourceUrl": "https://store.steampowered.com/app/588650/",
+    "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/588650/header.jpg?t=1779086887",
+    "fetchedAt": "2026-11-13"
+  },
+  {
+    "appid": 646570,
+    "title": "Slay the Spire",
+    "developers": [
+      "Mega Crit"
+    ],
+    "publishers": [
+      "Mega Crit"
+    ],
+    "releaseDate": {
+      "coming_soon": false,
+      "date": "23 Jan, 2019"
+    },
+    "platforms": {
+      "windows": true,
+      "mac": true,
+      "linux": true
+    },
+    "languages": "English, Simplified Chinese, French, German, Korean, Russian, Japanese, Polish, Ukrainian, Spanish - Spain, Italian, Dutch, Traditional Chinese, Turkish, Thai, Portuguese - Brazil, Vietnamese",
+    "genres": [
+      {
+        "id": "23",
+        "description": "Indie"
+      },
+      {
+        "id": "2",
+        "description": "Strategy"
+      }
+    ],
+    "categories": [
+      {
+        "id": 2,
+        "description": "Single-player"
+      },
+      {
+        "id": 22,
+        "description": "Steam Achievements"
+      },
+      {
+        "id": 28,
+        "description": "Full controller support"
+      },
+      {
+        "id": 29,
+        "description": "Steam Trading Cards"
+      },
+      {
+        "id": 30,
+        "description": "Steam Workshop"
+      },
+      {
+        "id": 64,
+        "description": "Adjustable Text Size"
+      },
+      {
+        "id": 68,
+        "description": "Custom Volume Controls"
+      },
+      {
+        "id": 76,
+        "description": "Mouse Only Option"
+      },
+      {
+        "id": 74,
+        "description": "Playable without Timed Input"
+      },
+      {
+        "id": 79,
+        "description": "Save Anytime"
+      },
+      {
+        "id": 77,
+        "description": "Touch Only Option"
+      },
+      {
+        "id": 23,
+        "description": "Steam Cloud"
+      },
+      {
+        "id": 15,
+        "description": "Stats"
+      },
+      {
+        "id": 25,
+        "description": "Steam Leaderboards"
+      },
+      {
+        "id": 41,
+        "description": "Remote Play on Phone"
+      },
+      {
+        "id": 42,
+        "description": "Remote Play on Tablet"
+      },
+      {
+        "id": 43,
+        "description": "Remote Play on TV"
+      },
+      {
+        "id": 62,
+        "description": "Family Sharing"
+      }
+    ],
+    "sourceUrl": "https://store.steampowered.com/app/646570/",
+    "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/646570/header.jpg?t=1774015376",
+    "fetchedAt": "2026-11-13"
+  },
+  {
+    "appid": 590380,
+    "title": "Into the Breach",
+    "developers": [
+      "Subset Games"
+    ],
+    "publishers": [
+      "Subset Games"
+    ],
+    "releaseDate": {
+      "coming_soon": false,
+      "date": "27 Feb, 2018"
+    },
+    "platforms": {
+      "windows": true,
+      "mac": true,
+      "linux": true
+    },
+    "languages": "English<strong>*</strong>, French<strong>*</strong>, Italian<strong>*</strong>, German<strong>*</strong>, Spanish - Spain<strong>*</strong>, Japanese<strong>*</strong>, Polish<strong>*</strong>, Portuguese - Brazil<strong>*</strong>, Russian<strong>*</strong>, Simplified Chinese<strong>*</strong>, Arabic<strong>*</strong>, Korean<strong>*</strong>, Spanish - Latin America<strong>*</strong>, Swedish<strong>*</strong>, Thai<strong>*</strong>, Traditional Chinese<strong>*</strong>, Turkish<strong>*</strong><br><strong>*</strong>languages with full audio support",
+    "genres": [
+      {
+        "id": "23",
+        "description": "Indie"
+      },
+      {
+        "id": "3",
+        "description": "RPG"
+      },
+      {
+        "id": "28",
+        "description": "Simulation"
+      },
+      {
+        "id": "2",
+        "description": "Strategy"
+      }
+    ],
+    "categories": [
+      {
+        "id": 2,
+        "description": "Single-player"
+      },
+      {
+        "id": 22,
+        "description": "Steam Achievements"
+      },
+      {
+        "id": 28,
+        "description": "Full controller support"
+      },
+      {
+        "id": 29,
+        "description": "Steam Trading Cards"
+      },
+      {
+        "id": 23,
+        "description": "Steam Cloud"
+      },
+      {
+        "id": 41,
+        "description": "Remote Play on Phone"
+      },
+      {
+        "id": 42,
+        "description": "Remote Play on Tablet"
+      },
+      {
+        "id": 43,
+        "description": "Remote Play on TV"
+      },
+      {
+        "id": 62,
+        "description": "Family Sharing"
+      }
+    ],
+    "sourceUrl": "https://store.steampowered.com/app/590380/",
+    "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/590380/header.jpg?t=1755610784",
+    "fetchedAt": "2026-11-13"
+  },
+  {
+    "appid": 212680,
+    "title": "FTL: Faster Than Light",
+    "developers": [
+      "Subset Games"
+    ],
+    "publishers": [
+      "Subset Games"
+    ],
+    "releaseDate": {
+      "coming_soon": false,
+      "date": "14 Sep, 2012"
+    },
+    "platforms": {
+      "windows": true,
+      "mac": true,
+      "linux": true
+    },
+    "languages": "English<strong>*</strong>, French<strong>*</strong>, Italian<strong>*</strong>, German<strong>*</strong>, Spanish - Spain<strong>*</strong>, Polish<strong>*</strong>, Portuguese - Brazil<strong>*</strong>, Russian<strong>*</strong>, Simplified Chinese<strong>*</strong>, Japanese<strong>*</strong><br><strong>*</strong>languages with full audio support",
+    "genres": [
+      {
+        "id": "23",
+        "description": "Indie"
+      },
+      {
+        "id": "28",
+        "description": "Simulation"
+      },
+      {
+        "id": "2",
+        "description": "Strategy"
+      }
+    ],
+    "categories": [
+      {
+        "id": 2,
+        "description": "Single-player"
+      },
+      {
+        "id": 22,
+        "description": "Steam Achievements"
+      },
+      {
+        "id": 29,
+        "description": "Steam Trading Cards"
+      },
+      {
+        "id": 41,
+        "description": "Remote Play on Phone"
+      },
+      {
+        "id": 42,
+        "description": "Remote Play on Tablet"
+      },
+      {
+        "id": 62,
+        "description": "Family Sharing"
+      }
+    ],
+    "sourceUrl": "https://store.steampowered.com/app/212680/",
+    "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/212680/f21426ac9ad51338fa33becce88984758e07c38b/header.jpg?t=1748969356",
+    "fetchedAt": "2026-11-13"
+  },
+  {
+    "appid": 427520,
+    "title": "Factorio",
+    "developers": [
+      "Wube Software LTD."
+    ],
+    "publishers": [
+      "Wube Software LTD."
+    ],
+    "releaseDate": {
+      "coming_soon": false,
+      "date": "14 Aug, 2020"
+    },
+    "platforms": {
+      "windows": true,
+      "mac": true,
+      "linux": true
+    },
+    "languages": "English, French, Italian, German, Spanish - Spain, Hungarian, Dutch, Norwegian, Polish, Portuguese - Portugal, Portuguese - Brazil, Romanian, Finnish, Swedish, Czech, Russian, Ukrainian, Japanese, Simplified Chinese, Traditional Chinese, Korean, Turkish, Greek, Spanish - Latin America, Thai, Vietnamese, Belarusian, Catalan, Kazakh, Georgian",
+    "genres": [
+      {
+        "id": "4",
+        "description": "Casual"
+      },
+      {
+        "id": "23",
+        "description": "Indie"
+      },
+      {
+        "id": "28",
+        "description": "Simulation"
+      },
+      {
+        "id": "2",
+        "description": "Strategy"
+      }
+    ],
+    "categories": [
+      {
+        "id": 2,
+        "description": "Single-player"
+      },
+      {
+        "id": 1,
+        "description": "Multi-player"
+      },
+      {
+        "id": 9,
+        "description": "Co-op"
+      },
+      {
+        "id": 38,
+        "description": "Online Co-op"
+      },
+      {
+        "id": 48,
+        "description": "LAN Co-op"
+      },
+      {
+        "id": 27,
+        "description": "Cross-Platform Multiplayer"
+      },
+      {
+        "id": 22,
+        "description": "Steam Achievements"
+      },
+      {
+        "id": 64,
+        "description": "Adjustable Text Size"
+      },
+      {
+        "id": 67,
+        "description": "Camera Comfort"
+      },
+      {
+        "id": 68,
+        "description": "Custom Volume Controls"
+      },
+      {
+        "id": 78,
+        "description": "Adjustable Difficulty"
+      },
+      {
+        "id": 74,
+        "description": "Playable without Timed Input"
+      },
+      {
+        "id": 55,
+        "description": "DualShock Controller Support"
+      },
+      {
+        "id": 56,
+        "description": "DualShock Controller Support"
+      },
+      {
+        "id": 57,
+        "description": "DualSense Controller Support"
+      },
+      {
+        "id": 58,
+        "description": "DualSense Controller Support"
+      },
+      {
+        "id": 79,
+        "description": "Save Anytime"
+      },
+      {
+        "id": 65,
+        "description": "Subtitle Options"
+      },
+      {
+        "id": 18,
+        "description": "Partial Controller Support"
+      },
+      {
+        "id": 23,
+        "description": "Steam Cloud"
+      },
+      {
+        "id": 17,
+        "description": "Includes level editor"
+      },
+      {
+        "id": 42,
+        "description": "Remote Play on Tablet"
+      },
+      {
+        "id": 62,
+        "description": "Family Sharing"
+      }
+    ],
+    "sourceUrl": "https://store.steampowered.com/app/427520/",
+    "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/427520/ab9a2df0a77caebde20dc45adc021de8cdcf7cc5/header.jpg?t=1792752343",
+    "fetchedAt": "2026-11-13"
+  },
+  {
+    "appid": 294100,
+    "title": "RimWorld",
+    "developers": [
+      "Ludeon Studios"
+    ],
+    "publishers": [
+      "Ludeon Studios"
+    ],
+    "releaseDate": {
+      "coming_soon": false,
+      "date": "17 Oct, 2018"
+    },
+    "platforms": {
+      "windows": true,
+      "mac": true,
+      "linux": true
+    },
+    "languages": "English, French, German, Polish, Russian, Italian, Spanish - Spain, Czech, Danish, Dutch, Hungarian, Japanese, Norwegian, Portuguese - Portugal, Portuguese - Brazil, Simplified Chinese, Swedish, Traditional Chinese, Turkish, Ukrainian, Finnish, Korean, Romanian, Spanish - Latin America",
+    "genres": [
+      {
+        "id": "23",
+        "description": "Indie"
+      },
+      {
+        "id": "28",
+        "description": "Simulation"
+      },
+      {
+        "id": "2",
+        "description": "Strategy"
+      }
+    ],
+    "categories": [
+      {
+        "id": 2,
+        "description": "Single-player"
+      },
+      {
+        "id": 30,
+        "description": "Steam Workshop"
+      },
+      {
+        "id": 64,
+        "description": "Adjustable Text Size"
+      },
+      {
+        "id": 67,
+        "description": "Camera Comfort"
+      },
+      {
+        "id": 68,
+        "description": "Custom Volume Controls"
+      },
+      {
+        "id": 78,
+        "description": "Adjustable Difficulty"
+      },
+      {
+        "id": 76,
+        "description": "Mouse Only Option"
+      },
+      {
+        "id": 74,
+        "description": "Playable without Timed Input"
+      },
+      {
+        "id": 79,
+        "description": "Save Anytime"
+      },
+      {
+        "id": 18,
+        "description": "Partial Controller Support"
+      },
+      {
+        "id": 23,
+        "description": "Steam Cloud"
+      },
+      {
+        "id": 42,
+        "description": "Remote Play on Tablet"
+      },
+      {
+        "id": 62,
+        "description": "Family Sharing"
+      }
+    ],
+    "sourceUrl": "https://store.steampowered.com/app/294100/",
+    "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/294100/76e0613b8197327299d5dbabb0a7fd7828a689a2/header.jpg?t=1782756789",
+    "fetchedAt": "2026-11-13"
+  },
+  {
+    "appid": 289070,
+    "title": "Sid Meier’s Civilization® VI",
+    "developers": [
+      "Firaxis Games",
+      "Aspyr (Mac)",
+      "Aspyr (Linux)"
+    ],
+    "publishers": [
+      "2K",
+      "Aspyr (Mac)",
+      "Aspyr (Linux)"
+    ],
+    "releaseDate": {
+      "coming_soon": false,
+      "date": "20 Oct, 2016"
+    },
+    "platforms": {
+      "windows": true,
+      "mac": true,
+      "linux": true
+    },
+    "languages": "English<strong>*</strong>, French<strong>*</strong>, Italian<strong>*</strong>, German<strong>*</strong>, Spanish - Spain<strong>*</strong>, Japanese<strong>*</strong>, Korean<strong>*</strong>, Polish<strong>*</strong>, Portuguese - Brazil, Russian<strong>*</strong>, Simplified Chinese<strong>*</strong>, Traditional Chinese<strong>*</strong><br><strong>*</strong>languages with full audio support",
+    "genres": [
+      {
+        "id": "2",
+        "description": "Strategy"
+      }
+    ],
+    "categories": [
+      {
+        "id": 2,
+        "description": "Single-player"
+      },
+      {
+        "id": 1,
+        "description": "Multi-player"
+      },
+      {
+        "id": 49,
+        "description": "PvP"
+      },
+      {
+        "id": 36,
+        "description": "Online PvP"
+      },
+      {
+        "id": 47,
+        "description": "LAN PvP"
+      },
+      {
+        "id": 37,
+        "description": "Shared/Split Screen PvP"
+      },
+      {
+        "id": 24,
+        "description": "Shared/Split Screen"
+      },
+      {
+        "id": 27,
+        "description": "Cross-Platform Multiplayer"
+      },
+      {
+        "id": 22,
+        "description": "Steam Achievements"
+      },
+      {
+        "id": 29,
+        "description": "Steam Trading Cards"
+      },
+      {
+        "id": 30,
+        "description": "Steam Workshop"
+      },
+      {
+        "id": 35,
+        "description": "In-App Purchases"
+      },
+      {
+        "id": 32,
+        "description": "Steam Turn Notifications"
+      },
+      {
+        "id": 42,
+        "description": "Remote Play on Tablet"
+      },
+      {
+        "id": 44,
+        "description": "Remote Play Together"
+      },
+      {
+        "id": 62,
+        "description": "Family Sharing"
+      }
+    ],
+    "sourceUrl": "https://store.steampowered.com/app/289070/",
+    "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/289070/header.jpg?t=1792718069",
+    "fetchedAt": "2026-11-13"
+  },
+  {
+    "appid": 1158310,
+    "title": "Crusader Kings III",
+    "developers": [
+      "Paradox Development Studio"
+    ],
+    "publishers": [
+      "Paradox Interactive"
+    ],
+    "releaseDate": {
+      "coming_soon": false,
+      "date": "1 Sep, 2020"
+    },
+    "platforms": {
+      "windows": true,
+      "mac": true,
+      "linux": true
+    },
+    "languages": "English<strong>*</strong>, French, German, Spanish - Spain, Russian, Simplified Chinese, Korean, Polish, Japanese<br><strong>*</strong>languages with full audio support",
+    "genres": [
+      {
+        "id": "3",
+        "description": "RPG"
+      },
+      {
+        "id": "28",
+        "description": "Simulation"
+      },
+      {
+        "id": "2",
+        "description": "Strategy"
+      }
+    ],
+    "categories": [
+      {
+        "id": 2,
+        "description": "Single-player"
+      },
+      {
+        "id": 1,
+        "description": "Multi-player"
+      },
+      {
+        "id": 49,
+        "description": "PvP"
+      },
+      {
+        "id": 36,
+        "description": "Online PvP"
+      },
+      {
+        "id": 22,
+        "description": "Steam Achievements"
+      },
+      {
+        "id": 29,
+        "description": "Steam Trading Cards"
+      },
+      {
+        "id": 30,
+        "description": "Steam Workshop"
+      },
+      {
+        "id": 64,
+        "description": "Adjustable Text Size"
+      },
+      {
+        "id": 67,
+        "description": "Camera Comfort"
+      },
+      {
+        "id": 68,
+        "description": "Custom Volume Controls"
+      },
+      {
+        "id": 78,
+        "description": "Adjustable Difficulty"
+      },
+      {
+        "id": 76,
+        "description": "Mouse Only Option"
+      },
+      {
+        "id": 80,
+        "description": "#category_playable_at_your_own_pace"
+      },
+      {
+        "id": 74,
+        "description": "Playable without Timed Input"
+      },
+      {
+        "id": 79,
+        "description": "Save Anytime"
+      },
+      {
+        "id": 23,
+        "description": "Steam Cloud"
+      },
+      {
+        "id": 42,
+        "description": "Remote Play on Tablet"
+      },
+      {
+        "id": 62,
+        "description": "Family Sharing"
+      }
+    ],
+    "sourceUrl": "https://store.steampowered.com/app/1158310/",
+    "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1158310/8a7e814d13f8e73c0d40471f585ece908f9be282/header.jpg?t=1792414688",
+    "fetchedAt": "2026-11-13"
+  },
+  {
+    "appid": 1245620,
+    "title": "ELDEN RING",
+    "developers": [
+      "FromSoftware, Inc."
+    ],
+    "publishers": [
+      "FromSoftware, Inc.",
+      "Bandai Namco Entertainment"
+    ],
+    "releaseDate": {
+      "coming_soon": false,
+      "date": "24 Feb, 2022"
+    },
+    "platforms": {
+      "windows": true,
+      "mac": false,
+      "linux": false
+    },
+    "languages": "English<strong>*</strong>, French, Italian, German, Spanish - Spain, Japanese, Korean, Polish, Portuguese - Brazil, Russian, Simplified Chinese, Spanish - Latin America, Thai, Traditional Chinese, Arabic<br><strong>*</strong>languages with full audio support",
+    "genres": [
+      {
+        "id": "1",
+        "description": "Action"
+      },
+      {
+        "id": "3",
+        "description": "RPG"
+      }
+    ],
+    "categories": [
+      {
+        "id": 2,
+        "description": "Single-player"
+      },
+      {
+        "id": 1,
+        "description": "Multi-player"
+      },
+      {
+        "id": 49,
+        "description": "PvP"
+      },
+      {
+        "id": 36,
+        "description": "Online PvP"
+      },
+      {
+        "id": 9,
+        "description": "Co-op"
+      },
+      {
+        "id": 38,
+        "description": "Online Co-op"
+      },
+      {
+        "id": 22,
+        "description": "Steam Achievements"
+      },
+      {
+        "id": 28,
+        "description": "Full controller support"
+      },
+      {
+        "id": 29,
+        "description": "Steam Trading Cards"
+      },
+      {
+        "id": 67,
+        "description": "Camera Comfort"
+      },
+      {
+        "id": 68,
+        "description": "Custom Volume Controls"
+      },
+      {
+        "id": 74,
+        "description": "Playable without Timed Input"
+      },
+      {
+        "id": 79,
+        "description": "Save Anytime"
+      },
+      {
+        "id": 69,
+        "description": "Stereo Sound"
+      },
+      {
+        "id": 70,
+        "description": "Surround Sound"
+      },
+      {
+        "id": 23,
+        "description": "Steam Cloud"
+      },
+      {
+        "id": 62,
+        "description": "Family Sharing"
+      }
+    ],
+    "sourceUrl": "https://store.steampowered.com/app/1245620/",
+    "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/header.jpg?t=1790290043",
+    "fetchedAt": "2026-11-13"
+  },
+  {
+    "appid": 1086940,
+    "title": "Baldur's Gate 3",
+    "developers": [
+      "Larian Studios"
+    ],
+    "publishers": [
+      "Larian Studios"
+    ],
+    "releaseDate": {
+      "coming_soon": false,
+      "date": "3 Aug, 2023"
+    },
+    "platforms": {
+      "windows": true,
+      "mac": true,
+      "linux": false
+    },
+    "languages": "English<strong>*</strong>, French, German, Spanish - Spain, Polish, Russian, Simplified Chinese, Turkish, Portuguese - Brazil, Italian, Spanish - Latin America, Traditional Chinese, Ukrainian, Korean, Japanese<br><strong>*</strong>languages with full audio support",
+    "genres": [
+      {
+        "id": "25",
+        "description": "Adventure"
+      },
+      {
+        "id": "3",
+        "description": "RPG"
+      },
+      {
+        "id": "2",
+        "description": "Strategy"
+      }
+    ],
+    "categories": [
+      {
+        "id": 2,
+        "description": "Single-player"
+      },
+      {
+        "id": 1,
+        "description": "Multi-player"
+      },
+      {
+        "id": 9,
+        "description": "Co-op"
+      },
+      {
+        "id": 38,
+        "description": "Online Co-op"
+      },
+      {
+        "id": 48,
+        "description": "LAN Co-op"
+      },
+      {
+        "id": 27,
+        "description": "Cross-Platform Multiplayer"
+      },
+      {
+        "id": 22,
+        "description": "Steam Achievements"
+      },
+      {
+        "id": 28,
+        "description": "Full controller support"
+      },
+      {
+        "id": 29,
+        "description": "Steam Trading Cards"
+      },
+      {
+        "id": 64,
+        "description": "Adjustable Text Size"
+      },
+      {
+        "id": 67,
+        "description": "Camera Comfort"
+      },
+      {
+        "id": 66,
+        "description": "Color Alternatives"
+      },
+      {
+        "id": 68,
+        "description": "Custom Volume Controls"
+      },
+      {
+        "id": 78,
+        "description": "Adjustable Difficulty"
+      },
+      {
+        "id": 74,
+        "description": "Playable without Timed Input"
+      },
+      {
+        "id": 55,
+        "description": "DualShock Controller Support"
+      },
+      {
+        "id": 56,
+        "description": "DualShock Controller Support"
+      },
+      {
+        "id": 57,
+        "description": "DualSense Controller Support"
+      },
+      {
+        "id": 58,
+        "description": "DualSense Controller Support"
+      },
+      {
+        "id": 79,
+        "description": "Save Anytime"
+      },
+      {
+        "id": 69,
+        "description": "Stereo Sound"
+      },
+      {
+        "id": 65,
+        "description": "Subtitle Options"
+      },
+      {
+        "id": 70,
+        "description": "Surround Sound"
+      },
+      {
+        "id": 23,
+        "description": "Steam Cloud"
+      },
+      {
+        "id": 43,
+        "description": "Remote Play on TV"
+      },
+      {
+        "id": 44,
+        "description": "Remote Play Together"
+      },
+      {
+        "id": 62,
+        "description": "Family Sharing"
+      }
+    ],
+    "sourceUrl": "https://store.steampowered.com/app/1086940/",
+    "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1086940/48a2fcbda8565bb45025e98fd8ebde8a7203f6a0/header.jpg?t=1777363040",
+    "fetchedAt": "2026-11-13"
+  },
+  {
+    "appid": 1091500,
+    "title": "Cyberpunk 2077",
+    "developers": [
+      "CD PROJEKT RED"
+    ],
+    "publishers": [
+      "CD PROJEKT RED"
+    ],
+    "releaseDate": {
+      "coming_soon": false,
+      "date": "Dec 9, 2020"
+    },
+    "platforms": {
+      "windows": true,
+      "mac": true,
+      "linux": false
+    },
+    "languages": "English<strong>*</strong>, French<strong>*</strong>, Italian<strong>*</strong>, German<strong>*</strong>, Spanish - Spain<strong>*</strong>, Arabic, Czech, Hungarian, Japanese<strong>*</strong>, Korean<strong>*</strong>, Polish<strong>*</strong>, Portuguese - Brazil<strong>*</strong>, Russian<strong>*</strong>, Simplified Chinese<strong>*</strong>, Spanish - Latin America, Thai, Traditional Chinese, Turkish, Ukrainian<br><strong>*</strong>languages with full audio support",
+    "genres": [
+      {
+        "id": "3",
+        "description": "RPG"
+      }
+    ],
+    "categories": [
+      {
+        "id": 2,
+        "description": "Single-player"
+      },
+      {
+        "id": 22,
+        "description": "Steam Achievements"
+      },
+      {
+        "id": 28,
+        "description": "Full controller support"
+      },
+      {
+        "id": 29,
+        "description": "Steam Trading Cards"
+      },
+      {
+        "id": 64,
+        "description": "Adjustable Text Size"
+      },
+      {
+        "id": 67,
+        "description": "Camera Comfort"
+      },
+      {
+        "id": 66,
+        "description": "Color Alternatives"
+      },
+      {
+        "id": 68,
+        "description": "Custom Volume Controls"
+      },
+      {
+        "id": 78,
+        "description": "Adjustable Difficulty"
+      },
+      {
+        "id": 74,
+        "description": "Playable without Timed Input"
+      },
+      {
+        "id": 55,
+        "description": "DualShock Controller Support"
+      },
+      {
+        "id": 57,
+        "description": "DualSense Controller Support"
+      },
+      {
+        "id": 58,
+        "description": "DualSense Controller Support"
+      },
+      {
+        "id": 79,
+        "description": "Save Anytime"
+      },
+      {
+        "id": 69,
+        "description": "Stereo Sound"
+      },
+      {
+        "id": 65,
+        "description": "Subtitle Options"
+      },
+      {
+        "id": 70,
+        "description": "Surround Sound"
+      },
+      {
+        "id": 23,
+        "description": "Steam Cloud"
+      },
+      {
+        "id": 61,
+        "description": "HDR available"
+      },
+      {
+        "id": 62,
+        "description": "Family Sharing"
+      }
+    ],
+    "sourceUrl": "https://store.steampowered.com/app/1091500/",
+    "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/48a93d6445a67520ea49833c93dae8f2e68fc540/header_alt_assets_9.jpg?t=1794474878",
+    "fetchedAt": "2026-11-13"
+  },
+  {
+    "appid": 489830,
+    "title": "The Elder Scrolls V: Skyrim Special Edition",
+    "developers": [
+      "Bethesda Game Studios"
+    ],
+    "publishers": [
+      "Bethesda Softworks"
+    ],
+    "releaseDate": {
+      "coming_soon": false,
+      "date": "27 Oct, 2016"
+    },
+    "platforms": {
+      "windows": true,
+      "mac": false,
+      "linux": false
+    },
+    "languages": "English<strong>*</strong>, French<strong>*</strong>, Italian<strong>*</strong>, German<strong>*</strong>, Spanish - Spain<strong>*</strong>, Polish<strong>*</strong>, Traditional Chinese, Russian<strong>*</strong>, Japanese<strong>*</strong><br><strong>*</strong>languages with full audio support",
+    "genres": [
+      {
+        "id": "3",
+        "description": "RPG"
+      }
+    ],
+    "categories": [
+      {
+        "id": 2,
+        "description": "Single-player"
+      },
+      {
+        "id": 22,
+        "description": "Steam Achievements"
+      },
+      {
+        "id": 74,
+        "description": "Playable without Timed Input"
+      },
+      {
+        "id": 79,
+        "description": "Save Anytime"
+      },
+      {
+        "id": 69,
+        "description": "Stereo Sound"
+      },
+      {
+        "id": 70,
+        "description": "Surround Sound"
+      },
+      {
+        "id": 18,
+        "description": "Partial Controller Support"
+      },
+      {
+        "id": 23,
+        "description": "Steam Cloud"
+      },
+      {
+        "id": 41,
+        "description": "Remote Play on Phone"
+      },
+      {
+        "id": 42,
+        "description": "Remote Play on Tablet"
+      },
+      {
+        "id": 62,
+        "description": "Family Sharing"
+      }
+    ],
+    "sourceUrl": "https://store.steampowered.com/app/489830/",
+    "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/489830/header.jpg?t=1786648247",
+    "fetchedAt": "2026-11-13"
+  },
+  {
+    "appid": 435150,
+    "title": "Divinity: Original Sin 2 - Definitive Edition",
+    "developers": [
+      "Larian Studios"
+    ],
+    "publishers": [
+      "Larian Studios"
+    ],
+    "releaseDate": {
+      "coming_soon": false,
+      "date": "14 Sep, 2017"
+    },
+    "platforms": {
+      "windows": true,
+      "mac": true,
+      "linux": false
+    },
+    "languages": "English<strong>*</strong>, French, German, Russian, Polish, Spanish - Spain, Simplified Chinese, Traditional Chinese, Italian, Korean, Czech, Portuguese - Brazil, Japanese<br><strong>*</strong>languages with full audio support",
+    "genres": [
+      {
+        "id": "25",
+        "description": "Adventure"
+      },
+      {
+        "id": "3",
+        "description": "RPG"
+      },
+      {
+        "id": "2",
+        "description": "Strategy"
+      }
+    ],
+    "categories": [
+      {
+        "id": 2,
+        "description": "Single-player"
+      },
+      {
+        "id": 1,
+        "description": "Multi-player"
+      },
+      {
+        "id": 49,
+        "description": "PvP"
+      },
+      {
+        "id": 36,
+        "description": "Online PvP"
+      },
+      {
+        "id": 37,
+        "description": "Shared/Split Screen PvP"
+      },
+      {
+        "id": 9,
+        "description": "Co-op"
+      },
+      {
+        "id": 38,
+        "description": "Online Co-op"
+      },
+      {
+        "id": 39,
+        "description": "Shared/Split Screen Co-op"
+      },
+      {
+        "id": 24,
+        "description": "Shared/Split Screen"
+      },
+      {
+        "id": 22,
+        "description": "Steam Achievements"
+      },
+      {
+        "id": 28,
+        "description": "Full controller support"
+      },
+      {
+        "id": 29,
+        "description": "Steam Trading Cards"
+      },
+      {
+        "id": 13,
+        "description": "Captions available"
+      },
+      {
+        "id": 30,
+        "description": "Steam Workshop"
+      },
+      {
+        "id": 23,
+        "description": "Steam Cloud"
+      },
+      {
+        "id": 17,
+        "description": "Includes level editor"
+      },
+      {
+        "id": 42,
+        "description": "Remote Play on Tablet"
+      },
+      {
+        "id": 43,
+        "description": "Remote Play on TV"
+      },
+      {
+        "id": 44,
+        "description": "Remote Play Together"
+      },
+      {
+        "id": 62,
+        "description": "Family Sharing"
+      }
+    ],
+    "sourceUrl": "https://store.steampowered.com/app/435150/",
+    "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/435150/3f6ee788cb01bd65097c52399d536eb424b4876f/header.jpg?t=1765811123",
+    "fetchedAt": "2026-11-13"
+  },
+  {
+    "appid": 632470,
+    "title": "Disco Elysium - The Final Cut",
+    "developers": [
+      "ZA/UM"
+    ],
+    "publishers": [
+      "ZA/UM"
+    ],
+    "releaseDate": {
+      "coming_soon": false,
+      "date": "15 Oct, 2019"
+    },
+    "platforms": {
+      "windows": true,
+      "mac": true,
+      "linux": false
+    },
+    "languages": "English<strong>*</strong>, Simplified Chinese, Spanish - Spain, Korean, Portuguese - Brazil, French, German, Traditional Chinese, Russian, Polish, Japanese, Turkish, Arabic<br><strong>*</strong>languages with full audio support",
+    "genres": [
+      {
+        "id": "3",
+        "description": "RPG"
+      }
+    ],
+    "categories": [
+      {
+        "id": 2,
+        "description": "Single-player"
+      },
+      {
+        "id": 22,
+        "description": "Steam Achievements"
+      },
+      {
+        "id": 28,
+        "description": "Full controller support"
+      },
+      {
+        "id": 29,
+        "description": "Steam Trading Cards"
+      },
+      {
+        "id": 55,
+        "description": "DualShock Controller Support"
+      },
+      {
+        "id": 56,
+        "description": "DualShock Controller Support"
+      },
+      {
+        "id": 57,
+        "description": "DualSense Controller Support"
+      },
+      {
+        "id": 58,
+        "description": "DualSense Controller Support"
+      },
+      {
+        "id": 23,
+        "description": "Steam Cloud"
+      },
+      {
+        "id": 42,
+        "description": "Remote Play on Tablet"
+      },
+      {
+        "id": 62,
+        "description": "Family Sharing"
+      }
+    ],
+    "sourceUrl": "https://store.steampowered.com/app/632470/",
+    "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/632470/816ea59d6d8ac525f79a07c3a7afa94eddb3437c/header.jpg?t=1780913406",
+    "fetchedAt": "2026-11-13"
+  },
+  {
+    "appid": 753640,
+    "title": "Outer Wilds",
+    "developers": [
+      "Mobius Digital"
+    ],
+    "publishers": [
+      "Annapurna Interactive"
+    ],
+    "releaseDate": {
+      "coming_soon": false,
+      "date": "18 Jun, 2020"
+    },
+    "platforms": {
+      "windows": true,
+      "mac": false,
+      "linux": false
+    },
+    "languages": "English<strong>*</strong>, French, Italian, German, Japanese, Korean, Polish, Portuguese - Brazil, Russian, Simplified Chinese, Spanish - Latin America, Spanish - Spain, Turkish<br><strong>*</strong>languages with full audio support",
+    "genres": [
+      {
+        "id": "1",
+        "description": "Action"
+      },
+      {
+        "id": "25",
+        "description": "Adventure"
+      }
+    ],
+    "categories": [
+      {
+        "id": 2,
+        "description": "Single-player"
+      },
+      {
+        "id": 22,
+        "description": "Steam Achievements"
+      },
+      {
+        "id": 28,
+        "description": "Full controller support"
+      },
+      {
+        "id": 29,
+        "description": "Steam Trading Cards"
+      },
+      {
+        "id": 64,
+        "description": "Adjustable Text Size"
+      },
+      {
+        "id": 67,
+        "description": "Camera Comfort"
+      },
+      {
+        "id": 66,
+        "description": "Color Alternatives"
+      },
+      {
+        "id": 68,
+        "description": "Custom Volume Controls"
+      },
+      {
+        "id": 60,
+        "description": "Gamepad Recommended"
+      },
+      {
+        "id": 75,
+        "description": "Keyboard Only Option"
+      },
+      {
+        "id": 74,
+        "description": "Playable without Timed Input"
+      },
+      {
+        "id": 55,
+        "description": "DualShock Controller Support"
+      },
+      {
+        "id": 56,
+        "description": "DualShock Controller Support"
+      },
+      {
+        "id": 57,
+        "description": "DualSense Controller Support"
+      },
+      {
+        "id": 58,
+        "description": "DualSense Controller Support"
+      },
+      {
+        "id": 69,
+        "description": "Stereo Sound"
+      },
+      {
+        "id": 70,
+        "description": "Surround Sound"
+      },
+      {
+        "id": 23,
+        "description": "Steam Cloud"
+      },
+      {
+        "id": 41,
+        "description": "Remote Play on Phone"
+      },
+      {
+        "id": 42,
+        "description": "Remote Play on Tablet"
+      },
+      {
+        "id": 43,
+        "description": "Remote Play on TV"
+      },
+      {
+        "id": 62,
+        "description": "Family Sharing"
+      }
+    ],
+    "sourceUrl": "https://store.steampowered.com/app/753640/",
+    "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/753640/079ae4a7ff4b5875adc5c63c4c0b84e5a3e6966b/header.jpg?t=1785424341",
+    "fetchedAt": "2026-11-13"
+  },
+  {
+    "appid": 264710,
+    "title": "Subnautica",
+    "developers": [
+      "Unknown Worlds Entertainment"
+    ],
+    "publishers": [
+      "Unknown Worlds Entertainment"
+    ],
+    "releaseDate": {
+      "coming_soon": false,
+      "date": "Jan 23, 2018"
+    },
+    "platforms": {
+      "windows": true,
+      "mac": true,
+      "linux": false
+    },
+    "languages": "English<strong>*</strong>, French, German, Polish, Russian, Simplified Chinese, Turkish, Finnish, Italian, Czech, Hungarian, Spanish - Spain, Danish, Japanese, Korean, Portuguese - Brazil, Bulgarian, Ukrainian, Dutch, Swedish, Vietnamese, Spanish - Latin America, Traditional Chinese, Portuguese - Portugal, Latvian, Lithuanian, Slovak<br><strong>*</strong>languages with full audio support",
+    "genres": [
+      {
+        "id": "25",
+        "description": "Adventure"
+      },
+      {
+        "id": "23",
+        "description": "Indie"
+      }
+    ],
+    "categories": [
+      {
+        "id": 2,
+        "description": "Single-player"
+      },
+      {
+        "id": 22,
+        "description": "Steam Achievements"
+      },
+      {
+        "id": 28,
+        "description": "Full controller support"
+      },
+      {
+        "id": 53,
+        "description": "VR Supported"
+      },
+      {
+        "id": 29,
+        "description": "Steam Trading Cards"
+      },
+      {
+        "id": 31,
+        "description": "VR Support"
+      },
+      {
+        "id": 55,
+        "description": "DualShock Controller Support"
+      },
+      {
+        "id": 23,
+        "description": "Steam Cloud"
+      },
+      {
+        "id": 43,
+        "description": "Remote Play on TV"
+      },
+      {
+        "id": 62,
+        "description": "Family Sharing"
+      }
+    ],
+    "sourceUrl": "https://store.steampowered.com/app/264710/",
+    "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/264710/header.jpg?t=1777456112",
+    "fetchedAt": "2026-11-13"
+  },
+  {
+    "appid": 203160,
+    "title": "Tomb Raider Game of the Year",
+    "developers": [
+      "Crystal Dynamics",
+      "Eidos-Montréal",
+      "Feral Interactive (Mac)",
+      "Nixxes"
+    ],
+    "publishers": [
+      "Crystal Dynamics",
+      "Feral Interactive (Mac)"
+    ],
+    "releaseDate": {
+      "coming_soon": false,
+      "date": "Mar 4, 2013"
+    },
+    "platforms": {
+      "windows": true,
+      "mac": true,
+      "linux": false
+    },
+    "languages": "English<strong>*</strong>, German<strong>*</strong>, French<strong>*</strong>, Italian<strong>*</strong>, Korean, Spanish - Spain<strong>*</strong>, Traditional Chinese, Russian<strong>*</strong>, Polish<strong>*</strong>, Dutch, Czech, Portuguese - Brazil, Arabic<strong>*</strong><br><strong>*</strong>languages with full audio support",
+    "genres": [
+      {
+        "id": "1",
+        "description": "Action"
+      },
+      {
+        "id": "25",
+        "description": "Adventure"
+      }
+    ],
+    "categories": [
+      {
+        "id": 2,
+        "description": "Single-player"
+      },
+      {
+        "id": 1,
+        "description": "Multi-player"
+      },
+      {
+        "id": 22,
+        "description": "Steam Achievements"
+      },
+      {
+        "id": 28,
+        "description": "Full controller support"
+      },
+      {
+        "id": 29,
+        "description": "Steam Trading Cards"
+      },
+      {
+        "id": 23,
+        "description": "Steam Cloud"
+      },
+      {
+        "id": 41,
+        "description": "Remote Play on Phone"
+      },
+      {
+        "id": 42,
+        "description": "Remote Play on Tablet"
+      },
+      {
+        "id": 43,
+        "description": "Remote Play on TV"
+      },
+      {
+        "id": 62,
+        "description": "Family Sharing"
+      }
+    ],
+    "sourceUrl": "https://store.steampowered.com/app/203160/",
+    "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/203160/13a6dfaa4655377988aa627f03b2322f8bf18ec9/header_alt_assets_0.jpg?t=1792674634",
+    "fetchedAt": "2026-11-13"
+  },
+  {
+    "appid": 391540,
+    "title": "Undertale",
+    "developers": [
+      "tobyfox"
+    ],
+    "publishers": [
+      "tobyfox"
+    ],
+    "releaseDate": {
+      "coming_soon": false,
+      "date": "Sep 15, 2015"
+    },
+    "platforms": {
+      "windows": true,
+      "mac": true,
+      "linux": true
+    },
+    "languages": "English, Japanese",
+    "genres": [
+      {
+        "id": "23",
+        "description": "Indie"
+      },
+      {
+        "id": "3",
+        "description": "RPG"
+      }
+    ],
+    "categories": [
+      {
+        "id": 2,
+        "description": "Single-player"
+      },
+      {
+        "id": 29,
+        "description": "Steam Trading Cards"
+      },
+      {
+        "id": 41,
+        "description": "Remote Play on Phone"
+      },
+      {
+        "id": 42,
+        "description": "Remote Play on Tablet"
+      },
+      {
+        "id": 62,
+        "description": "Family Sharing"
+      }
+    ],
+    "sourceUrl": "https://store.steampowered.com/app/391540/",
+    "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/391540/header.jpg?t=1757349115",
+    "fetchedAt": "2026-11-13"
+  },
+  {
+    "appid": 268910,
+    "title": "Cuphead",
+    "developers": [
+      "Studio MDHR Entertainment Inc."
+    ],
+    "publishers": [
+      "Studio MDHR Entertainment Inc."
+    ],
+    "releaseDate": {
+      "coming_soon": false,
+      "date": "29 Sep, 2017"
+    },
+    "platforms": {
+      "windows": true,
+      "mac": true,
+      "linux": false
+    },
+    "languages": "English, French, Italian, German, Spanish - Spain, Japanese, Korean, Polish, Portuguese - Brazil, Russian, Simplified Chinese, Spanish - Latin America",
+    "genres": [
+      {
+        "id": "1",
+        "description": "Action"
+      },
+      {
+        "id": "23",
+        "description": "Indie"
+      }
+    ],
+    "categories": [
+      {
+        "id": 2,
+        "description": "Single-player"
+      },
+      {
+        "id": 1,
+        "description": "Multi-player"
+      },
+      {
+        "id": 9,
+        "description": "Co-op"
+      },
+      {
+        "id": 39,
+        "description": "Shared/Split Screen Co-op"
+      },
+      {
+        "id": 24,
+        "description": "Shared/Split Screen"
+      },
+      {
+        "id": 22,
+        "description": "Steam Achievements"
+      },
+      {
+        "id": 28,
+        "description": "Full controller support"
+      },
+      {
+        "id": 29,
+        "description": "Steam Trading Cards"
+      },
+      {
+        "id": 23,
+        "description": "Steam Cloud"
+      },
+      {
+        "id": 41,
+        "description": "Remote Play on Phone"
+      },
+      {
+        "id": 42,
+        "description": "Remote Play on Tablet"
+      },
+      {
+        "id": 43,
+        "description": "Remote Play on TV"
+      },
+      {
+        "id": 44,
+        "description": "Remote Play Together"
+      },
+      {
+        "id": 62,
+        "description": "Family Sharing"
+      }
+    ],
+    "sourceUrl": "https://store.steampowered.com/app/268910/",
+    "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/268910/header.jpg?t=1709068852",
+    "fetchedAt": "2026-11-13"
+  },
+  {
+    "appid": 383870,
+    "title": "Firewatch",
+    "developers": [
+      "Campo Santo"
+    ],
+    "publishers": [
+      "Panic",
+      "Campo Santo"
+    ],
+    "releaseDate": {
+      "coming_soon": false,
+      "date": "Feb 9, 2016"
+    },
+    "platforms": {
+      "windows": true,
+      "mac": true,
+      "linux": true
+    },
+    "languages": "English<strong>*</strong>, Russian, French, German, Spanish - Spain, Simplified Chinese, Japanese<br><strong>*</strong>languages with full audio support",
+    "genres": [
+      {
+        "id": "25",
+        "description": "Adventure"
+      },
+      {
+        "id": "23",
+        "description": "Indie"
+      }
+    ],
+    "categories": [
+      {
+        "id": 2,
+        "description": "Single-player"
+      },
+      {
+        "id": 22,
+        "description": "Steam Achievements"
+      },
+      {
+        "id": 28,
+        "description": "Full controller support"
+      },
+      {
+        "id": 29,
+        "description": "Steam Trading Cards"
+      },
+      {
+        "id": 23,
+        "description": "Steam Cloud"
+      },
+      {
+        "id": 41,
+        "description": "Remote Play on Phone"
+      },
+      {
+        "id": 42,
+        "description": "Remote Play on Tablet"
+      },
+      {
+        "id": 43,
+        "description": "Remote Play on TV"
+      },
+      {
+        "id": 62,
+        "description": "Family Sharing"
+      }
+    ],
+    "sourceUrl": "https://store.steampowered.com/app/383870/",
+    "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/383870/41a7d0ff4c2dab4ed69c53c9a29c931e6f62948d/header.jpg?t=1755789801",
+    "fetchedAt": "2026-11-13"
+  }
+]

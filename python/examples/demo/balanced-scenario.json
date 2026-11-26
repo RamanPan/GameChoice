@@ -1,0 +1,66 @@
+{
+  "name": "Demo balanced",
+  "criteria": [
+    {
+      "code": "PRICE_RUB",
+      "goalType": "UPPER",
+      "target": 1000,
+      "weight": 1,
+      "enabled": true
+    },
+    {
+      "code": "PLAYER_RATING",
+      "goalType": "LOWER",
+      "target": 80,
+      "weight": 1,
+      "enabled": true
+    },
+    {
+      "code": "CRITIC_RATING",
+      "goalType": "LOWER",
+      "target": 80,
+      "weight": 1,
+      "enabled": true
+    },
+    {
+      "code": "MAIN_STORY_HOURS",
+      "goalType": "RANGE",
+      "min": 20,
+      "max": 60,
+      "weight": 1,
+      "enabled": true
+    },
+    {
+      "code": "GENRE_MATCH",
+      "goalType": "LOWER",
+      "target": 100,
+      "weight": 1,
+      "enabled": true
+    },
+    {
+      "code": "DIFFICULTY",
+      "goalType": "EXACT",
+      "target": 3,
+      "weight": 1,
+      "enabled": true
+    },
+    {
+      "code": "RELEASE_YEAR",
+      "goalType": "LOWER",
+      "target": 2020,
+      "weight": 1,
+      "enabled": true
+    },
+    {
+      "code": "DISK_GB",
+      "goalType": "UPPER",
+      "target": 50,
+      "weight": 1,
+      "enabled": true
+    }
+  ],
+  "preferredGenreIds": [
+    900125
+  ],
+  "filters": {}
+}

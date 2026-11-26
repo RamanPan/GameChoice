@@ -161,6 +161,22 @@ class CatalogBrowserIntegrationTest {
                 .param("yearFrom","").param("yearTo","").param("sort","priceRub,asc").param("size","20"))
                 .andExpect(status().isOk()).andExpect(content().string(org.hamcrest.Matchers.containsString("Native search")));
     }
+    @Test void browserDatesWithoutZAndConsolePlatformAreSaved() throws Exception {
+        var request=form("/admin/games").with(http->{
+            http.setParameter("dataUpdatedAt","2026-01-01T16:30");
+            http.setParameter("platforms","PS5");return http;
+        });
+        var result=mvc.perform(request).andExpect(status().is3xxRedirection()).andReturn();
+        var saved=games.findAll().getFirst();
+        assertThat(saved.getDataUpdatedAt()).isEqualTo(Instant.parse("2026-01-01T16:30:00Z"));
+        mvc.perform(get(result.getResponse().getRedirectedUrl())).andExpect(status().isOk())
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("PS5")))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("01.01.2026 16:30")));
+        mvc.perform(get("/admin/games/"+saved.getId()+"/edit").cookie(adminCookie())).andExpect(status().isOk())
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("type=\"datetime-local\"")))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("2026-01-01T16:30:00")))
+                .andExpect(content().string(org.hamcrest.Matchers.not(org.hamcrest.Matchers.containsString("2026-01-01T16:30:00Z"))));
+    }
     @Test void paginationPreservesLiteralPlusInSearch() throws Exception {
         game("N++ First");game("N++ Second");game("Not matching");
         var result=mvc.perform(get("/games").param("q","N++").param("size","1")).andExpect(status().isOk()).andReturn();
@@ -192,7 +208,12 @@ class CatalogBrowserIntegrationTest {
         assertThat(html).contains("Alpha","нет данных","data-cover-fallback","/assets/game-cover.svg","Демонстрационные значения",
                 "q=ALPHA","size=1","page=1","platforms=WINDOWS");
         mvc.perform(get("/games/"+first.getId())).andExpect(status().isOk())
-            .andExpect(content().string(org.hamcrest.Matchers.containsString("нет данных")));
+            .andExpect(content().string(org.hamcrest.Matchers.containsString("нет данных")))
+            .andExpect(content().string(org.hamcrest.Matchers.containsString("Ролевые игры")))
+            .andExpect(content().string(org.hamcrest.Matchers.containsString("Русский")))
+            .andExpect(content().string(org.hamcrest.Matchers.containsString("PC")))
+            .andExpect(content().string(org.hamcrest.Matchers.containsString("01.01.2026 00:00")))
+            .andExpect(content().string(org.hamcrest.Matchers.not(org.hamcrest.Matchers.containsString("2026-01-01T00:00:00Z"))));
         mvc.perform(get("/games").param("q","zzzz")).andExpect(status().isOk())
             .andExpect(content().string(org.hamcrest.Matchers.containsString("Игры не найдены")));
         mvc.perform(get("/games").param("sort","ownerId")).andExpect(status().isBadRequest());

@@ -38,7 +38,7 @@ public class ProfileService {
     }
     @Transactional(readOnly=true)
     public Set<String> availablePlatforms() {
-        return games.findExistingPlatformCodes(ru.coursework.gameselector.catalog.domain.CatalogReferenceValues.PLATFORMS);
+        return ru.coursework.gameselector.catalog.domain.CatalogReferenceValues.PLATFORMS;
     }
 
     @Transactional
@@ -57,8 +57,8 @@ public class ProfileService {
         }
         if (patch.getPreferredPlatforms() != null) {
             Set<String> values = patch.getPreferredPlatforms();
-            if (!values.isEmpty() && !games.findExistingPlatformCodes(values).equals(values)) {
-                invalid("preferredPlatforms", "Unknown catalog platform");
+            if (!availablePlatforms().containsAll(values)) {
+                invalid("preferredPlatforms", "Unknown platform code");
             }
             profile.setPreferredPlatforms(mapper.valueToTree(values));
         }

@@ -2,6 +2,8 @@ package ru.coursework.gameselector.catalog.application;
 
 import java.util.List;
 import java.util.Map;
+import org.springframework.context.ApplicationEventPublisher;
+import ru.coursework.gameselector.catalog.domain.CatalogGameUpdated;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
@@ -24,12 +26,15 @@ public class GameAdminService {
     private final GenreRepository genres;
     private final GameMapper mapper;
     private final GameCatalogRules rules;
+    private final ApplicationEventPublisher events;
 
-    public GameAdminService(GameRepository games, GenreRepository genres, GameMapper mapper, GameCatalogRules rules) {
+    public GameAdminService(GameRepository games, GenreRepository genres, GameMapper mapper, GameCatalogRules rules,
+            ApplicationEventPublisher events) {
         this.games = games;
         this.genres = genres;
         this.mapper = mapper;
         this.rules = rules;
+        this.events = events;
     }
 
     @Transactional
@@ -39,6 +44,7 @@ public class GameAdminService {
         GameEntity game = new GameEntity(request.getTitle().strip(), request.getReleaseYear(), request.getPriceRub(), request.getDiskGb());
         mapper.replace(game, request, resolvedGenres);
         games.saveAndFlush(game);
+        events.publishEvent(new CatalogGameUpdated(game.getId(), "CREATE"));
         return mapper.response(game);
     }
 
@@ -55,6 +61,7 @@ public class GameAdminService {
         }
         mapper.replace(game, request, resolvedGenres);
         games.flush();
+        events.publishEvent(new CatalogGameUpdated(game.getId(), "UPDATE"));
         return mapper.response(game);
     }
 
@@ -62,6 +69,7 @@ public class GameAdminService {
     public void delete(@NotNull @Positive Long id) {
         games.delete(required(id));
         games.flush();
+        events.publishEvent(new CatalogGameUpdated(id, "DELETE"));
     }
 
     private GameEntity required(Long id) {

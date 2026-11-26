@@ -8,6 +8,7 @@ public final class ResultPresentation {
     public record Goal(String code,String label,String unit,String type,String target){}
     public static List<Goal> goals(SelectionResponse result){
         List<Goal> goals=new ArrayList<>();
+        var ui = new ru.coursework.gameselector.shared.web.UiPresentation();
         for(var entry:result.snapshot().path("criterionGoals")){
             var goal=entry.has("goal")?entry.path("goal"):entry;String code=goal.path("code").asText();
             String label=switch(code){case "PRICE_RUB"->"Стоимость";case "PLAYER_RATING"->"Отзывы игроков";
@@ -16,7 +17,7 @@ public final class ResultPresentation {
             String unit=switch(code){case "PRICE_RUB"->"RUB";case "PLAYER_RATING","GENRE_MATCH"->"%";case "CRITIC_RATING"->"баллы 0–100";
                 case "MAIN_STORY_HOURS"->"часы";case "DIFFICULTY"->"шкала 1–5";case "RELEASE_YEAR"->"год";case "DISK_GB"->"ГБ";default->"";};
             String type=goal.path("goalType").asText();String target=type.equals("RANGE")?
-                    goal.path("min").asText()+" … "+goal.path("max").asText():goal.path("target").asText("—");
+                    ui.number(goal.path("min"))+" … "+ui.number(goal.path("max")):ui.number(goal.path("target"));
             if(!goal.has("enabled")||goal.path("enabled").asBoolean()){goals.add(new Goal(code,label,unit,type,target));}
         }
         return List.copyOf(goals);

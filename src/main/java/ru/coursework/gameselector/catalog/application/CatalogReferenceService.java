@@ -1,7 +1,6 @@
 package ru.coursework.gameselector.catalog.application;
 
 import java.util.List;
-import java.util.Locale;
 import org.springframework.data.domain.Sort;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
@@ -22,11 +21,12 @@ public class CatalogReferenceService {
     }
 
     public List<ReferenceValue> languages() {
-        return CatalogReferenceValues.LANGUAGES.stream().sorted()
-                .map(code -> new ReferenceValue(code, Locale.forLanguageTag(code).getDisplayLanguage(Locale.ENGLISH))).toList();
+        return CatalogLabels.VISIBLE_LANGUAGES.stream()
+                .map(code -> new ReferenceValue(code, CatalogLabels.language(code))).toList();
     }
     public List<ReferenceValue> platforms() {
-        return CatalogReferenceValues.PLATFORMS.stream().sorted().map(code -> new ReferenceValue(code, code)).toList();
+        return CatalogReferenceValues.PLATFORMS.stream().sorted()
+                .map(code -> new ReferenceValue(code, CatalogLabels.platform(code))).toList();
     }
     public List<ReferenceValue> modes() {
         return CatalogReferenceValues.MODES.stream().sorted().map(code -> new ReferenceValue(code, code)).toList();
