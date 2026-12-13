@@ -21,7 +21,7 @@ import uuid
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-EXPECTED = {'balanced': 900005, 'budget': 900004}
+EXPECTED = {'balanced': 900031, 'budget': 900004}
 
 def require(condition, message):
     if not condition:
@@ -37,7 +37,7 @@ def cli():
                                  input=json.dumps(fixture(name, 'engine')).encode(), capture_output=True, timeout=5)
         require(process.returncode == 0, 'Production CLI failed')
         result = json.loads(process.stdout)
-        require(result['selectedGameId'] == winner and len(result['ranking']) == 26, f'{name}: unexpected CLI ranking')
+        require(result['selectedGameId'] == winner and len(result['ranking']) == 50, f'{name}: unexpected CLI ranking')
         results[name] = result
         print(f"CLI {name}: winner={winner}, top3={[r['gameId'] for r in result['ranking'][:3]]}")
     return results
@@ -63,13 +63,14 @@ def live(url, smoke, expected):
     api('POST', '/api/v1/auth/register', dict(email=email,password=user_password,displayName='Demo USER'), status=201)
     token = api('POST', '/api/v1/auth/login', dict(email=email,password=user_password))['accessToken']
     games = api('GET', '/api/v1/games?size=50', token=token)
-    require(games['totalElements'] >= 27, 'Demo catalog has fewer than 27 games')
-    require(all(g['is_demo'] and g['dataSource']=='демонстрационные данные' for g in games['content'] if 900001 <= g['id'] <= 900027), 'Demo labels missing')
+    require(games['totalElements'] >= 51, 'Demo catalog has fewer than 51 games')
+    cards = games['content'] + api('GET', '/api/v1/games?size=50&page=1', token=token)['content']
+    require(all(g['is_demo'] and g['dataSource']=='демонстрационные данные' for g in cards if 900001 <= g['id'] <= 900051), 'Demo labels missing')
     results = {}
     for name, winner in EXPECTED.items():
         scenario = api('POST', '/api/v1/scenarios', fixture(name, 'scenario'), token, 201)
         result = api('POST', '/api/v1/selections', dict(scenarioId=scenario['id']), token, 201)
-        require(result['selectedGameId'] == winner and len(result['ranking'])==26, f'{name}: Java/Python result mismatch')
+        require(result['selectedGameId'] == winner and len(result['ranking'])==len(expected[name]['ranking']), f'{name}: Java/Python result mismatch')
         require(result['excludedCount']==1 and result['reasonCounts']['MISSING_CRITIC_RATING']==1, 'Missing critic exclusion failed')
         for actual, reference in zip(result['ranking'], expected[name]['ranking']):
             require(all(actual[key]==reference[key] for key in ['gameId','maxDeviation','sumDeviation']), 'Full ranking differs from CLI')

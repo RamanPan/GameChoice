@@ -55,6 +55,27 @@ for n, (appid, title, price, player, critic, hours, difficulty, disk) in enumera
 sql += ["SELECT setval(pg_get_serial_sequence('games','id'),(SELECT max(id) FROM games));",
         "SELECT setval(pg_get_serial_sequence('genres','id'),(SELECT max(id) FROM genres));"]
 (ROOT/'src/main/resources/db/changelog/changes/007-demo-catalog.sql').write_text('\n'.join(sql)+'\n', encoding='utf-8')
+
+# Keep 007 immutable. On a fresh database PostgreSQL assigns the next IDs in seed order.
+series = json.loads((ROOT/'scripts/demo/series.json').read_text(encoding='utf-8'))
+rows = []
+for position, g in enumerate(series, 1):
+    source = f"https://store.steampowered.com/app/{g['appid']}/"
+    fields = [str(position), quote(source)]
+    fields += [quote(g[key]) for key in ('title', 'description', 'developer', 'publisher', 'cover')]
+    fields += [str(g[key]) for key in ('year', 'price', 'player', 'critic', 'hours', 'difficulty', 'disk')]
+    fields.append(quote(g['age']))
+    fields += [quote('|'.join(g[key])) for key in ('genres', 'platforms', 'languages', 'modes')]
+    rows.append('    (' + ', '.join(fields) + ')')
+    games.append(dict(g, id=900001 + len(games), genreIds={25} if 'Adventure' in g['genres'] else set()))
+
+template = (ROOT/'scripts/demo/series.sql.in').read_text(encoding='utf-8')
+(ROOT/'src/main/resources/db/changelog/changes/011-demo-series.sql').write_text(
+    template.replace('-- SERIES_ROWS', ',\n'.join(rows)), encoding='utf-8')
+
+# GTA VI is seeded separately in 012 because it has no Steam app ID.
+games.append(dict(id=900051, price=5990, player=94, critic=96, hours=45,
+                  difficulty=3, year=2026, disk=150, genreIds={25}))
 base = json.loads((ROOT/'python/examples/selection_request.json').read_text(encoding='utf-8'))
 base['excludedCount'] = 1
 base['candidates'] = [dict(gameId=g['id'], values=dict(zip(
@@ -74,4 +95,4 @@ for name, weight in [('balanced', 1), ('budget', 5)]:
                 for goal in request['criterionGoals']]
     scenario = dict(name=f'Demo {name}', criteria=criteria, preferredGenreIds=[900125], filters={})
     (destination/f'{name}-scenario.json').write_text(json.dumps(scenario, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
-print('Generated 27 existing games, 26 complete candidates, 2 engine + 2 API fixtures')
+print(f"Generated {len(games)} games, {len(base['candidates'])} complete candidates, 2 engine + 2 API fixtures")

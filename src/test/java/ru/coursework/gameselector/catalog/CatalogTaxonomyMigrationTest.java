@@ -46,7 +46,7 @@ class CatalogTaxonomyMigrationTest {
     @Test
     void freshDatabaseHasExpandedGenresAndConsoleVersions() {
         assertThat(count("genres")).isEqualTo(40);
-        assertThat(count("games")).isEqualTo(27);
+        assertThat(count("games")).isEqualTo(51);
         var genres =
                 jdbc.queryForList(
                         "select g.name from genres g join game_genres gg on gg.genre_id=g.id where gg.game_id=900018",
@@ -56,6 +56,39 @@ class CatalogTaxonomyMigrationTest {
                 jdbc.queryForList("select platform_code from game_platforms where game_id=900018", String.class);
         assertThat(platforms).contains("WINDOWS", "PS4", "PS5", "XBOX_ONE", "XBOX_SERIES", "NINTENDO_SWITCH_2");
         assertThat(jdbc.queryForObject("select count(*) from genres where name='JRPG'", Integer.class)).isEqualTo(1);
+    }
+
+    @Test
+    void newGamesHaveCompleteSelectionDataAndCanBeSeededAgain() throws Exception {
+        apply("011-demo-series.sql");
+        apply("012-demo-descriptions-gta-vi.sql");
+        assertThat(count("games")).isEqualTo(51);
+        assertThat(jdbc.queryForObject("""
+                select count(distinct g.source_url) from games g
+                where g.id between 900028 and 900051 and g.is_demo
+                  and g.cover_url like 'https://%' and g.player_rating is not null
+                  and g.critic_rating is not null and g.main_story_hours is not null
+                  and g.difficulty is not null and g.age_rating is not null
+                  and exists (select 1 from game_genres where game_id=g.id)
+                  and exists (select 1 from game_platforms where game_id=g.id)
+                  and exists (select 1 from game_languages where game_id=g.id)
+                  and exists (select 1 from game_modes where game_id=g.id)
+                """, Integer.class)).isEqualTo(24);
+        assertThat(jdbc.queryForObject("select count(*) from games where description ilike '%GTA%'", Integer.class))
+                .isEqualTo(6);
+    }
+
+    @Test
+    void descriptionsAreUniqueAndPreserveEditsOnReplay() throws Exception {
+        assertThat(jdbc.queryForObject("select count(distinct description) from games", Integer.class))
+                .isEqualTo(51);
+        assertThat(jdbc.queryForObject(
+                "select count(*) from games where description like 'Существующая игра.%'", Integer.class))
+                .isZero();
+        jdbc.update("update games set description='Авторское описание' where id=900001");
+        apply("012-demo-descriptions-gta-vi.sql");
+        assertThat(jdbc.queryForObject("select description from games where id=900001", String.class))
+                .isEqualTo("Авторское описание");
     }
 
     @Test
