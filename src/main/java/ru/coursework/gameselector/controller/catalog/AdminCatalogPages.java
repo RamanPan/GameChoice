@@ -14,7 +14,6 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import ru.coursework.gameselector.controller.binding.UtcInstantEditor;
 import ru.coursework.gameselector.dto.form.catalog.GameForm;
 import ru.coursework.gameselector.dto.request.catalog.GenreCreateRequest;
-import ru.coursework.gameselector.dto.request.catalog.GenreUpdateRequest;
 import ru.coursework.gameselector.exception.ApiException;
 import ru.coursework.gameselector.mapper.catalog.GameFormMapper;
 import ru.coursework.gameselector.service.catalog.CatalogReferenceService;
@@ -195,34 +194,6 @@ public class AdminCatalogPages {
         if (response.getStatus() < 400) {
             response.setStatus(400);
         }
-        genreOptions(model);
-        return "catalog/genres";
-    }
-
-    @PostMapping("/genres/{id}/edit")
-    String rename(
-            @PathVariable Long id,
-            @Valid @ModelAttribute("renameForm") GenreUpdateRequest form,
-            BindingResult errors,
-            Model model,
-            HttpServletResponse response,
-            RedirectAttributes flash) {
-        if (!errors.hasErrors()) {
-            try {
-                genres.update(id, form);
-                flash.addFlashAttribute("flash", "Жанр переименован.");
-                return "redirect:/admin/genres";
-            } catch (ApiException error) {
-                if (error.getStatus().value() != 409) {
-                    throw error;
-                }
-                errors.reject("conflict", "Конфликт имени или версии. Обновите страницу.");
-            }
-        }
-        response.setStatus(errors.hasFieldErrors() ? 400 : 409);
-        model.addAttribute("editingId", id);
-        model.addAttribute("renameMessage", "Проверьте название и версию; при конфликте обновите страницу.");
-        model.addAttribute("genreForm", new GenreCreateRequest(""));
         genreOptions(model);
         return "catalog/genres";
     }

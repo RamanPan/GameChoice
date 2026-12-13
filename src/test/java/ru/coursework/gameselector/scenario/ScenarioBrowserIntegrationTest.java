@@ -31,6 +31,7 @@ import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilde
 import org.testcontainers.containers.PostgreSQLContainer;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
+import ru.coursework.gameselector.dto.form.scenario.ScenarioForm;
 import ru.coursework.gameselector.entity.auth.UserEntity;
 import ru.coursework.gameselector.entity.catalog.GameEntity;
 import ru.coursework.gameselector.entity.catalog.GenreEntity;
@@ -300,6 +301,48 @@ class ScenarioBrowserIntegrationTest {
     }
 
     @Test
+    void newScenarioUsesProfileOnceAndKeepsSavedChoicesIndependent() throws Exception {
+        jdbc.update("""
+                insert into user_profiles(user_id, display_name, preferred_languages, preferred_platforms)
+                values (?, 'Player', '["ru","de"]', '["PS5","WINDOWS"]')
+                """, owner);
+        jdbc.update("insert into profile_preferred_genres(user_id, genre_id) values (?, ?)", owner, otherGenre);
+        var initial = mvc.perform(get("/scenarios/new").cookie(cookie()))
+                .andExpect(status().isOk())
+                .andExpect(model().attribute("prefilled", true))
+                .andReturn();
+        var form = (ScenarioForm) initial.getModelAndView().getModel().get("scenarioForm");
+        assertThat(form.getPreferredGenreIds()).containsExactly(otherGenre);
+        assertThat(form.getAllowedLanguages()).containsExactlyInAnyOrder("ru", "de");
+        assertThat(form.getAllowedPlatforms()).containsExactlyInAnyOrder("PS5", "WINDOWS");
+        assertThat(form.getRows()).hasSize(8);
+        assertThat(initial.getResponse().getContentAsString())
+                .contains("value=\"PS5\" selected=\"selected\"", "value=\"de\" selected=\"selected\"",
+                        "value=\"" + otherGenre + "\" selected=\"selected\">Стратегии");
+
+        var failed = mvc.perform(form("/scenarios", 8, cookie()).param("allowedLanguages", "unknown"))
+                .andExpect(status().isBadRequest())
+                .andReturn();
+        var rejected = (ScenarioForm) failed.getModelAndView().getModel().get("scenarioForm");
+        assertThat(rejected.getAllowedPlatforms()).isEmpty();
+        assertThat(rejected.getPreferredGenreIds()).containsExactly(genre);
+
+        var id = createHtml(8);
+        jdbc.update("update user_profiles set preferred_languages='[\"pl\"]' where user_id=?", owner);
+        var edit = mvc.perform(get("/scenarios/" + id + "/edit").cookie(cookie()))
+                .andExpect(status().isOk())
+                .andReturn();
+        var saved = (ScenarioForm) edit.getModelAndView().getModel().get("scenarioForm");
+        assertThat(saved.getPreferredGenreIds()).containsExactly(genre);
+        assertThat(saved.getAllowedLanguages()).isEmpty();
+        assertThat(saved.getAllowedPlatforms()).isEmpty();
+        var next = mvc.perform(get("/scenarios/new").cookie(cookie())).andReturn();
+        var fresh = (ScenarioForm) next.getModelAndView().getModel().get("scenarioForm");
+        assertThat(fresh.getAllowedLanguages()).containsExactly("pl");
+        assertThat(fresh.getPreferredGenreIds()).containsExactly(otherGenre);
+    }
+
+    @Test
     void savesAllEightGoalsFiltersAndCopiesIndependentScenario() throws Exception {
         var request =
                 form("/scenarios", 8, cookie())
@@ -429,9 +472,7 @@ class ScenarioBrowserIntegrationTest {
     @Test
     void editWeightDoesNotRefreshFrozenGenreNamesAndStaleVersionStaysStale() throws Exception {
         UUID id = createHtml(8);
-        var renamed = genres.findById(genre).orElseThrow();
-        renamed.rename("Renamed RPG");
-        genres.saveAndFlush(renamed);
+        jdbc.update("update genres set name = 'Renamed RPG' where id = ?", genre);
         var edit = form("/scenarios/" + id, 8, cookie());
         edit.with(request -> {
             request.setParameter("rows[0].weight", "5");

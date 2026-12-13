@@ -1,6 +1,7 @@
 package ru.coursework.gameselector.controller.catalog;
 
 import jakarta.servlet.http.HttpServletRequest;
+import java.util.List;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.util.MultiValueMap;
@@ -12,6 +13,8 @@ import ru.coursework.gameselector.service.catalog.CatalogReferenceService;
 /** Отображает страницы поиска по каталогу и подробного описания игры. */
 @Controller
 public class CatalogPages {
+    private static final List<Integer> PAGE_SIZES = List.of(12, 24, 36, 48);
+
     private final CatalogReadService catalog;
     private final CatalogQueryParser parser;
     private final CatalogReferenceService refs;
@@ -25,7 +28,8 @@ public class CatalogPages {
     @GetMapping({"/games", "/admin/games"})
     String list(@RequestParam MultiValueMap<String, String> params, HttpServletRequest request, Model model) {
         var normalized = new org.springframework.util.LinkedMultiValueMap<String, String>(params);
-        for (String key : java.util.List.of("yearFrom", "yearTo", "priceFrom", "priceTo")) {
+        normalized.putIfAbsent("size", List.of(PAGE_SIZES.getFirst().toString()));
+        for (String key : List.of("yearFrom", "yearTo", "priceFrom", "priceTo")) {
             var values = normalized.get(key);
             if (values != null && values.size() == 1 && values.getFirst().isBlank()) {
                 normalized.remove(key);
@@ -36,7 +40,7 @@ public class CatalogPages {
         String base = request.getRequestURI();
         model.addAttribute("query", query);
         model.addAttribute("page", page);
-        model.addAttribute("adminList", base.startsWith("/admin/"));
+        model.addAttribute("pageSizes", PAGE_SIZES);
         model.addAttribute("basePath", base);
         model.addAttribute("previousUrl", link(base, normalized, Math.max(0, query.page() - 1)));
         model.addAttribute("nextUrl", link(base, normalized, query.page() + 1));

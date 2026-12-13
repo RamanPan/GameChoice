@@ -14,7 +14,7 @@ import ru.coursework.gameselector.entity.embedded.AuditMetadata;
 @Table(name = "genres")
 public class GenreEntity extends LongEntity {
 
-    @Column(name = "name", nullable = false, length = 100)
+    @Column(name = "name", nullable = false, updatable = false, length = 100)
     private String name;
 
     @Version private long version;
@@ -24,10 +24,6 @@ public class GenreEntity extends LongEntity {
     protected GenreEntity() {}
 
     public GenreEntity(String name) {
-        rename(name);
-    }
-
-    public void rename(String name) {
         this.name = Objects.requireNonNull(name).strip();
     }
 

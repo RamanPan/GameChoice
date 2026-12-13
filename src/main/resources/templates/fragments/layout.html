@@ -3,7 +3,7 @@
 <link rel="icon" type="image/svg+xml" th:href="@{/assets/favicon.svg}"><link rel="stylesheet" th:href="@{/vendor/bootstrap/bootstrap.min.css}"><link rel="stylesheet" th:href="@{/assets/app.css}"><script defer th:src="@{/assets/app.js}"></script></head><body>
 <header th:fragment="header" class="site-header"><a class="skip-link" href="#main">К содержимому</a><div class="container header-inner">
 <a class="brand" th:href="@{/}"><span aria-hidden="true" class="brand-mark">G</span>GameChoice</a><nav aria-label="Главная навигация" class="main-nav">
-<a th:href="@{/games}">Каталог</a><a th:if="${isAdmin == true}" th:href="@{/admin/games}">Игры · ADMIN</a><a th:if="${isAdmin == true}" th:href="@{/admin/genres}">Жанры</a>
+<a th:href="@{/games}">Каталог</a><a th:if="${isAdmin == true}" th:href="@{/admin/genres}">Жанры</a>
 <th:block th:if="${signedIn == true}"><a th:href="@{/scenarios}">Сценарии</a><a th:href="@{/selections}">История</a><a th:href="@{/profile}">Профиль</a><span class="badge text-bg-light" th:text="${isAdmin ? 'ADMIN':'USER'}"></span>
 <form method="post" th:action="@{/logout}"><button type="submit" class="btn btn-outline-dark btn-sm">Выйти</button></form></th:block>
 <th:block th:unless="${signedIn == true}"><a th:href="@{/login}">Вход</a><a class="btn btn-primary btn-sm" th:href="@{/register}">Регистрация</a></th:block>

@@ -295,8 +295,9 @@ class CatalogReadIntegrationTest {
         assertThat(first.get("dataUpdatedAt").asText()).isEqualTo("2026-01-01T00:00:00Z");
         assertThat(first.get("platforms")).hasSize(2);
         assertThat(first.has("passwordHash")).isFalse();
-        genres.findById(rpg.getId()).orElseThrow().rename("Role Playing");
-        genres.flush();
+        entityManager.createNativeQuery("update genres set name = 'Role Playing' where id = :id")
+                .setParameter("id", rpg.getId())
+                .executeUpdate();
         entityManager.clear();
         mvc.perform(get("/api/v1/games/" + alpha.getId()).header("Authorization", bearer))
                 .andExpect(status().isOk())

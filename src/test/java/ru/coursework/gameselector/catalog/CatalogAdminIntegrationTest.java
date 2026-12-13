@@ -305,7 +305,7 @@ class CatalogAdminIntegrationTest {
     }
 
     @Test
-    void genreCrudAndCaseInsensitiveNameAndVersionConflicts() throws Exception {
+    void genresCanBeCreatedAndDeletedButNotRenamed() throws Exception {
         JsonNode created = genre(" RPG ");
         long id = created.get("id").asLong();
         assertThat(created.get("name").asText()).isEqualTo("RPG");
@@ -323,15 +323,10 @@ class CatalogAdminIntegrationTest {
                                         "{\"name\":\"Role Playing\",\"version\":"
                                                 + created.get("version").asLong()
                                                 + "}"))
+                .andExpect(status().isMethodNotAllowed());
+        mvc.perform(get("/api/v1/admin/genres/" + id).header("Authorization", admin))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.name").value("Role Playing"));
-        mvc.perform(
-                        put("/api/v1/admin/genres/" + id)
-                                .header("Authorization", admin)
-                                .contentType(MediaType.APPLICATION_JSON)
-                                .content("{\"name\":\"Stale\",\"version\":0}"))
-                .andExpect(status().isConflict());
-        mvc.perform(get("/api/v1/admin/genres/" + id).header("Authorization", admin)).andExpect(status().isOk());
+                .andExpect(jsonPath("$.name").value("RPG"));
         mvc.perform(delete("/api/v1/admin/genres/" + id).header("Authorization", admin))
                 .andExpect(status().isNoContent());
         assertThat(genres.existsById(id)).isFalse();

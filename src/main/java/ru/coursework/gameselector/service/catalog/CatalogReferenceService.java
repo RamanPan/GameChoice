@@ -45,7 +45,10 @@ public class CatalogReferenceService {
     }
 
     public List<ReferenceValue> modes() {
-        return CatalogReferenceValues.MODES.stream().sorted().map(code -> new ReferenceValue(code, code)).toList();
+        return CatalogReferenceValues.MODES.stream()
+                .sorted()
+                .map(code -> new ReferenceValue(code, CatalogLabels.mode(code)))
+                .toList();
     }
 
     public List<ReferenceValue> ageRatings() {

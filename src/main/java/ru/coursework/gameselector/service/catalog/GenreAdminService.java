@@ -9,7 +9,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.annotation.Validated;
 import ru.coursework.gameselector.dto.request.catalog.GenreCreateRequest;
-import ru.coursework.gameselector.dto.request.catalog.GenreUpdateRequest;
 import ru.coursework.gameselector.dto.response.catalog.GenreResponse;
 import ru.coursework.gameselector.entity.catalog.GenreEntity;
 import ru.coursework.gameselector.exception.ApiException;
@@ -32,25 +31,15 @@ public class GenreAdminService {
     @Transactional
     public GenreResponse create(@NotNull @Valid GenreCreateRequest request) {
         String name = request.name().strip();
-        uniqueName(name, null);
+        if (genres.findByNameIgnoreCase(name).isPresent()) {
+            throw new ApiException(HttpStatus.CONFLICT, "CONFLICT", "Genre name already exists");
+        }
         return mapper.response(genres.saveAndFlush(new GenreEntity(name)));
     }
 
     @Transactional(readOnly = true)
     public GenreResponse get(@NotNull @Positive Long id) {
         return mapper.response(required(id));
-    }
-
-    @Transactional
-    public GenreResponse update(@NotNull @Positive Long id, @NotNull @Valid GenreUpdateRequest request) {
-        GenreEntity genre = required(id);
-        if (genre.getVersion() != request.version()) {
-            throw new ApiException(HttpStatus.CONFLICT, "CONFLICT", "Genre has changed; reload its current version");
-        }
-        uniqueName(request.name().strip(), id);
-        genre.rename(request.name());
-        genres.flush();
-        return mapper.response(genre);
     }
 
     @Transactional
@@ -63,11 +52,5 @@ public class GenreAdminService {
     private GenreEntity required(Long id) {
         return genres.findById(id)
                 .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "GENRE_NOT_FOUND", "Genre not found"));
-    }
-
-    private void uniqueName(String name, Long exceptId) {
-        if (genres.findByNameIgnoreCase(name).filter(genre -> !genre.getId().equals(exceptId)).isPresent()) {
-            throw new ApiException(HttpStatus.CONFLICT, "CONFLICT", "Genre name already exists");
-        }
     }
 }

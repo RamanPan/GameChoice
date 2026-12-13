@@ -39,7 +39,8 @@ public final class CatalogLabels {
                     Map.entry("survival", "Выживание"),
                     Map.entry("platformer", "Платформеры"),
                     Map.entry("fighting", "Файтинги"),
-                    Map.entry("jrpg", "JRPG — японские ролевые игры"),
+                    Map.entry("jrpg", "JRPG"),
+                    Map.entry("jrpg — японские ролевые игры", "JRPG"),
                     Map.entry("fps", "Шутеры от первого лица"),
                     Map.entry("third-person shooter", "Шутеры от третьего лица"),
                     Map.entry("action rpg", "Ролевые экшены"),
@@ -73,6 +74,15 @@ public final class CatalogLabels {
 
     public static String language(String code) {
         return LANGUAGES.getOrDefault(code, code);
+    }
+
+    public static String mode(String code) {
+        return switch (code) {
+            case "SINGLE_PLAYER" -> "Одиночная игра";
+            case "COOPERATIVE" -> "Совместная игра";
+            case "MULTIPLAYER" -> "Многопользовательская игра";
+            default -> code;
+        };
     }
 
     public static String platform(String code) {

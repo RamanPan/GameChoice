@@ -1,5 +1,15 @@
 <!DOCTYPE html><html lang="ru" xmlns:th="http://www.thymeleaf.org"><head th:replace="~{fragments/layout :: head('Управление жанрами')}"></head><body><header th:replace="~{fragments/layout :: header}"></header><main id="main" class="container page-main"><nav aria-label="Хлебные крошки" class="mb-4"><a th:href="@{/admin/games}">Управление играми</a> / Жанры</nav><h1>Жанры</h1><div th:replace="~{fragments/layout :: flash}"></div><p th:if="${errorFlash}" class="alert alert-danger" role="alert" th:text="${errorFlash}"></p>
 <section class="surface mb-4"><h2 class="h4">Добавить жанр</h2><form method="post" th:action="@{/admin/genres}" th:object="${genreForm}"><div th:replace="~{fragments/forms :: summary}"></div><label for="new-genre" class="form-label">Название, до 100 символов</label><div class="d-flex gap-2 flex-wrap"><input class="form-control flex-grow-1" style="width:auto" id="new-genre" th:field="*{name}" maxlength="100" required aria-describedby="name-error"><button class="btn btn-primary" type="submit">Добавить</button></div><div th:replace="~{fragments/forms :: error('name')}"></div></form></section>
-<section class="surface"><h2 class="h4">Справочник</h2><p th:if="${genres.isEmpty()}">Жанры пока не добавлены.</p><div th:each="genre:${genres}" class="genre-row">
-<form method="post" th:action="@{/admin/genres/{id}/edit(id=${genre.id})}" class="d-flex flex-grow-1 gap-2 flex-wrap"><input type="hidden" name="version" th:value="${editingId==genre.id?renameForm.version:genre.version}"><label class="visually-hidden" th:for="${'genre-'+genre.id}">Название жанра</label><input class="form-control" style="width:auto;flex:1" th:id="${'genre-'+genre.id}" name="name" th:value="${editingId==genre.id?renameForm.name:@ui.genre(genre.name)}" maxlength="100" required><button class="btn btn-outline-dark" type="submit">Переименовать</button><span th:if="${editingId==genre.id}" class="invalid-feedback d-block" role="alert" th:text="${renameMessage}"></span></form>
-<form method="post" th:action="@{/admin/genres/{id}/delete(id=${genre.id})}" data-confirm="Удалить жанр? Если он используется, удаление будет отклонено."><button class="btn btn-outline-danger" type="submit">Удалить</button></form></div></section></main><footer th:replace="~{fragments/layout :: footer}"></footer></body></html>
+<section class="surface">
+<h2 class="h4">Справочник</h2>
+<p th:if="${genres.isEmpty()}">Жанры пока не добавлены.</p>
+<div th:each="genre:${genres}" th:with="label=${@ui.genre(genre.name)}"
+     class="genre-row align-items-center justify-content-between">
+    <span class="text-break" th:text="${label}"></span>
+    <form method="post" th:action="@{/admin/genres/{id}/delete(id=${genre.id})}"
+          data-confirm="Удалить жанр? Если он используется, удаление будет отклонено.">
+        <button class="btn btn-outline-danger" type="submit"
+                th:attr="aria-label=${'Удалить жанр «'+label+'»'}">Удалить</button>
+    </form>
+</div>
+</section></main><footer th:replace="~{fragments/layout :: footer}"></footer></body></html>

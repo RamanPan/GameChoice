@@ -32,7 +32,7 @@ class UiPresentationTest {
     }
 
     @Test
-    void shortensRolePlayingGenresOnlyInPreferences() {
+    void showsShortRolePlayingLabelsInPreferences() {
         assertThat(ui.preferenceGenre("RPG")).isEqualTo("RPG");
         assertThat(ui.preferenceGenre("JRPG")).isEqualTo("JRPG");
         assertThat(ui.preferenceGenre("JRPG — японские ролевые игры")).isEqualTo("JRPG");
@@ -40,10 +40,19 @@ class UiPresentationTest {
     }
 
     @Test
+    void displaysAllGameModesInRussian() {
+        assertThat(ui.modes(List.of("SINGLE_PLAYER", "COOPERATIVE", "MULTIPLAYER")))
+                .isEqualTo("Одиночная игра, Совместная игра, Многопользовательская игра");
+        assertThat(ui.modes(List.of())).isEqualTo("нет данных");
+    }
+
+    @Test
     void localizesCatalogAndSnapshotLabels() {
         assertThat(ui.genre("RPG")).isEqualTo("Ролевые игры");
         assertThat(ui.genre("Strategy")).isEqualTo("Стратегии");
-        assertThat(ui.genre("JRPG")).isEqualTo("JRPG — японские ролевые игры");
+        assertThat(ui.genre("JRPG")).isEqualTo("JRPG");
+        assertThat(ui.genre("jrpg")).isEqualTo("JRPG");
+        assertThat(ui.genre("JRPG — японские ролевые игры")).isEqualTo("JRPG");
         assertThat(ui.genre("Shooter")).isEqualTo("Шутеры");
         assertThat(ui.genre("Metroidvania")).isEqualTo("Метроидвании");
         assertThat(ui.genre("Авторский жанр")).isEqualTo("Авторский жанр");

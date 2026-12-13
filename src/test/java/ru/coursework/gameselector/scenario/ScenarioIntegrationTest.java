@@ -246,8 +246,7 @@ class ScenarioIntegrationTest {
     void copyHasNewIdentityIndependentGoalsAndFrozenGenreLabel() throws Exception {
         var original = create(request(8));
         var originalId = UUID.fromString(original.get("id").asText());
-        genres.findById(genre).orElseThrow().rename("Renamed RPG");
-        genres.flush();
+        jdbc.update("update genres set name = 'Renamed RPG' where id = ?", genre);
         em.clear();
         var copy =
                 send(

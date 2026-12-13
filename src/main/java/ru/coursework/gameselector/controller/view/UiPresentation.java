@@ -7,6 +7,7 @@ import java.time.Instant;
 import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.List;
 import org.springframework.stereotype.Component;
 import ru.coursework.gameselector.model.catalog.CatalogLabels;
 
@@ -39,16 +40,10 @@ public class UiPresentation {
         return CatalogLabels.genre(value);
     }
 
-    /** Сокращает названия ролевых жанров только в списке предпочтений профиля. */
+    /** В предпочтениях профиля дополнительно сокращает название RPG. */
     public String preferenceGenre(String value) {
         String label = genre(value);
-        if (label.equalsIgnoreCase(CatalogLabels.genre("RPG"))) {
-            return "RPG";
-        }
-        if (label.equalsIgnoreCase(CatalogLabels.genre("JRPG"))) {
-            return "JRPG";
-        }
-        return label;
+        return label.equalsIgnoreCase(CatalogLabels.genre("RPG")) ? "RPG" : label;
     }
 
     public String language(String value) {
@@ -73,6 +68,10 @@ public class UiPresentation {
 
     public String platforms(Iterable<?> values) {
         return labels(values, false);
+    }
+
+    public String modes(List<String> codes) {
+        return codes.isEmpty() ? "нет данных" : String.join(", ", codes.stream().map(CatalogLabels::mode).toList());
     }
 
     private String labels(Iterable<?> values, boolean languages) {

@@ -236,6 +236,42 @@ class CatalogBrowserIntegrationTest {
     }
 
     @Test
+    void catalogNavigationIsSharedButManagementIsOnlyForAdmins() throws Exception {
+        var saved = game("Shared catalog");
+        String admin = mvc.perform(get("/games").cookie(adminCookie()))
+                .andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString();
+        assertThat(admin).containsOnlyOnce(">Каталог</a>")
+                .doesNotContain("Игры · ADMIN")
+                .contains("/admin/games/new", "/admin/games/" + saved.getId() + "/edit",
+                        "/admin/games/" + saved.getId() + "/delete");
+        String user = mvc.perform(get("/games").cookie(userCookie()))
+                .andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString();
+        assertThat(user).containsOnlyOnce(">Каталог</a>").doesNotContain("/admin/games");
+    }
+
+    @Test
+    void catalogDefaultsToTwelveGamesAndOffersFullRows() throws Exception {
+        for (int i = 1; i <= 13; i++) {
+            game("Game " + i);
+        }
+        String html = mvc.perform(get("/games"))
+                .andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString();
+        assertThat(html).containsOnlyOnce("Страница 1 из 2").contains("size=12");
+        assertThat(org.springframework.util.StringUtils.countOccurrencesOf(html, "<article")).isEqualTo(12);
+        String sizes = html.substring(html.indexOf("<select id=\"size\""));
+        assertThat(sizes.substring(0, sizes.indexOf("</select>")))
+                .containsSubsequence(">12</option>", ">24</option>", ">36</option>", ">48</option>")
+                .doesNotContain(">20</option>", ">50</option>");
+        String larger = mvc.perform(get("/games").param("size", "24"))
+                .andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString();
+        assertThat(org.springframework.util.StringUtils.countOccurrencesOf(larger, "<article")).isEqualTo(13);
+    }
+
+    @Test
     void nativeGetFormEmptyOptionalRangesDoNotBecomeInvalidNumbers() throws Exception {
         game("Native search");
         mvc.perform(
@@ -293,40 +329,6 @@ class CatalogBrowserIntegrationTest {
     }
 
     @Test
-    void staleGenreRetryDoesNotSilentlyAcquireCurrentVersion() throws Exception {
-        mvc.perform(
-                        post("/admin/genres/" + genre + "/edit")
-                                .cookie(adminCookie())
-                                .with(
-                                        org.springframework.security.test.web.servlet.request
-                                                .SecurityMockMvcRequestPostProcessors.csrf())
-                                .param("name", "Alpha")
-                                .param("version", "0"))
-                .andExpect(status().is3xxRedirection());
-        for (int attempt = 0; attempt < 2; attempt++) {
-            var conflict =
-                    mvc.perform(
-                                    post("/admin/genres/" + genre + "/edit")
-                                            .cookie(adminCookie())
-                                            .with(
-                                                    org.springframework.security.test.web.servlet.request
-                                                            .SecurityMockMvcRequestPostProcessors.csrf())
-                                            .param("name", "Beta")
-                                            .param("version", "0"))
-                            .andExpect(status().isConflict())
-                            .andReturn();
-            var row =
-                    java.util.regex.Pattern.compile(
-                                    "<form[^>]*action=\"/admin/genres/" + genre + "/edit\"[^>]*>(.*?)</form>",
-                                    java.util.regex.Pattern.DOTALL)
-                            .matcher(conflict.getResponse().getContentAsString());
-            assertThat(row.find()).isTrue();
-            assertThat(row.group(1)).contains("name=\"version\" value=\"0\"");
-        }
-        assertThat(genres.findById(genre).orElseThrow().getName()).isEqualTo("Alpha");
-    }
-
-    @Test
     void guestFiltersNullRatingsAndPageLinksRetainQuery() throws Exception {
         var first = game("Alpha");
         game("Alpha two");
@@ -358,6 +360,8 @@ class CatalogBrowserIntegrationTest {
                 .andExpect(status().isOk())
                 .andExpect(content().string(org.hamcrest.Matchers.containsString("нет данных")))
                 .andExpect(content().string(org.hamcrest.Matchers.containsString("Ролевые игры")))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("Одиночная игра")))
+                .andExpect(content().string(org.hamcrest.Matchers.not(org.hamcrest.Matchers.containsString("SINGLE_PLAYER"))))
                 .andExpect(content().string(org.hamcrest.Matchers.containsString("Русский")))
                 .andExpect(content().string(org.hamcrest.Matchers.containsString("PC")))
                 .andExpect(content().string(org.hamcrest.Matchers.containsString("01.01.2026 00:00")))
@@ -444,15 +448,11 @@ class CatalogBrowserIntegrationTest {
                                 .param("name", "Fresh"))
                 .andExpect(status().is3xxRedirection());
         var item = genres.findByNameIgnoreCase("Fresh").orElseThrow();
-        mvc.perform(
-                        post("/admin/genres/" + item.getId() + "/edit")
-                                .cookie(adminCookie())
-                                .with(
-                                        org.springframework.security.test.web.servlet.request
-                                                .SecurityMockMvcRequestPostProcessors.csrf())
-                                .param("name", "Renamed")
-                                .param("version", Long.toString(item.getVersion())))
-                .andExpect(status().is3xxRedirection());
+        var html = mvc.perform(get("/admin/genres").cookie(adminCookie()))
+                .andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString();
+        assertThat(html).contains("Fresh", "/admin/genres/" + item.getId() + "/delete")
+                .doesNotContain("Переименовать", "/edit", "name=\"version\"");
         mvc.perform(
                         post("/admin/genres/" + item.getId() + "/delete")
                                 .cookie(adminCookie())
