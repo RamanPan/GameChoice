@@ -1,0 +1,40 @@
+@startuml
+hide footbox
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontColor #18324A
+skinparam sequenceArrowColor #225779
+skinparam sequenceArrowFontSize 14
+skinparam sequenceLifeLineBorderColor #8295A7
+skinparam sequenceParticipantBorderColor #45617A
+skinparam sequenceGroupBorderColor #8295A7
+skinparam sequenceGroupBackgroundColor #EAF0F5
+skinparam sequenceMessageAlign center
+title 06  Сравнение выбранных игр
+
+participant "Браузер" as B #F1F5F9
+participant "Контроллер\n**ScenarioPages**" as C #DFEEFF
+participant "Представление\n**ResultPresentation**" as V #DFEEFF
+participant "Сервис\n**SelectionService**" as S #DCF5EF
+participant "Доступ к данным\n**SelectionStore** и JPA" as R #EDE9FE
+database "PostgreSQL" as D #EDE9FE
+
+B -> C : GET /selections/{id}/compare\ngameIds
+C -> S : get(owner, id)
+S -> R : get(owner, id)
+R -> D : Найти запуск по ID\nи владельцу
+D --> R : Снимок и рейтинг
+R --> S : SelectionResponse
+S --> C : Сохранённый результат
+C -> V : goals(result)
+V --> C : Цели из снимка
+C -> V : comparison(result, gameIds)
+V -> V : Проверить число игр,\nуникальность и наличие в рейтинге
+alt Выбрано от 3 до 5 разных игр из этого рейтинга
+    V --> C : Игры в порядке рейтинга
+    C --> B : 200 · selection/compare
+else Некорректный выбор
+    V --> C : INVALID_COMPARISON
+    C --> B : 400 · Ошибка выбора игр
+end
+@enduml

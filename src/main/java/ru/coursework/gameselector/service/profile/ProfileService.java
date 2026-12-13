@@ -1,0 +1,103 @@
+package ru.coursework.gameselector.service.profile;
+
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import ru.coursework.gameselector.dto.profile.ComputerCharacteristics;
+import ru.coursework.gameselector.dto.request.profile.ProfilePatch;
+import ru.coursework.gameselector.dto.response.profile.ProfileResponse;
+import ru.coursework.gameselector.entity.profile.UserProfileEntity;
+import ru.coursework.gameselector.exception.ApiException;
+import ru.coursework.gameselector.mapper.profile.ProfileMapper;
+import ru.coursework.gameselector.repository.catalog.GameRepository;
+import ru.coursework.gameselector.repository.catalog.GenreRepository;
+import ru.coursework.gameselector.repository.profile.UserProfileRepository;
+
+@Service
+@RequiredArgsConstructor
+public class ProfileService {
+    private final ProfileMapper responses;
+    private final UserProfileRepository profiles;
+    private final GenreRepository genres;
+    private final GameRepository games;
+    private final ObjectMapper mapper;
+
+    @Transactional(readOnly = true)
+    public ProfileResponse get(UUID currentUserId) {
+        return response(ownProfile(currentUserId));
+    }
+
+    @Transactional(readOnly = true)
+    public Set<String> availableLanguages() {
+        return games.findExistingLanguageCodes(
+                ru.coursework.gameselector.model.catalog.CatalogReferenceValues.LANGUAGES);
+    }
+
+    @Transactional(readOnly = true)
+    public Set<String> availablePlatforms() {
+        return ru.coursework.gameselector.model.catalog.CatalogReferenceValues.PLATFORMS;
+    }
+
+    @Transactional
+    public ProfileResponse patch(UUID currentUserId, ProfilePatch patch) {
+        UserProfileEntity profile = ownProfile(currentUserId);
+        if (patch.getDisplayName() != null) {
+            if (patch.getDisplayName().isBlank()) {
+                invalid("displayName", "Must not be blank");
+            }
+            profile.setDisplayName(patch.getDisplayName().strip());
+        }
+        if (patch.getPreferredLanguages() != null) {
+            Set<String> values = patch.getPreferredLanguages();
+            if (!values.isEmpty() && !games.findExistingLanguageCodes(values).equals(values)) {
+                invalid("preferredLanguages", "Unknown catalog language");
+            }
+            profile.setPreferredLanguages(mapper.valueToTree(values));
+        }
+        if (patch.getPreferredPlatforms() != null) {
+            Set<String> values = patch.getPreferredPlatforms();
+            if (!availablePlatforms().containsAll(values)) {
+                invalid("preferredPlatforms", "Unknown platform code");
+            }
+            profile.setPreferredPlatforms(mapper.valueToTree(values));
+        }
+        if (patch.getPreferredGenreIds() != null) {
+            var existing = genres.findAllById(patch.getPreferredGenreIds());
+            if (existing.size() != patch.getPreferredGenreIds().size()) {
+                invalid("preferredGenreIds", "Unknown genre");
+            }
+            new HashSet<>(profile.getPreferredGenres()).forEach(profile::removePreferredGenre);
+            existing.forEach(profile::addPreferredGenre);
+        }
+        if (patch.getComputerCharacteristics() != null) {
+            profile.setComputerCharacteristics(mapper.valueToTree(patch.getComputerCharacteristics()));
+        }
+        profiles.flush();
+        return response(profile);
+    }
+
+    private UserProfileEntity ownProfile(UUID currentUserId) {
+        return profiles.findWithGenresByUserId(currentUserId)
+                .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "PROFILE_NOT_FOUND", "Profile not found"));
+    }
+
+    private ProfileResponse response(UserProfileEntity profile) {
+        return responses.response(
+                profile,
+                mapper.convertValue(profile.getPreferredLanguages(), new TypeReference<Set<String>>() {}),
+                mapper.convertValue(profile.getPreferredPlatforms(), new TypeReference<Set<String>>() {}),
+                mapper.convertValue(profile.getComputerCharacteristics(), ComputerCharacteristics.class));
+    }
+
+    private void invalid(String field, String message) {
+        throw new ApiException(
+                HttpStatus.BAD_REQUEST, "VALIDATION_FAILED", "Invalid profile fields", Map.of(field, message));
+    }
+}

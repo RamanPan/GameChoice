@@ -1,0 +1,35 @@
+@startuml
+hide footbox
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontColor #18324A
+skinparam sequenceArrowColor #225779
+skinparam sequenceArrowFontSize 14
+skinparam sequenceLifeLineBorderColor #8295A7
+skinparam sequenceParticipantBorderColor #45617A
+skinparam sequenceGroupBorderColor #8295A7
+skinparam sequenceGroupBackgroundColor #EAF0F5
+skinparam sequenceMessageAlign center
+title 01  Вход в систему
+
+participant "Браузер" as B #F1F5F9
+participant "Безопасность\n**Spring Security**" as A #DFEEFF
+participant "Сервис учётных записей\n**AccountUserDetailsService**" as S #DCF5EF
+participant "Репозиторий\n**UserRepository**" as R #EDE9FE
+database "PostgreSQL" as D #EDE9FE
+
+B -> A : POST /login\nemail, password, _csrf
+A -> S : loadUserByUsername(email)
+S -> R : findByNormalizedEmail(email)\nпосле нормализации
+R -> D : Найти пользователя\nи его роли
+D --> R : users, roles
+R --> S : UserEntity
+S --> A : AccountPrincipal\nхеш пароля, статус и роли
+A -> A : Проверить статус учётной записи\nи пароль через BCrypt
+alt Вход разрешён
+    A -> A : JwtTokenService.issue(principal)
+    A --> B : 303 /profile\nSet-Cookie с JWT
+else Ошибка входа
+    A --> B : 303 /login?error
+end
+@enduml

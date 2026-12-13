@@ -1,16 +1,19 @@
 package ru.coursework.gameselector.shared.web;
 
+import static org.assertj.core.api.Assertions.assertThat;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.List;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
-import static org.assertj.core.api.Assertions.assertThat;
+import ru.coursework.gameselector.controller.view.UiPresentation;
 
 class UiPresentationTest {
     private final UiPresentation ui = new UiPresentation();
 
-    @Test void roundsOnlyForDisplayAndPreservesMissingValues() {
+    @Test
+    void roundsOnlyForDisplayAndPreservesMissingValues() {
         var original = new BigDecimal("1.23456789");
         assertThat(ui.number(original)).isEqualTo("1,235");
         assertThat(original.toPlainString()).isEqualTo("1.23456789");
@@ -22,29 +25,31 @@ class UiPresentationTest {
         assertThat(ui.number(json.valueToTree(new BigDecimal("0.0001234")))).isEqualTo("0");
     }
 
-    @Test void formatsDatesWithOnlyDateHoursAndMinutes() {
-        assertThat(ui.date(Instant.parse("2026-11-13T23:45:12Z")))
-                .isEqualTo("13.11.2026 23:45");
+    @Test
+    void formatsDatesWithOnlyDateHoursAndMinutes() {
+        assertThat(ui.date(Instant.parse("2026-11-13T23:45:12Z"))).isEqualTo("13.11.2026 23:45");
         assertThat(ui.date(null)).isEqualTo("нет данных");
     }
 
-    @Test void localizesCatalogAndSnapshotLabels() {
+    @Test
+    void localizesCatalogAndSnapshotLabels() {
         assertThat(ui.genre("RPG")).isEqualTo("Ролевые игры");
         assertThat(ui.genre("Strategy")).isEqualTo("Стратегии");
         assertThat(ui.genre("JRPG")).isEqualTo("JRPG — японские ролевые игры");
         assertThat(ui.genre("Shooter")).isEqualTo("Шутеры");
         assertThat(ui.genre("Metroidvania")).isEqualTo("Метроидвании");
         assertThat(ui.genre("Авторский жанр")).isEqualTo("Авторский жанр");
-        assertThat(ui.platforms(List.of("WINDOWS", "PS5", "NINTENDO_SWITCH")))
-                .isEqualTo("PC, PS5, Nintendo Switch");
+        assertThat(ui.platforms(List.of("WINDOWS", "PS5", "NINTENDO_SWITCH"))).isEqualTo("PC, PS5, Nintendo Switch");
         assertThat(ui.language("ru")).isEqualTo("Русский");
         assertThat(ui.languages(List.of("ru", "de", "ja"))).isEqualTo("Русский, Японский");
         assertThat(ui.platform("NINTENDO_SWITCH_2")).isEqualTo("Nintendo Switch 2");
     }
 
-    @Test void localizesResultStatuses() {
-        assertThat(ui.status(ru.coursework.gameselector.selection.domain.SelectionStatus.SUCCESS)).isEqualTo("Успешно");
-        assertThat(ui.status(ru.coursework.gameselector.selection.domain.SelectionStatus.NO_ALTERNATIVES)).isEqualTo("Нет подходящих игр");
-        assertThat(ui.status(ru.coursework.gameselector.selection.domain.SelectionStatus.ERROR)).isEqualTo("Ошибка");
+    @Test
+    void localizesResultStatuses() {
+        assertThat(ui.status(ru.coursework.gameselector.enums.selection.SelectionStatus.SUCCESS)).isEqualTo("Успешно");
+        assertThat(ui.status(ru.coursework.gameselector.enums.selection.SelectionStatus.NO_ALTERNATIVES))
+                .isEqualTo("Нет подходящих игр");
+        assertThat(ui.status(ru.coursework.gameselector.enums.selection.SelectionStatus.ERROR)).isEqualTo("Ошибка");
     }
 }

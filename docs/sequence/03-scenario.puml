@@ -1,0 +1,40 @@
+@startuml
+hide footbox
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontColor #18324A
+skinparam sequenceArrowColor #225779
+skinparam sequenceArrowFontSize 14
+skinparam sequenceLifeLineBorderColor #8295A7
+skinparam sequenceParticipantBorderColor #45617A
+skinparam sequenceGroupBorderColor #8295A7
+skinparam sequenceGroupBackgroundColor #EAF0F5
+skinparam sequenceMessageAlign center
+title 03  Создание сценария подбора
+
+participant "Браузер" as B #F1F5F9
+participant "Контроллер\n**ScenarioPages**" as C #DFEEFF
+participant "Сервис\n**ScenarioService**" as S #DCF5EF
+participant "Репозитории JPA\n**UserRepository**\n**SelectionScenarioRepository**" as R #EDE9FE
+database "PostgreSQL" as D #EDE9FE
+
+B -> C : POST /scenarios\nScenarioForm
+C -> C : Проверить поля формы\nи вызвать toCreateRequest(form)
+C -> S : create(owner, request)
+S -> S : ScenarioValidator проверяет\nцели, веса и фильтры
+alt Параметры корректны
+    S -> R : findById(owner)
+    R -> D : Найти владельца в users
+    D --> R : Данные пользователя
+    R --> S : UserEntity
+    S -> R : saveAndFlush(scenario)
+    R -> D : Сохранить сценарий,\nкритерии и жанры
+    D --> R : Записи созданы
+    R --> S : SelectionScenarioEntity
+    S --> C : ScenarioResponse
+    C --> B : Переход на\n/scenarios/{id}/edit
+else Ошибка проверки параметров
+    S --> C : ApiException с ошибками полей
+    C --> B : 400 · scenario/form
+end
+@enduml

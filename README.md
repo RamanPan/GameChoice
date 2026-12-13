@@ -1,88 +1,20 @@
-# GameChoice — выбор игры методом Chebyshev Goal Programming
+# GameChoice — подбор игр методом Чебышёвского целевого программирования
 
-Курсовая СППР: Java 21 / Spring Boot 3, PostgreSQL / Liquibase, JWT / CSRF,
-Thymeleaf / Bootstrap 5 и Python CLI. Пользователь задаёт 8 целей, получает
-рейтинг с объяснением ограничивающего критерия, сравнивает 3–5 игр и сохраняет
-историю. Минимум 6 критериев должны быть активны.
+Курсовой проект по СППР. Пользователь задаёт цели и их веса, применяет фильтры к каталогу и получает ранжированный список игр с объяснением отклонений. Сценарий поддерживает восемь критериев, для расчёта нужны минимум шесть активных. Интерфейс позволяет сравнить от трёх до пяти игр из одного результата и вернуться к подбору через историю.
 
-Демо содержит 27 **существующих** игр: Portal 2, Terraria, Hollow Knight,
-Stardew Valley, Hades, The Witcher 3 и другие. Названия, разработчики,
-издатели, платформы, жанры и ссылки сверены с публичными карточками Steam;
-числовые показатели, возраст и требования ПК — **демонстрационные данные**,
-`is_demo=true`, а не официальная статистика Steam/Metacritic/HLTB.
-У Firewatch намеренно отсутствует critic rating. Детали происхождения:
-[demo-data.md](docs/demo-data.md).
+Стек проекта — Java 21, Spring Boot 3.5.16, Spring Data JPA, PostgreSQL 17, Liquibase, Thymeleaf, Bootstrap 5 и Python 3.10+.
 
-Для защиты: [объяснение метода](docs/course-defense.md),
-[сценарий на 5–7 минут](docs/demo-script.md),
-[фактическая приёмка](docs/acceptance-report.md).
+## Быстрый запуск в Docker
 
-## Требования
+Понадобятся Docker Engine или Docker Desktop с Compose v2 и поддержкой Linux-контейнеров. Скопируйте `.env.example` в `.env` командой `cp .env.example .env` или `Copy-Item .env.example .env` в PowerShell. Если `.env` уже настроен, используйте его.
 
-Для запуска на host: JDK **21**, Python **3.10+**, Docker Engine/Desktop с
-Compose v2 и доступом к Linux containers. Maven **3.9.16** скачает Wrapper
-(`mvnw` / `mvnw.cmd`, закреплён SHA-256); установленный Maven не обязателен.
-`JAVA_HOME` должен указывать на JDK 21. Python использует только standard library.
-Для полного Docker-варианта на host нужны только Docker/Compose: Java 21,
-Maven и Python 3 устанавливаются **в образе**, Python host не используется.
-Первый build требует сети для Maven dependencies и base images/packages.
-
-## Настройка
-
-Из корня чистого checkout (не перезаписывайте уже настроенный `.env`):
-
-```sh
-cp .env.example .env
-```
-
-Windows PowerShell:
-
-```powershell
-Copy-Item .env.example .env
-$env:JAVA_HOME='C:/path/to/jdk-21'
-py -3 -c "import sys; print(sys.executable)"
-```
-
-Отредактируйте `.env`: собственный `POSTGRES_PASSWORD`, `JWT_SECRET`, при
-необходимости `POSTGRES_PORT` (например 55432). JWT_SECRET — Base64 минимум
-32 случайных байт. Сгенерировать значение можно командой ниже; вставьте его
-только в `.env`, не публикуйте:
+Укажите в `.env` собственный `POSTGRES_PASSWORD` и `JWT_SECRET`. Ключ JWT должен быть Base64-строкой, декодируемой как минимум в 32 случайных байта. Если Python установлен локально, ключ можно сгенерировать так (в Windows замените `python3` на `py -3`):
 
 ```sh
 python3 -c "import base64,secrets; print(base64.b64encode(secrets.token_bytes(48)).decode())"
 ```
 
-На Windows используйте `py -3 -c ...`. Формат `.env`: `KEY=value`, без кавычек,
-shell-подстановок и пробелов по краям. Для паролей удобно использовать случайные
-буквы/цифры; избегайте `$`, `#`, `\` из-за различий Compose и Java properties.
-Файл игнорируется Git и исключён из Docker build context.
-
-Для host в `.env` задайте `PYTHON_EXECUTABLE` абсолютным путём из `sys.executable`
-на Windows (прямые `/` допустимы). Значение `py -3` не подходит для ProcessBuilder:
-это команда с аргументом, а настройка принимает путь к одному executable.
-В Docker всегда используется свой `python3` и `/app/python/selection_engine.py`.
-
-## Запуск: PostgreSQL в Docker, Java на host
-
-```sh
-docker compose up -d db
-./mvnw spring-boot:run
-```
-
-Windows:
-
-```powershell
-docker compose up -d db
-.\mvnw.cmd spring-boot:run
-```
-
-Maven `spring-boot:run` по умолчанию выбирает `local,demo` (настройка в pom.xml).
-Профиль `local` импортирует `.env`, задаёт localhost JDBC и HTTP cookies,
-`demo` — отдельный Liquibase changelog с 27 играми. Для host-каталога без demo
-добавьте `-Dspring-boot.run.profiles=local`. Docker app явно выбирает `local,demo`.
-Переменные процесса имеют приоритет над `.env`. Остановка Java: Ctrl+C.
-
-## Полный запуск в Docker
+Запишите значение в `.env` в формате `KEY=value`. Файл игнорируется Git и исключён из Docker build context.
 
 ```sh
 docker compose config --quiet
@@ -90,166 +22,109 @@ docker compose --profile app up -d --build --wait
 docker compose --profile app ps
 ```
 
-Откройте <http://localhost:8080/games>. Дождитесь `healthy` у app и db.
-Вариант foreground: `docker compose --profile app up --build`.
-Остановка с сохранением каталога/истории:
+Откройте <http://localhost:8080/games>. Если задан `APP_PORT`, используйте этот порт. JVM и Python для приложения находятся в образе. При первом запуске нужна сеть для загрузки образов, пакетов и Maven-зависимостей.
+
+Команда `docker compose --profile app down` останавливает контейнеры с сохранением данных в томе `postgres_data`. При повторном запуске используйте действующие учётные данные уже инициализированной БД.
+
+## Локальная разработка
+
+Для запуска Java вне контейнера нужны JDK 21, Python 3.10+ и Docker для PostgreSQL. Укажите путь к JDK в `JAVA_HOME`. Maven Wrapper скачает Maven 3.9.16 с проверкой SHA-256. Движок подбора использует стандартную библиотеку Python.
+
+В Linux и macOS:
 
 ```sh
-docker compose --profile app down
+docker compose up -d --wait db
+./mvnw spring-boot:run
 ```
 
-Не запускайте host и app-контейнер одновременно на одном порту8080.
-`APP_PORT` меняет опубликованный порт контейнера; host при необходимости
-настройте через `SERVER_PORT`. PostgreSQL доступен только на loopback.
-Named volume `postgres_data` сохраняет данные между перезапусками.
-Смена пароля в `.env` не меняет пароль существующего PostgreSQL volume.
-Не удаляйте volume с нужными данными; используйте прежние credentials либо
-отдельный Compose project для чистой демонстрации.
+В Windows PowerShell:
 
-## USER, ADMIN и два демонстрационных сценария
+```powershell
+py -3 -c "import sys; print(sys.executable)"
+docker compose up -d --wait db
+.\mvnw.cmd spring-boot:run
+```
 
-USER создаётся на <http://localhost:8080/register>. Политика пароля:
-12–64 символа, верхний/нижний регистр, цифра, специальный символ, ≤72 байт UTF-8.
-Вход — <http://localhost:8080/login>. Пароли сохраняются только как BCrypt.
+На Windows укажите полученный путь в `PYTHON_EXECUTABLE` в `.env`. Java запускает один исполняемый файл, поэтому укажите путь к `python.exe` без аргументов.
 
-Для ADMIN до старта задайте собственные `DEMO_ADMIN_EMAIL` и
-`DEMO_ADMIN_PASSWORD` в `.env`. Bootstrap активен только в профиле `demo`,
-валидирует пару и создаёт **новый** аккаунт USER+ADMIN. Существующий аккаунт
-не повышается в роли и не получает новый пароль. После создания можно очистить
-эти две переменные и перезапустить приложение: вход сохранится. Никакого
-общего demo-пароля или JWT secret в Git нет.
+`spring-boot:run` по умолчанию использует профили `local,demo`. Профиль `local` загружает `.env` и настраивает локальную БД и HTTP-cookie. Профиль `demo` добавляет демонстрационные данные отдельным changelog Liquibase. Для запуска только с `local` добавьте `-Dspring-boot.run.profiles=local`. Если БД уже содержит демо-данные от предыдущего запуска, они сохранятся. Для параллельного запуска Java и контейнера приложения задайте разные порты через `SERVER_PORT` и `APP_PORT`.
 
-Для создания двух сценариев через настоящий API можно использовать helper
-(host Python нужен только для этого необязательного helper). Выберите новый
-email и собственный пароль через environment:
+## Демонстрация
+
+На странице `/register` создаётся учётная запись с ролью `USER`. Пароль должен содержать 12–64 символа, в том числе буквы в обоих регистрах, цифру и специальный символ. Ограничение для BCrypt — 72 байта UTF-8. Для входа используйте `/login`.
+
+Чтобы создать администратора, до запуска с профилем `demo` задайте `DEMO_ADMIN_EMAIL` и `DEMO_ADMIN_PASSWORD` в `.env`. Bootstrap создаёт новую учётную запись с ролями `USER` и `ADMIN` и сохраняет роль и пароль уже зарегистрированного пользователя. После создания администратора переменные можно удалить из `.env`.
+
+В демо-каталоге 27 существующих игр, в том числе Portal 2, Terraria и Hollow Knight. Числовые показатели, возрастные ограничения и характеристики ПК заданы для учебных расчётов. Такие записи помечены `is_demo=true`. У Firewatch намеренно отсутствует оценка критиков, чтобы показать исключение игры при активном критерии. [Миграция демо-каталога](src/main/resources/db/changelog/changes/007-demo-catalog.sql)
+
+Для создания двух демонстрационных сценариев и проверки результатов задайте новый адрес в `DEMO_USER_EMAIL`, пароль в `DEMO_USER_PASSWORD` и запустите помощник:
 
 ```sh
-export DEMO_USER_EMAIL='your-demo-user@example.test'
-read -rs DEMO_USER_PASSWORD; export DEMO_USER_PASSWORD
 python3 scripts/demo/verify_demo.py --url http://localhost:8080
 ```
 
-PowerShell (пароль не попадает в историю команд):
-
-```powershell
-$env:DEMO_USER_EMAIL='your-demo-user@example.test'
-$env:DEMO_USER_PASSWORD=[System.Net.NetworkCredential]::new('',(Read-Host 'USER password' -AsSecureString)).Password
-py -3 scripts/demo/verify_demo.py --url http://localhost:8080
-Remove-Item Env:DEMO_USER_PASSWORD
-```
-
-Helper регистрирует нового USER, сохраняет оба сценария и результаты,
-проверяет весь ranking, историю, HTML login/compare3 и CSRF; печатает ссылки
-результатов без токенов/паролей. Повтор с тем же email вернёт409 — используйте
-уже созданные сценарии в UI либо новый email.
-Fixtures доступны отдельно в `python/examples/demo/*-scenario.json` для
-`POST /api/v1/scenarios`; `*-engine.json` — вход production Python CLI.
-
-На неизменённом demo-каталоге balanced (цена вес1): **Hollow Knight**,
-z=0.5, S=1.05; budget (цена вес5): **Terraria**, z=0.9, S=0.9.
-Это расчёт по учебным значениям, не объективный рейтинг качества игр.
+Помощник регистрирует пользователя, создаёт сценарии, сохраняет подборы и печатает ссылки на результаты. Для повторного запуска используйте новый адрес. Примеры запросов и входных данных движка находятся в [python/examples/demo](python/examples/demo).
 
 ## Страницы и API
 
-| URL | Доступ / назначение |
+| Маршрут | Назначение |
 | --- | --- |
-| `/health` | public liveness, `UP` |
-| `/games`, `/games/{id}` | публичный каталог и карточка |
-| `/register`, `/login` | регистрация и вход |
-| `/profile` | собственный профиль USER/ADMIN |
-| `/scenarios`, `/scenarios/new`, `/scenarios/{uuid}/edit` | собственные цели/фильтры, copy/run/delete |
-| `/selections`, `/selections/{uuid}` | собственная история и объяснение |
-| `/selections/{uuid}/compare?gameIds=900005&gameIds=900006&gameIds=900024` | compare3, только ID из этого результата |
-| `/admin/games`, `/admin/genres` | ADMIN управление каталогом |
-| `POST /api/v1/auth/register`, `/api/v1/auth/login` | выдача собственного Bearer JWT |
-| `/api/v1/profile`, `/api/v1/games`, `/api/v1/reference/*` | API с Bearer |
-| `/api/v1/scenarios`, `/api/v1/selections` | API сценариев, расчётов, истории с ownership |
-| `/api/v1/admin/games`, `/api/v1/admin/genres` | ADMIN API |
+| `GET /health` | Проверка доступности приложения. Ответ `UP` |
+| `/games`, `/games/{id}` | Публичный каталог и карточка игры |
+| `/register`, `/login`, `/profile` | Регистрация, вход и личные настройки |
+| `/scenarios`, `/scenarios/new`, `/scenarios/{id}/edit` | Сценарии, цели и фильтры пользователя |
+| `/selections`, `/selections/{id}` | История и объяснение результата |
+| `/selections/{id}/compare` | Сравнение по повторяющемуся параметру `gameIds` |
+| `/admin/games`, `/admin/genres` | Управление каталогом с ролью `ADMIN` |
+| `POST /api/v1/auth/register` | Создание пользователя, ответ `201 Created` |
+| `POST /api/v1/auth/login` | Выдача Bearer JWT |
+| `/api/v1/profile`, `/api/v1/games`, `/api/v1/reference/*` | Профиль, каталог и справочники по Bearer JWT |
+| `/api/v1/scenarios`, `/api/v1/selections` | Сценарии, расчёты и история текущего пользователя |
+| `/api/v1/admin/games`, `/api/v1/admin/genres` | API управления каталогом с ролью `ADMIN` |
 
-API принимает только `Authorization: Bearer <JWT>`; browser использует
-HttpOnly JWT-cookie и CSRF на изменяющих формах. Чужие scenario/result →404,
-USER→ADMIN →403. Logout browser удаляет cookie; Bearer живёт до TTL.
-Контракты: [auth](docs/authentication.md), [catalog](docs/api.md),
-[scenarios](docs/scenarios-api.md), [selection](docs/selections-api.md).
+Защищённые API-маршруты принимают `Authorization: Bearer <JWT>`. Браузер использует HttpOnly-cookie и проверку CSRF для изменяющих запросов. Запрос чужого сценария или результата возвращает `404`, а запрос административного маршрута без роли `ADMIN` — `403`. [Аутентификация](docs/authentication.md) · [Каталог](docs/api.md) · [Сценарии](docs/scenarios-api.md) · [Подбор и история](docs/selections-api.md)
+
+## Структура проекта
+
+Java-приложение собрано в одном Maven-модуле `ru.coursework:game-selector`. Точка входа — `ru.coursework.gameselector.Application`. Внутри слоёв используются предметные подпакеты `auth`, `catalog`, `profile`, `scenario` и `selection`, например `service.catalog`, `entity.scenario` и `dto.response.selection`.
+
+| Пакет или каталог | Ответственность |
+| --- | --- |
+| `controller` | REST API и HTML-страницы |
+| `service`, `validation` | Операции приложения, транзакционные границы и проверка входных данных |
+| `repository`, `entity` | Запросы Spring Data JPA и модели PostgreSQL. Пакетные выборки каталога и счётчик активных критериев используют интерфейсные проекции |
+| `dto`, `mapper` | Запросы, ответы, формы и преобразования MapStruct 1.6.3 |
+| `config.security`, `security` | Настройки JWT, привязанные к record, и отдельные цепочки безопасности для API и HTML |
+| `client.python`, `python/selection_engine.py` | Запуск отдельного процесса Python и передача JSON через stdin/stdout |
+| `src/main/resources` | Thymeleaf-шаблоны, статика, конфигурация и миграции Liquibase |
+
+Maven генерирует реализации MapStruct в `target/generated-sources/annotations`. Lombok генерирует конструкторы и аксессоры на этапе компиляции. Сохранённые результаты хранят снимки исходных данных, поэтому последующие изменения каталога или сценария не пересчитывают историю. [Математическая модель](docs/decision-model.md) · [Протокол Python](docs/python-contract.md) · [Хранение результатов](docs/persistence.md)
 
 ## Проверки
 
 ```sh
-./mvnw -B clean verify
 ./mvnw -B -DrequireDocker=true clean verify
 python3 -m unittest discover -s python/tests -v
-python3 scripts/demo/verify_demo.py
-python3 scripts/qa/check_repository.py
 git diff --check
-git status --short
 ```
 
-Windows: `./mvnw` заменяется на `.\mvnw.cmd`, `python3` на `py -3`.
-Для Java→Python tests задайте `PYTHON_EXECUTABLE` реальным путём Python.
-`-DrequireDocker=true` обязателен для строгой приёмки: без Docker часть
-интеграций иначе skipped. Используется настоящий PostgreSQL Testcontainers,
-без H2; рабочая Compose-БД не изменяется тестами. Performance fixture содержит
-200 synthetic кандидатов ×8 целей, а рабочий каталог —27 записей.
+В Windows используйте `.\mvnw.cmd` и `py -3`. Для Java-тестов интеграции с Python при необходимости задайте `PYTHON_EXECUTABLE` в окружении. Флаг `-DrequireDocker=true` требует доступного Docker. Интеграционные тесты запускают PostgreSQL через Testcontainers в отдельном контейнере. Собранный JAR находится в `target/game-selector-0.0.1-SNAPSHOT.jar`.
 
-Дополнительные Windows smoke runners:
-
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File scripts/qa/release-smoke.ps1 -PythonExecutable C:/path/to/python.exe
-powershell -NoProfile -ExecutionPolicy Bypass -File scripts/qa/browser-smoke.ps1 -PythonExecutable C:/path/to/python.exe
-```
-
-Первый создаёт отдельный уникальный Compose project на портах18080/55439,
-fresh volume, временные credentials, проверяет реальные USER/ADMIN, полный
-ranking, restart/SIGTERM и удаляет только свои контейнеры/volume. Второй
-запускает реальный Chromium/Edge с CDP, использует Compose db, отдельную
-временную БД и собранный `target/*.jar`. Release-логи — в игнорируемом
-`.tools/release/`, browser-логи/экраны — в `target/qa/`. Реальные demo-кадры
-включены отдельно в [docs/screenshots](docs/screenshots/README.md).
-Конкретные выполненные команды и ограничения — [acceptance report](docs/acceptance-report.md).
+Дополнительные браузерные и контейнерные проверки для Windows описаны в [плане тестирования](docs/test-plan.md). Скрипты лежат в [scripts/qa](scripts/qa).
 
 ## Переменные окружения
 
-| Переменная | Значение / смысл |
+| Переменная | Назначение |
 | --- | --- |
-| `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD` | имя/пользователь/обязательный собственный пароль db |
-| `POSTGRES_PORT` | host port PostgreSQL, default5432 |
-| `DB_URL`, `DB_USERNAME`, `DB_PASSWORD` | явное переопределение JDBC для host; контейнер использует db:5432 |
-| `JWT_SECRET` | обязательный Base64 ≥32 random bytes |
-| `JWT_TTL` | default15m |
-| `JWT_COOKIE_SECURE` | false для local HTTP, true для HTTPS |
-| `SPRING_PROFILES_ACTIVE` | окружение при запуске jar; demo требует local,demo; Maven задаёт profiles в plugin |
-| `PYTHON_EXECUTABLE`, `PYTHON_SCRIPT` | executable и существующий script path; default python3, python/selection_engine.py |
-| `PYTHON_TIMEOUT` | default5s, максимум5s |
-| `PYTHON_MAX_PROCESSES` | default2; pipe/input/output limits см. application.yml |
-| `DEMO_ADMIN_EMAIL`, `DEMO_ADMIN_PASSWORD` | opt-in bootstrap нового ADMIN, только demo |
-| `DEMO_USER_EMAIL`, `DEMO_USER_PASSWORD` | только helper создания двух сценариев |
-| `APP_PORT` | Docker app host port, default8080 |
+| `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD` | Имя БД, пользователь и пароль. Имя и пользователь по умолчанию — `game_selector` |
+| `POSTGRES_PORT` | Опубликованный порт PostgreSQL, по умолчанию `5432` |
+| `DB_URL`, `DB_USERNAME`, `DB_PASSWORD` | Переопределение JDBC-настроек |
+| `JWT_SECRET`, `JWT_TTL` | Обязательный ключ и срок действия токена, по умолчанию `15m` |
+| `JWT_COOKIE_SECURE`, `JWT_COOKIE_DOMAIN` | Флаг Secure и необязательный домен cookie. В профиле `local` Secure по умолчанию выключен |
+| `PYTHON_EXECUTABLE`, `PYTHON_SCRIPT` | Исполняемый файл и скрипт. По умолчанию `python3` и `python/selection_engine.py` |
+| `PYTHON_TIMEOUT`, `PYTHON_MAX_PROCESSES` | Тайм-аут расчёта `5s` и максимум два одновременных процесса по умолчанию |
+| `DEMO_ADMIN_EMAIL`, `DEMO_ADMIN_PASSWORD` | Создание нового администратора в профиле `demo` |
+| `APP_PORT`, `SERVER_PORT` | Опубликованный порт контейнера и порт локального приложения соответственно. По умолчанию `8080` |
+| `SPRING_PROFILES_ACTIVE` | Выбор Spring-профилей при прямом запуске JAR |
 
-## Диагностика
-
-DB connection refused: `docker compose ps db`, `docker compose logs --tail 80 db`,
-проверьте `POSTGRES_PORT`/`DB_URL`, свободный порт и readiness healthcheck.
-Password authentication failed после смены `.env`: проверьте credentials уже
-существующего volume. `docker compose config --quiet` проверяет конфигурацию;
-полный `config` раскрывает секреты, не публикуйте его вывод.
-
-Invalid JWT secret: сгенерируйте новый Base64 ключ описанным способом;
-при смене ключа старые токены перестанут работать. Ошибка cookie/login на HTTP:
-проверьте `local` и `JWT_COOKIE_SECURE=false`.
-
-Python startup/path error: из корня проверьте
-`python3 --version`, `python3 scripts/demo/verify_demo.py`, существование
-`python/selection_engine.py`, `PYTHON_EXECUTABLE` без аргументов. На Windows
-найдите executable через `py -3 -c "import sys; print(sys.executable)"`.
-Timeout/ошибка процесса →503, без ложного победителя и успешной записи истории;
-смотрите category в server logs. «Нет альтернатив» — отдельный бизнес-результат,
-проверьте фильтры и missing values, это не ошибка Python.
-
-В Docker: `docker compose logs --tail 100 app`,
-`docker compose exec app python3 --version`, `docker compose exec app id`.
-Обложки требуют доступа к Steam CDN; при отсутствии сети UI использует локальный
-`/assets/game-cover.svg`, Bootstrap уже находится в репозитории.
-
-Исходная [постановка](docs/requirements/СППР_Постановка_курсовой_Chebyshev_Goal_Programming_Игры.docx),
-[test-plan](docs/test-plan.md), [архитектура](docs/architecture.md),
-[математический контракт](docs/decision-model.md), [Python integration](docs/integration-python.md).
+При ошибке подключения к БД начните с `docker compose ps db` и `docker compose logs --tail 80 db`. Если вход на локальном HTTP не сохраняется, проверьте профиль `local` и `JWT_COOKIE_SECURE=false`. При ошибке запуска подбора проверьте, что `PYTHON_EXECUTABLE` указывает на исполняемый файл и доступен `PYTHON_SCRIPT`. Ошибка процесса возвращает `503`. «Нет альтернатив» — отдельный результат, при котором стоит проверить фильтры и значения активных критериев.

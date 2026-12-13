@@ -1,0 +1,40 @@
+@startuml
+hide footbox
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontColor #18324A
+skinparam sequenceArrowColor #225779
+skinparam sequenceArrowFontSize 14
+skinparam sequenceLifeLineBorderColor #8295A7
+skinparam sequenceParticipantBorderColor #45617A
+skinparam sequenceGroupBorderColor #8295A7
+skinparam sequenceGroupBackgroundColor #EAF0F5
+skinparam sequenceMessageAlign center
+title 05  Просмотр результата из истории
+
+participant "Браузер" as B #F1F5F9
+participant "Контроллер\n**ScenarioPages**" as C #DFEEFF
+participant "Сервис\n**SelectionService**" as S #DCF5EF
+participant "Доступ к данным\n**SelectionStore** и JPA" as R #EDE9FE
+database "PostgreSQL" as D #EDE9FE
+
+== Список запусков ==
+B -> C : GET /selections
+C -> S : historyForBrowser(\nowner, page, size)
+S -> R : historyForBrowser(\nowner, page, size)
+R -> D : Запуски владельца по дате\nи победители с rank = 1
+D --> R : Результаты и первые места
+R --> S : SelectionHistoryView
+S --> C : Страница истории
+C --> B : 200 · selection/history
+
+== Выбранный запуск ==
+B -> C : GET /selections/{id}
+C -> S : get(owner, id)
+S -> R : get(owner, id)
+R -> D : findByIdAndOwnerId(id, owner)\nчерез SelectionResultRepository
+D --> R : Снимок и строки рейтинга
+R --> S : SelectionResponse
+S --> C : Рейтинг и отклонения
+C --> B : 200 · scenario/receipt
+@enduml

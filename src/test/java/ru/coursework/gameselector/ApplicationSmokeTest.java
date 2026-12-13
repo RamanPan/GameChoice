@@ -1,30 +1,29 @@
 package ru.coursework.gameselector;
 
-import javax.sql.DataSource;
-
-import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.context.ApplicationContext;
-import org.springframework.test.context.DynamicPropertyRegistry;
-import org.springframework.test.context.DynamicPropertySource;
-import org.springframework.test.context.bean.override.mockito.MockitoBean;
-import org.springframework.security.web.csrf.CsrfToken;
-import org.springframework.test.context.ActiveProfiles;
-import org.springframework.test.web.servlet.MockMvc;
-import ru.coursework.gameselector.auth.infrastructure.persistence.UserRepository;
-import ru.coursework.gameselector.auth.infrastructure.persistence.RoleRepository;
-import ru.coursework.gameselector.profile.infrastructure.persistence.UserProfileRepository;
-import ru.coursework.gameselector.catalog.infrastructure.persistence.GenreRepository;
-import ru.coursework.gameselector.catalog.infrastructure.persistence.GameRepository;
-import ru.coursework.gameselector.security.TestJwtKey;
-
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+import javax.sql.DataSource;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.context.ApplicationContext;
+import org.springframework.security.web.csrf.CsrfToken;
+import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.context.DynamicPropertyRegistry;
+import org.springframework.test.context.DynamicPropertySource;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
+import org.springframework.test.web.servlet.MockMvc;
+import ru.coursework.gameselector.repository.auth.RoleRepository;
+import ru.coursework.gameselector.repository.auth.UserRepository;
+import ru.coursework.gameselector.repository.catalog.GameRepository;
+import ru.coursework.gameselector.repository.catalog.GenreRepository;
+import ru.coursework.gameselector.repository.profile.UserProfileRepository;
+import ru.coursework.gameselector.security.TestJwtKey;
 
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -36,18 +35,18 @@ class ApplicationSmokeTest {
     @MockitoBean private UserProfileRepository profiles;
     @MockitoBean private GenreRepository genres;
     @MockitoBean private GameRepository games;
-    @MockitoBean private ru.coursework.gameselector.selection.infrastructure.persistence.SelectionResultRepository results;
+    @MockitoBean private ru.coursework.gameselector.repository.selection.SelectionResultRepository results;
     @MockitoBean private jakarta.persistence.EntityManager selectionEntityManager;
-    @MockitoBean private ru.coursework.gameselector.scenario.infrastructure.persistence.SelectionScenarioRepository scenarios;
+    @MockitoBean private ru.coursework.gameselector.repository.scenario.SelectionScenarioRepository scenarios;
 
     @DynamicPropertySource
-    static void testKey(DynamicPropertyRegistry registry) { registry.add("app.jwt.secret", TestJwtKey::encoded); }
+    static void testKey(DynamicPropertyRegistry registry) {
+        registry.add("app.jwt.secret", TestJwtKey::encoded);
+    }
 
-    @Autowired
-    private MockMvc mvc;
+    @Autowired private MockMvc mvc;
 
-    @Autowired
-    private ApplicationContext context;
+    @Autowired private ApplicationContext context;
 
     @Test
     void healthIsPublicAndExposesOnlyUp() throws Exception {
@@ -59,19 +58,17 @@ class ApplicationSmokeTest {
 
     @Test
     void businessEndpointsRequireAuthentication() throws Exception {
-        mvc.perform(get("/api/v1/profile"))
-                .andExpect(status().isUnauthorized());
-        mvc.perform(get("/admin/games"))
-                .andExpect(status().is3xxRedirection());
+        mvc.perform(get("/api/v1/profile")).andExpect(status().isUnauthorized());
+        mvc.perform(get("/admin/games")).andExpect(status().is3xxRedirection());
     }
 
     @Test
     void unsafeRequestsWithoutCsrfAreRejected() throws Exception {
         mvc.perform(post("/health"))
                 .andExpect(status().isForbidden())
-                .andExpect(result -> assertThat(result.getRequest()
-                        .getAttribute(CsrfToken.class.getName()))
-                        .isInstanceOf(CsrfToken.class));
+                .andExpect(result ->
+                        assertThat(result.getRequest().getAttribute(CsrfToken.class.getName()))
+                                .isInstanceOf(CsrfToken.class));
     }
 
     @Test

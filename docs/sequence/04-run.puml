@@ -1,0 +1,42 @@
+@startuml
+hide footbox
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontColor #18324A
+skinparam sequenceArrowColor #225779
+skinparam sequenceArrowFontSize 14
+skinparam sequenceLifeLineBorderColor #8295A7
+skinparam sequenceParticipantBorderColor #45617A
+skinparam sequenceGroupBorderColor #8295A7
+skinparam sequenceGroupBackgroundColor #EAF0F5
+skinparam sequenceMessageAlign center
+title 04  Запуск подбора игр
+
+participant "Браузер" as B #F1F5F9
+participant "Контроллер\n**ScenarioPages**" as C #DFEEFF
+participant "Сервис\n**SelectionService**" as S #DCF5EF
+participant "Доступ к данным\n**SelectionStore** и JPA" as R #EDE9FE
+database "PostgreSQL" as D #EDE9FE
+participant "Расчёт рейтинга\n**Python CLI**" as P #FDE8D4
+
+B -> C : POST /scenarios/{id}/run
+C -> S : create(owner, id)
+S -> R : snapshot(owner, id)
+R -> D : Транзакция чтения\nREPEATABLE_READ
+D --> R : Сценарий и каталог
+R --> S : Input · снимок данных
+S -> S : SelectionFilter.evaluate(...)\nПрименить жёсткие фильтры
+alt Есть подходящие игры
+    S -> P : PythonSelectionEngine.calculate(request)\nJSON через stdin — цели, веса и игры
+    P -> P : Ранжировать игры\nпо методу Чебышёва
+    P --> S : JSON через stdout — рейтинг, отклонения и победитель
+else Подходящих игр нет
+    S -> S : Статус NO_ALTERNATIVES
+end
+S -> R : save(owner, input,\nfiltered, calculated)
+R -> D : Новая транзакция\nСохранить снимок и рейтинг
+D --> R : Результат сохранён
+R --> S : SelectionResponse
+S --> C : Результат с ID запуска
+C --> B : Переход на\n/selections/{resultId}
+@enduml

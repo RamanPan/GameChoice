@@ -1,0 +1,36 @@
+@startuml
+hide footbox
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontColor #18324A
+skinparam sequenceArrowColor #225779
+skinparam sequenceArrowFontSize 14
+skinparam sequenceLifeLineBorderColor #8295A7
+skinparam sequenceParticipantBorderColor #45617A
+skinparam sequenceGroupBorderColor #8295A7
+skinparam sequenceGroupBackgroundColor #EAF0F5
+skinparam sequenceMessageAlign center
+title 02  Поиск игр в каталоге
+
+participant "Браузер" as B #F1F5F9
+participant "Контроллер\n**CatalogPages**" as C #DFEEFF
+participant "Сервис\n**CatalogReadService**" as S #DCF5EF
+participant "Репозиторий\n**GameRepository**" as R #EDE9FE
+database "PostgreSQL" as D #EDE9FE
+
+B -> C : GET /games\nq=Hollow&page=0
+C -> C : CatalogQueryParser.parse(params)
+C -> S : search(query)
+S -> R : findAll(spec, pageRequest)
+R -> D : Фильтры, сортировка\nи границы страницы
+D --> R : Игры на странице
+R --> S : Page<GameEntity>
+opt На странице есть игры
+    S -> R : findGenreRowsByGameIds(ids)\nfindPlatformRowsByGameIds(ids)
+    R -> D : Две выборки по ID игр
+    D --> R : Жанры и платформы
+    R --> S : Связи с играми
+end
+S --> C : CatalogPageResponse\nкарточки и пагинация
+C --> B : 200 · catalog/list
+@enduml
