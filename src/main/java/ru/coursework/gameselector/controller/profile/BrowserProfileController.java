@@ -1,6 +1,9 @@
 package ru.coursework.gameselector.controller.profile;
 
 import jakarta.validation.Valid;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Set;
 import java.util.UUID;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -9,6 +12,7 @@ import org.springframework.web.bind.WebDataBinder;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import ru.coursework.gameselector.dto.form.profile.ProfileForm;
+import ru.coursework.gameselector.dto.response.catalog.ReferenceValue;
 import ru.coursework.gameselector.exception.ApiException;
 import ru.coursework.gameselector.mapper.profile.ProfileFormMapper;
 import ru.coursework.gameselector.security.web.CurrentUserId;
@@ -16,6 +20,7 @@ import ru.coursework.gameselector.service.auth.AuthService;
 import ru.coursework.gameselector.service.catalog.CatalogReferenceService;
 import ru.coursework.gameselector.service.profile.ProfileService;
 
+/** Показывает профиль в браузере и обрабатывает форму изменения предпочтений. */
 @Controller
 public class BrowserProfileController {
     private final ProfileFormMapper forms;
@@ -99,21 +104,13 @@ public class BrowserProfileController {
         model.addAttribute("platforms", options(references.platforms(), platforms, form.getPreferredPlatforms()));
     }
 
-    private java.util.List<ru.coursework.gameselector.dto.response.catalog.ReferenceValue> options(
-            java.util.List<ru.coursework.gameselector.dto.response.catalog.ReferenceValue> values,
-            java.util.Set<String> available,
-            java.util.Set<String> selected) {
-        var options = new java.util.TreeMap<String, ru.coursework.gameselector.dto.response.catalog.ReferenceValue>();
-        values.stream()
-                .filter(value -> available.contains(value.code()))
-                .forEach(value -> options.put(value.code(), value));
-        selected.stream()
-                .filter(code -> !available.contains(code))
-                .forEach(code ->
-                        options.put(
-                                code,
-                                new ru.coursework.gameselector.dto.response.catalog.ReferenceValue(
-                                        code, code + " — нет в каталоге; снимите выбор для сохранения")));
-        return java.util.List.copyOf(options.values());
+    private List<ReferenceValue> options(List<ReferenceValue> values, Set<String> available, Set<String> selected) {
+        var options = new LinkedHashMap<String, ReferenceValue>();
+        values.forEach(value -> options.put(value.code(), value));
+        for (String code : selected) {
+            String label = available.contains(code) ? code : code + " — нет в каталоге; снимите выбор для сохранения";
+            options.putIfAbsent(code, new ReferenceValue(code, label));
+        }
+        return List.copyOf(options.values());
     }
 }

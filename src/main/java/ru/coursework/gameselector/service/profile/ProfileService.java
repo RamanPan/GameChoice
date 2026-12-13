@@ -16,10 +16,13 @@ import ru.coursework.gameselector.dto.response.profile.ProfileResponse;
 import ru.coursework.gameselector.entity.profile.UserProfileEntity;
 import ru.coursework.gameselector.exception.ApiException;
 import ru.coursework.gameselector.mapper.profile.ProfileMapper;
+import ru.coursework.gameselector.model.catalog.CatalogLabels;
+import ru.coursework.gameselector.model.catalog.CatalogReferenceValues;
 import ru.coursework.gameselector.repository.catalog.GameRepository;
 import ru.coursework.gameselector.repository.catalog.GenreRepository;
 import ru.coursework.gameselector.repository.profile.UserProfileRepository;
 
+/** Читает и изменяет профиль пользователя, сверяя предпочтения со справочниками приложения. */
 @Service
 @RequiredArgsConstructor
 public class ProfileService {
@@ -36,15 +39,24 @@ public class ProfileService {
 
     @Transactional(readOnly = true)
     public Set<String> availableLanguages() {
-        return games.findExistingLanguageCodes(
-                ru.coursework.gameselector.model.catalog.CatalogReferenceValues.LANGUAGES);
+        var languages = new HashSet<>(CatalogLabels.VISIBLE_LANGUAGES);
+        languages.addAll(games.findExistingLanguageCodes(CatalogReferenceValues.LANGUAGES));
+        return languages;
     }
 
     @Transactional(readOnly = true)
     public Set<String> availablePlatforms() {
-        return ru.coursework.gameselector.model.catalog.CatalogReferenceValues.PLATFORMS;
+        return CatalogReferenceValues.PLATFORMS;
     }
 
+    /**
+     * Обновляет только переданные поля профиля. Языки из фильтра каталога доступны даже без игр.
+     * Для дополнительных языков проверяет наличие в каталоге. Пустая коллекция очищает выбор.
+     *
+     * @param currentUserId идентификатор владельца профиля
+     * @param patch изменённые поля
+     * @return обновлённый профиль
+     */
     @Transactional
     public ProfileResponse patch(UUID currentUserId, ProfilePatch patch) {
         UserProfileEntity profile = ownProfile(currentUserId);
@@ -56,7 +68,7 @@ public class ProfileService {
         }
         if (patch.getPreferredLanguages() != null) {
             Set<String> values = patch.getPreferredLanguages();
-            if (!values.isEmpty() && !games.findExistingLanguageCodes(values).equals(values)) {
+            if (!values.isEmpty() && !availableLanguages().containsAll(values)) {
                 invalid("preferredLanguages", "Unknown catalog language");
             }
             profile.setPreferredLanguages(mapper.valueToTree(values));

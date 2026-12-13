@@ -174,7 +174,7 @@ class AuthSecurityIntegrationTest {
     void staleProfileReferencesRemainVisibleAndRequireExplicitRemoval() throws Exception {
         var account = register(EMAIL);
         var profile = profiles.findById(UUID.fromString(account.get("id").asText())).orElseThrow();
-        profile.setPreferredLanguages(mapper.valueToTree(java.util.Set.of("ru")));
+        profile.setPreferredLanguages(mapper.valueToTree(java.util.Set.of("de")));
         profile.setPreferredPlatforms(mapper.valueToTree(java.util.Set.of("WINDOWS")));
         profiles.flush();
         var login =
@@ -186,24 +186,25 @@ class AuthSecurityIntegrationTest {
                         .andReturn()
                         .getResponse()
                         .getContentAsString();
-        assertThat(page).contains("value=\"ru\"", "value=\"WINDOWS\"", "checked=\"checked\"");
+        assertThat(page).contains("value=\"de\"", "value=\"WINDOWS\"", "checked=\"checked\"");
         mvc.perform(
                         post("/profile")
                                 .cookie(cookie)
                                 .with(csrf())
                                 .param("displayName", "New")
-                                .param("preferredLanguages", "ru")
+                                .param("preferredLanguages", "de")
                                 .param("preferredPlatforms", "WINDOWS"))
                 .andExpect(status().isBadRequest());
-        assertThat(profile.getPreferredLanguages().toString()).contains("ru");
+        assertThat(profile.getPreferredLanguages().toString()).contains("de");
         mvc.perform(post("/profile").cookie(cookie).with(csrf()).param("displayName", "New"))
                 .andExpect(status().is3xxRedirection());
         assertThat(profile.getPreferredLanguages()).isEmpty();
     }
 
     @Test
-    void profileOffersAndSavesConsolePreferencesWithoutCatalogGames() throws Exception {
+    void profileOffersAndSavesLanguagesAndConsolesWithoutCatalogGames() throws Exception {
         register(EMAIL);
+        genres.saveAndFlush(new GenreEntity("RPG"));
         var shooter = genres.findByNameIgnoreCase("Shooter").orElseThrow();
         var jrpg = genres.findByNameIgnoreCase("JRPG").orElseThrow();
         String token = login();
@@ -215,18 +216,22 @@ class AuthSecurityIntegrationTest {
                         .getResponse()
                         .getContentAsString();
         assertThat(html)
-                .contains("Шутеры", "JRPG — японские ролевые игры", "PS5", "Xbox Series X|S", "Nintendo Switch 2");
+                .contains("Шутеры", ">RPG</label>", ">JRPG</label>", "PS5", "Xbox Series X|S", "Nintendo Switch 2")
+                .contains("Русский", "Английский", "Испанский", "Японский", "Китайский", "Польский")
+                .doesNotContain("JRPG — японские ролевые игры", ">Ролевые игры</label>");
         mvc.perform(
                         post("/profile")
                                 .cookie(cookie)
                                 .with(csrf())
                                 .param("displayName", "Console player")
+                                .param("preferredLanguages", "ru", "en", "es", "ja", "zh", "pl")
                                 .param("preferredPlatforms", "PS5", "XBOX_SERIES", "NINTENDO_SWITCH_2")
                                 .param("preferredGenreIds", shooter.getId().toString(), jrpg.getId().toString()))
                 .andExpect(status().is3xxRedirection());
         mvc.perform(get("/api/v1/profile").header("Authorization", "Bearer " + token))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.preferredPlatforms.length()").value(3))
+                .andExpect(jsonPath("$.preferredLanguages.length()").value(6))
                 .andExpect(jsonPath("$.preferredGenreIds.length()").value(2));
         mvc.perform(
                         post("/profile")

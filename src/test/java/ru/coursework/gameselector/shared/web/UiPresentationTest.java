@@ -32,6 +32,14 @@ class UiPresentationTest {
     }
 
     @Test
+    void shortensRolePlayingGenresOnlyInPreferences() {
+        assertThat(ui.preferenceGenre("RPG")).isEqualTo("RPG");
+        assertThat(ui.preferenceGenre("JRPG")).isEqualTo("JRPG");
+        assertThat(ui.preferenceGenre("JRPG — японские ролевые игры")).isEqualTo("JRPG");
+        assertThat(ui.preferenceGenre("Action RPG")).isEqualTo("Ролевые экшены");
+    }
+
+    @Test
     void localizesCatalogAndSnapshotLabels() {
         assertThat(ui.genre("RPG")).isEqualTo("Ролевые игры");
         assertThat(ui.genre("Strategy")).isEqualTo("Стратегии");

@@ -10,6 +10,7 @@ import java.util.ArrayList;
 import org.springframework.stereotype.Component;
 import ru.coursework.gameselector.model.catalog.CatalogLabels;
 
+/** Форматирует значения для отображения в HTML-шаблонах. */
 @Component("ui")
 public class UiPresentation {
     private static final DateTimeFormatter DATE =
@@ -36,6 +37,18 @@ public class UiPresentation {
 
     public String genre(String value) {
         return CatalogLabels.genre(value);
+    }
+
+    /** Сокращает названия ролевых жанров только в списке предпочтений профиля. */
+    public String preferenceGenre(String value) {
+        String label = genre(value);
+        if (label.equalsIgnoreCase(CatalogLabels.genre("RPG"))) {
+            return "RPG";
+        }
+        if (label.equalsIgnoreCase(CatalogLabels.genre("JRPG"))) {
+            return "JRPG";
+        }
+        return label;
     }
 
     public String language(String value) {
