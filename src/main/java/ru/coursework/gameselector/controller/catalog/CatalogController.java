@@ -11,6 +11,7 @@ import ru.coursework.gameselector.dto.response.catalog.CatalogPageResponse;
 import ru.coursework.gameselector.dto.response.catalog.GameResponse;
 import ru.coursework.gameselector.service.catalog.CatalogReadService;
 
+/** Предоставляет поиск и просмотр игр через REST API. */
 @RestController
 @RequestMapping("/api/v1/games")
 public class CatalogController {

@@ -3,9 +3,11 @@ package ru.coursework.gameselector.controller.view.selection;
 import java.util.*;
 import ru.coursework.gameselector.dto.response.selection.SelectionResponse;
 
+/** Готовит цели и выбранные позиции сохранённого рейтинга для страницы сравнения. */
 public final class ResultPresentation {
     private ResultPresentation() {}
 
+    /** Содержит подпись, единицу измерения и отформатированное целевое значение критерия. */
     public record Goal(String code, String label, String unit, String type, String target) {}
 
     public static List<Goal> goals(SelectionResponse result) {
@@ -49,6 +51,14 @@ public final class ResultPresentation {
         return List.copyOf(goals);
     }
 
+    /**
+     * Отбирает игры из одного сохранённого результата, сохраняя порядок рейтинга независимо от порядка
+     * выбора.
+     *
+     * @param result расчёт, из которого пользователь выбирает игры
+     * @param ids идентификаторы от трёх до пяти различных игр этого рейтинга
+     * @return позиции рейтинга для сравнительной таблицы
+     */
     public static List<SelectionResponse.Alternative> comparison(SelectionResponse result, List<Long> ids) {
         if (ids == null || ids.size() < 3 || ids.size() > 5 || new HashSet<>(ids).size() != ids.size()) throw invalid();
         Set<Long> chosen = new HashSet<>(ids);

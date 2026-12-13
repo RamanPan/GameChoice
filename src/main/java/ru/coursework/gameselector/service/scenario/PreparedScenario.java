@@ -5,7 +5,10 @@ import java.util.UUID;
 import ru.coursework.gameselector.dto.response.scenario.ScenarioResponse;
 import ru.coursework.gameselector.dto.scenario.ScenarioFilters;
 
-/** Immutable settings for the future calculation boundary. Contains only active goals with validated scales. */
+/**
+ * Неизменяемые параметры расчёта с фильтрами, предпочтительными жанрами и только активными целями с
+ * проверенными масштабами.
+ */
 public record PreparedScenario(
         UUID id,
         long version,

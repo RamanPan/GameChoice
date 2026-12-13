@@ -4,7 +4,7 @@ import jakarta.persistence.AttributeConverter;
 import jakarta.persistence.Converter;
 import ru.coursework.gameselector.enums.scenario.GoalType;
 
-/** Preserve the applied database encoding without a second domain enum. */
+/** Сопоставляет тип цели с его строковым представлением в существующей схеме базы данных. */
 @Converter
 public class GoalTypeConverter implements AttributeConverter<GoalType, String> {
     @Override

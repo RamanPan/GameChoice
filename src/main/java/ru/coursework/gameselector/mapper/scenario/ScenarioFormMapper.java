@@ -15,6 +15,7 @@ import ru.coursework.gameselector.dto.response.scenario.ScenarioResponse;
 import ru.coursework.gameselector.dto.scenario.ScenarioFilters;
 import ru.coursework.gameselector.mapper.MappingConfig;
 
+/** Связывает строки браузерной формы с настройками критериев сценария. */
 @Mapper(config = MappingConfig.class)
 public interface ScenarioFormMapper {
     @Mapping(target = "criteria", expression = "java(criteria(form))")

@@ -17,6 +17,7 @@ import java.util.Set;
 import ru.coursework.gameselector.entity.base.UuidEntity;
 import ru.coursework.gameselector.entity.embedded.AuditMetadata;
 
+/** Хранит данные входа и назначенные роли владельца учётной записи. */
 @Entity
 @Table(name = "users")
 public class UserEntity extends UuidEntity {

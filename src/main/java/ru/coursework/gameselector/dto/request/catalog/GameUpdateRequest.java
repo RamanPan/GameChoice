@@ -5,6 +5,7 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.PositiveOrZero;
 import ru.coursework.gameselector.json.catalog.CatalogLongDeserializer;
 
+/** Передаёт новое состояние карточки и версию игры, которую редактировал администратор. */
 public class GameUpdateRequest extends GameWriteRequest {
     @NotNull
     @PositiveOrZero

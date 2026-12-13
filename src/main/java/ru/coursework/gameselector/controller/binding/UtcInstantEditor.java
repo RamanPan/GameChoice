@@ -6,7 +6,7 @@ import java.time.LocalDateTime;
 import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
 
-/** The browser's datetime-local value represents UTC, matching the field label. */
+/** Интерпретирует значение поля {@code datetime-local} как время UTC согласно подписи формы. */
 public final class UtcInstantEditor extends PropertyEditorSupport {
     @Override
     public void setAsText(String text) {

@@ -9,6 +9,7 @@ import ru.coursework.gameselector.enums.scenario.CriterionCode;
 import ru.coursework.gameselector.enums.scenario.GoalType;
 import ru.coursework.gameselector.json.catalog.CatalogIntegerDeserializer;
 
+/** Описывает цель одного критерия, её вес и признак включения в расчёт. */
 public record ScenarioCriterionRequest(
         @NotNull CriterionCode code,
         @NotNull GoalType goalType,

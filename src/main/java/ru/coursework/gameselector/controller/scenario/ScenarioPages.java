@@ -24,6 +24,7 @@ import ru.coursework.gameselector.service.catalog.CatalogReferenceService;
 import ru.coursework.gameselector.service.scenario.ScenarioService;
 import ru.coursework.gameselector.service.selection.SelectionService;
 
+/** Обрабатывает формы сценариев и показывает результаты расчёта, сравнение игр и историю подбора. */
 @Controller
 public class ScenarioPages {
     private final ScenarioFormMapper forms;
@@ -255,7 +256,7 @@ public class ScenarioPages {
         }
     }
 
-    /** Owner-scoped presentation of the immutable calculation result. */
+    /** Показывает владельцу сохранённый результат по снимку данных на момент расчёта. */
     @GetMapping("/selections/{id}")
     String receipt(@CurrentUserId UUID owner, @PathVariable UUID id, Model model) {
         var result = selections.get(owner, id);
@@ -312,6 +313,7 @@ public class ScenarioPages {
         return "selection/history";
     }
 
+    /** Задаёт идентификатор и подпись жанра в форме сценария. */
     public record GenreOption(Long id, String name) {}
 
     private void options(Model model, ScenarioResponse source, ScenarioForm form) {

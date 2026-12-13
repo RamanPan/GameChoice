@@ -7,7 +7,10 @@ import jakarta.validation.constraints.Size;
 import java.util.Set;
 import ru.coursework.gameselector.json.catalog.CatalogLongDeserializer;
 
-/** Empty sets disable categories. This immutable value is stored in JSONB and exported verbatim. */
+/**
+ * Задаёт обязательные ограничения отбора. Пустое множество отключает соответствующий фильтр. Наборы
+ * неизменяемы и сохраняются в JSONB.
+ */
 public record ScenarioFilters(
         @Size(max = 32) Set<@NotNull String> allowedPlatforms,
         @Size(max = 200) Set<@NotNull String> allowedLanguages,

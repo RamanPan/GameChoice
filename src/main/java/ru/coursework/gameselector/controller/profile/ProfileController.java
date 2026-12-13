@@ -14,6 +14,7 @@ import ru.coursework.gameselector.dto.response.profile.ProfileResponse;
 import ru.coursework.gameselector.security.web.CurrentUserId;
 import ru.coursework.gameselector.service.profile.ProfileService;
 
+/** Предоставляет REST API для чтения и частичного обновления собственного профиля. */
 @RestController
 @RequestMapping("/api/v1/profile")
 public class ProfileController {

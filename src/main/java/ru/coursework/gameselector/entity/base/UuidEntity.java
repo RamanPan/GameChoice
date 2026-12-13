@@ -6,6 +6,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.MappedSuperclass;
 import java.util.UUID;
 
+/** Задаёт общий идентификатор UUID для сущностей приложения. */
 @MappedSuperclass
 public abstract class UuidEntity extends PersistentEntity<UUID> {
 

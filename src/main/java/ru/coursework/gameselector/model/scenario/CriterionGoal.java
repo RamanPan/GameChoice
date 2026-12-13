@@ -4,7 +4,7 @@ import java.math.BigDecimal;
 import ru.coursework.gameselector.enums.scenario.CriterionCode;
 import ru.coursework.gameselector.enums.scenario.GoalType;
 
-/** Canonical goal values in RUB, %, hours, 1..5, calendar year or GB; never normalized here. */
+/** Описывает цель в исходных единицах критерия до нормирования, например в рублях, часах или гигабайтах. */
 public record CriterionGoal(
         CriterionCode code,
         GoalType goalType,

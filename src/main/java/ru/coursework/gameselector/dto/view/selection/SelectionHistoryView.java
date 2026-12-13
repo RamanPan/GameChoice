@@ -6,7 +6,9 @@ import java.util.List;
 import java.util.UUID;
 import ru.coursework.gameselector.enums.selection.SelectionStatus;
 
+/** Содержит страницу истории подбора с данными победителей для HTML-шаблона. */
 public record SelectionHistoryView(List<HistoryRow> content, int page, int size, long totalElements, int totalPages) {
+    /** Показывает дату расчёта, название сценария, победителя и доступность исходного сценария. */
     public record HistoryRow(
             UUID id,
             UUID scenarioId,

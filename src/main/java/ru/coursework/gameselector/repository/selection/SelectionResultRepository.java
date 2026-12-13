@@ -8,6 +8,7 @@ import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 import ru.coursework.gameselector.entity.selection.SelectionResultEntity;
 
+/** Загружает результаты и историю подбора с ограничением по владельцу. */
 public interface SelectionResultRepository extends JpaRepository<SelectionResultEntity, UUID> {
 
     Page<SelectionResultEntity> findAllByOwnerIdOrderByCalculatedAtDescIdAsc(UUID ownerId, Pageable pageable);

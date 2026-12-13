@@ -9,7 +9,7 @@ import ru.coursework.gameselector.enums.scenario.GoalType;
 import ru.coursework.gameselector.exception.InvalidCriterionException;
 import ru.coursework.gameselector.model.scenario.CriterionGoal;
 
-/** Shared validation for save and preparation. Disabled, configured goals must also be valid. */
+/** Проверяет направление, вес и допустимые значения каждой заданной цели, включая отключённые критерии. */
 public final class CriterionRules {
     private final Clock clock;
 
@@ -17,6 +17,13 @@ public final class CriterionRules {
         this.clock = clock;
     }
 
+    /**
+     * Проверяет соответствие типа цели критерию, вес от 1 до 5 и точность чисел. Для длительности
+     * проверяет обе границы интервала, для остальных критериев — одно целевое значение.
+     *
+     * @param goal проверяемая цель
+     * @throws InvalidCriterionException если цель отсутствует или нарушены правила заполнения её полей
+     */
     public void validate(CriterionGoal goal) {
         Map<String, String> errors = new TreeMap<>();
         if (goal == null) {

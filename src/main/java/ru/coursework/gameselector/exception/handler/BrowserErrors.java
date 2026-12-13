@@ -7,6 +7,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import ru.coursework.gameselector.exception.ApiException;
 
+/** Выбирает HTML-страницу ошибки и устанавливает соответствующий HTTP-статус. */
 @Order(Ordered.HIGHEST_PRECEDENCE)
 @ControllerAdvice(
         assignableTypes = {

@@ -10,6 +10,7 @@ import java.util.Set;
 import ru.coursework.gameselector.dto.scenario.ScenarioFilters;
 import ru.coursework.gameselector.json.catalog.CatalogLongDeserializer;
 
+/** Задаёт изменения сценария и ожидаемую версию для защиты от одновременного редактирования. */
 public class ScenarioPatchRequest {
     @NotNull
     @PositiveOrZero

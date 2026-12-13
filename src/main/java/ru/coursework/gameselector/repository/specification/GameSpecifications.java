@@ -13,9 +13,16 @@ import org.springframework.data.jpa.domain.Specification;
 import ru.coursework.gameselector.entity.catalog.GameEntity;
 import ru.coursework.gameselector.model.catalog.CatalogQuery;
 
+/** Строит условия выборки и порядок сортировки игр по параметрам каталога. */
 public final class GameSpecifications {
     private GameSpecifications() {}
 
+    /**
+     * Формирует условия поиска и сортировку для запроса к каталогу.
+     *
+     * @param input параметры поиска и порядок отображения игр
+     * @return спецификация Spring Data JPA для выборки игр
+     */
     public static Specification<GameEntity> matching(CatalogQuery input) {
         return (root, query, cb) -> {
             List<Predicate> filters = new ArrayList<>();

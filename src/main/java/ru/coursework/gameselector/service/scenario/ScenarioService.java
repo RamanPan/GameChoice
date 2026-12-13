@@ -31,6 +31,7 @@ import ru.coursework.gameselector.repository.auth.UserRepository;
 import ru.coursework.gameselector.repository.scenario.SelectionScenarioRepository;
 import ru.coursework.gameselector.validation.scenario.ScenarioValidator;
 
+/** Управляет сценариями пользователя и проверяет их готовность к расчёту. */
 @Service
 @Validated
 @PreAuthorize("hasAnyRole('USER', 'ADMIN')")
@@ -60,6 +61,14 @@ public class ScenarioService {
         this.filtersCodec = filtersCodec;
     }
 
+    /**
+     * Проверяет настройки и сохраняет новый сценарий. Пользователь может сохранить черновик с
+     * недостаточным для запуска числом активных целей.
+     *
+     * @param owner идентификатор создателя сценария
+     * @param request имя, цели, жанры и фильтры
+     * @return созданный сценарий с оценкой готовности к расчёту
+     */
     @Transactional
     public ScenarioResponse create(@NotNull UUID owner, @NotNull @Valid ScenarioCreateRequest request) {
         var goals = request.criteria().stream().map(mapper::goal).toList();
@@ -108,6 +117,16 @@ public class ScenarioService {
         return new ScenarioBrowserPage(found, counts);
     }
 
+    /**
+     * Проверяет версию сценария и согласованность переданных полей с сохранёнными настройками. Переданный
+     * список критериев заменяет прежний целиком.
+     *
+     * @param owner идентификатор владельца
+     * @param id идентификатор сценария
+     * @param patch ожидаемая версия и изменения
+     * @return сценарий после сохранения
+     * @throws ApiException если сценарий недоступен, версия устарела или настройки недопустимы
+     */
     @Transactional
     public ScenarioResponse patch(@NotNull UUID owner, @NotNull UUID id, @NotNull @Valid ScenarioPatchRequest patch) {
         var scenario = owned(owner, id);
@@ -147,6 +166,15 @@ public class ScenarioService {
         scenarios.flush();
     }
 
+    /**
+     * Создаёт независимую копию целей, фильтров и снимков предпочтительных жанров. Если имя пропущено,
+     * формирует его из названия исходного сценария.
+     *
+     * @param owner идентификатор владельца
+     * @param id идентификатор исходного сценария
+     * @param request параметры копии или {@code null}
+     * @return новый сценарий с собственным идентификатором
+     */
     @Transactional
     public ScenarioResponse copy(@NotNull UUID owner, @NotNull UUID id, @Valid ScenarioCopyRequest request) {
         var source = owned(owner, id);
@@ -162,6 +190,15 @@ public class ScenarioService {
         return response(copy);
     }
 
+    /**
+     * Проверяет принадлежность сценария пользователю и его готовность к запуску. Исключает отключённые
+     * критерии до формирования запроса к расчётному модулю.
+     *
+     * @param owner идентификатор владельца
+     * @param id идентификатор сценария
+     * @return параметры отбора и активные цели с масштабами нормирования
+     * @throws ApiException если сценарий не найден у владельца или содержит ошибки готовности
+     */
     @Transactional(readOnly = true)
     public PreparedScenario prepareForCalculation(@NotNull UUID owner, @NotNull UUID id) {
         var scenario = owned(owner, id);

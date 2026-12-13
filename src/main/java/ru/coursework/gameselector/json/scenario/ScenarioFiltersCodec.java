@@ -6,6 +6,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.stereotype.Component;
 import ru.coursework.gameselector.dto.scenario.ScenarioFilters;
 
+/** Преобразует фильтры сценария в JSON для хранения и восстанавливает их при чтении. */
 @Component
 public class ScenarioFiltersCodec {
     private final ObjectMapper json;

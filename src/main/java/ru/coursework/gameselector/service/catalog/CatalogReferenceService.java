@@ -12,6 +12,7 @@ import ru.coursework.gameselector.model.catalog.CatalogLabels;
 import ru.coursework.gameselector.model.catalog.CatalogReferenceValues;
 import ru.coursework.gameselector.repository.catalog.GenreRepository;
 
+/** Предоставляет жанры и допустимые значения характеристик игр для заполнения форм и фильтров. */
 @Service
 @PreAuthorize("permitAll()")
 public class CatalogReferenceService {

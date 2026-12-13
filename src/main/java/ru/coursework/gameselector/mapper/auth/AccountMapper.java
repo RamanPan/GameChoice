@@ -8,6 +8,7 @@ import ru.coursework.gameselector.entity.auth.UserEntity;
 import ru.coursework.gameselector.enums.auth.RoleCode;
 import ru.coursework.gameselector.mapper.MappingConfig;
 
+/** Формирует представление учётной записи без пароля и его хеша. */
 @Mapper(config = MappingConfig.class)
 public interface AccountMapper {
     @Mapping(target = "email", source = "normalizedEmail")

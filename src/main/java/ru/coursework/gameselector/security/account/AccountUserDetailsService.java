@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import ru.coursework.gameselector.repository.auth.UserRepository;
 
+/** Загружает учётную запись и её роли для аутентификации Spring Security. */
 @Service
 public class AccountUserDetailsService implements UserDetailsService {
     private final UserRepository users;

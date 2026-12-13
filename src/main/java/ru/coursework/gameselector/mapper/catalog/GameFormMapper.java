@@ -8,6 +8,7 @@ import ru.coursework.gameselector.dto.response.catalog.GameResponse;
 import ru.coursework.gameselector.dto.response.catalog.GenreResponse;
 import ru.coursework.gameselector.mapper.MappingConfig;
 
+/** Связывает форму администратора с данными карточки игры и запросами на запись. */
 @Mapper(config = MappingConfig.class)
 public interface GameFormMapper {
     @Mapping(target = "genreIds", source = "genres")

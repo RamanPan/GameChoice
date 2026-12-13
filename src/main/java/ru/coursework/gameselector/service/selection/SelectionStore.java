@@ -35,8 +35,13 @@ import ru.coursework.gameselector.repository.selection.SelectionResultRepository
 import ru.coursework.gameselector.service.scenario.PreparedScenario;
 import ru.coursework.gameselector.service.scenario.ScenarioService;
 
+/**
+ * Читает согласованный снимок данных для расчёта и сохраняет историю подбора отдельно от текущего
+ * состояния каталога.
+ */
 @Component
 public class SelectionStore {
+    /** Объединяет подготовленные цели, исходный сценарий и каталог, прочитанные в одной транзакции. */
     public record Input(PreparedScenario scenario, ScenarioResponse sourceScenario, List<GameResponse> catalog) {}
 
     private final SelectionMapper selectionMapper;
@@ -70,6 +75,14 @@ public class SelectionStore {
         this.events = events;
     }
 
+    /**
+     * Читает условия сценария и характеристики игр в одной транзакции с повторяемым чтением. Загружает
+     * коллекции до выхода из транзакции, чтобы фильтрация могла выполняться без обращения к базе.
+     *
+     * @param owner идентификатор владельца
+     * @param scenarioId идентификатор сценария
+     * @return согласованные входные данные для расчёта и последующего сохранения
+     */
     @Transactional(readOnly = true, isolation = Isolation.REPEATABLE_READ, propagation = Propagation.REQUIRES_NEW)
     public Input snapshot(UUID owner, UUID scenarioId) {
         var scenario = scenarios.prepareForCalculation(owner, scenarioId);
@@ -81,6 +94,17 @@ public class SelectionStore {
         return new Input(scenario, source, catalog.stream().map(mapper::response).toList());
     }
 
+    /**
+     * Записывает результат и позиции рейтинга в отдельной транзакции. Для игры, удалённой за время
+     * расчёта, сохраняет исторический идентификатор и снимок карточки. После записи публикует событие
+     * {@link SelectionCalculated}.
+     *
+     * @param owner идентификатор владельца результата
+     * @param input исходные данные на момент запуска
+     * @param filtered состав кандидатов и причины исключения остальных игр
+     * @param calculated итог ранжирования или результат без альтернатив
+     * @return сохранённый подбор с присвоенным идентификатором
+     */
     @Transactional(propagation = Propagation.REQUIRES_NEW)
     public SelectionResponse save(
             UUID owner, Input input, SelectionFilter.Evaluated filtered, EngineResult calculated) {
@@ -171,6 +195,13 @@ public class SelectionStore {
                 found.getTotalPages());
     }
 
+    /**
+     * Восстанавливает рейтинг по сохранённым данным. Для каждой игры находит все критерии, на которых
+     * достигнут максимум. Одну игру можно учесть сразу в нескольких группах причин исключения.
+     *
+     * @param result сохранённый расчёт
+     * @return подробный результат с ограничивающими критериями и числом исключений по каждой причине
+     */
     private SelectionResponse response(SelectionResultEntity result) {
         Map<String, Long> counts = new TreeMap<>();
         result.getExclusionReasons()
@@ -201,6 +232,15 @@ public class SelectionStore {
         return new ApiException(HttpStatus.NOT_FOUND, "SELECTION_NOT_FOUND", "Selection not found");
     }
 
+    /**
+     * Загружает победителей сразу для всей страницы истории. Названия сценариев и игр берёт из снимков на
+     * момент расчёта.
+     *
+     * @param owner идентификатор владельца истории
+     * @param page номер страницы с нуля
+     * @param size число строк от 1 до 50
+     * @return строки истории с признаком доступности исходного сценария
+     */
     @Transactional(readOnly = true)
     public SelectionHistoryView historyForBrowser(UUID owner, int page, int size) {
         var listing = list(owner, page, size);

@@ -9,6 +9,7 @@ import ru.coursework.gameselector.controller.binding.CatalogQueryParser;
 import ru.coursework.gameselector.service.catalog.CatalogReadService;
 import ru.coursework.gameselector.service.catalog.CatalogReferenceService;
 
+/** Отображает страницы поиска по каталогу и подробного описания игры. */
 @Controller
 public class CatalogPages {
     private final CatalogReadService catalog;

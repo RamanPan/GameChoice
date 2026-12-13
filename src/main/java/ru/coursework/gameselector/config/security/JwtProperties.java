@@ -4,6 +4,7 @@ import java.time.Duration;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.boot.context.properties.bind.DefaultValue;
 
+/** Хранит параметры выпуска и проверки токенов доступа. */
 @ConfigurationProperties("app.jwt")
 public record JwtProperties(
         String secret,

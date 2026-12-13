@@ -14,6 +14,7 @@ import ru.coursework.gameselector.dto.response.scenario.ScenarioResponse;
 import ru.coursework.gameselector.security.web.CurrentUserId;
 import ru.coursework.gameselector.service.scenario.ScenarioService;
 
+/** Предоставляет REST API для управления сценариями текущего пользователя. */
 @RestController
 @RequestMapping("/api/v1/scenarios")
 public class ScenarioController {

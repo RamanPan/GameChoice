@@ -14,7 +14,10 @@ import ru.coursework.gameselector.config.python.PythonProperties;
 import ru.coursework.gameselector.exception.SelectionEngineException;
 import ru.coursework.gameselector.exception.SelectionEngineException.Reason;
 
-/** Bounded admission and three concurrent pipe workers per admitted process. */
+/**
+ * Запускает Python с ограничением числа процессов и выделяет по три задачи на процесс для параллельной
+ * работы с потоками ввода и вывода.
+ */
 public final class PythonSelectionEngine implements SelectionEngine, AutoCloseable {
     private static final Logger LOG = LoggerFactory.getLogger(PythonSelectionEngine.class);
     private final PythonProperties config;
@@ -51,6 +54,15 @@ public final class PythonSelectionEngine implements SelectionEngine, AutoCloseab
                         new ThreadPoolExecutor.AbortPolicy());
     }
 
+    /**
+     * Передаёт запрос процессу Python в формате JSON и сверяет ответ с исходными данными. Если все места
+     * заняты, сразу отклоняет запрос. Параллельное чтение обоих выходных потоков позволяет процессу писать
+     * данные во время передачи запроса.
+     *
+     * @param request подготовленные данные подбора
+     * @return проверенный ответ расчётного модуля
+     * @throws SelectionEngineException при недоступности процесса, превышении лимитов или некорректном ответе
+     */
     @Override
     public EngineResult calculate(EngineRequest request) {
         if (closed.get()) {
@@ -215,6 +227,7 @@ public final class PythonSelectionEngine implements SelectionEngine, AutoCloseab
         }
     }
 
+    /** Ограничивает объём запроса при сериализации до передачи данных процессу Python. */
     private static class LimitedOutput extends OutputStream {
         private final OutputStream target;
         private final int limit;

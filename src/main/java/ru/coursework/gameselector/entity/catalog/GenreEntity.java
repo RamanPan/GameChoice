@@ -9,6 +9,7 @@ import java.util.Objects;
 import ru.coursework.gameselector.entity.base.LongEntity;
 import ru.coursework.gameselector.entity.embedded.AuditMetadata;
 
+/** Представляет жанр из справочника каталога. */
 @Entity
 @Table(name = "genres")
 public class GenreEntity extends LongEntity {

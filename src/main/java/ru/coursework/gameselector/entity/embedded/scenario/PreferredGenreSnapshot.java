@@ -4,6 +4,7 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
 import java.util.Objects;
 
+/** Сохраняет идентификатор и название предпочтительного жанра на момент его добавления в сценарий. */
 @Embeddable
 public class PreferredGenreSnapshot {
     @Column(name = "genre_id", nullable = false)

@@ -9,6 +9,7 @@ import ru.coursework.gameselector.repository.auth.UserRepository;
 import ru.coursework.gameselector.repository.profile.UserProfileRepository;
 import ru.coursework.gameselector.service.auth.NewAccountProfile;
 
+/** Создаёт начальный профиль и связывает его с зарегистрированной учётной записью. */
 @Component
 public class AccountProfileInitializer implements NewAccountProfile {
     private final UserRepository users;

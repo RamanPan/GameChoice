@@ -4,7 +4,7 @@ import java.time.Instant;
 import java.util.Set;
 import ru.coursework.gameselector.dto.request.catalog.GameUpdateRequest;
 
-/** SSR binding adapter. Validation and domain rules remain in the existing DTO/services. */
+/** Принимает поля формы администратора для последующего преобразования и проверки правилами каталога. */
 public class GameForm extends GameUpdateRequest {
     public GameForm() {
         setVersion(0L);

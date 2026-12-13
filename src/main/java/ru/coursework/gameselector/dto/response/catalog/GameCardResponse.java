@@ -5,6 +5,7 @@ import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.List;
 
+/** Содержит данные для краткой карточки игры в результатах поиска. */
 public record GameCardResponse(
         Long id,
         String title,

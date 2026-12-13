@@ -14,6 +14,7 @@ import ru.coursework.gameselector.entity.catalog.GameEntity;
 import ru.coursework.gameselector.repository.projection.catalog.GameGenreRow;
 import ru.coursework.gameselector.repository.projection.catalog.GamePlatformRow;
 
+/** Загружает игры для поиска, просмотра карточек и формирования набора кандидатов. */
 public interface GameRepository extends JpaRepository<GameEntity, Long>, JpaSpecificationExecutor<GameEntity> {
     @Query("select distinct g from GameEntity g left join fetch g.genres order by g.id")
     List<GameEntity> findSelectionCatalog();

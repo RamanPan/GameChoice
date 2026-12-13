@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.HandlerInterceptor;
 import org.springframework.web.servlet.config.annotation.*;
 
+/** Добавляет в модель страниц признаки входа в систему и наличия прав администратора. */
 @ControllerAdvice(
         assignableTypes = {
             ru.coursework.gameselector.controller.auth.BrowserAuthController.class,
@@ -29,6 +30,7 @@ public class BrowserViews {
                 signed && auth.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_ADMIN")));
     }
 
+    /** Определяет правила кэширования ответов для браузера. */
     @org.springframework.context.annotation.Configuration
     static class CacheConfiguration implements WebMvcConfigurer {
         @Override

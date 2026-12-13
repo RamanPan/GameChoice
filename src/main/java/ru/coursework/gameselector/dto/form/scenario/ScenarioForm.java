@@ -9,7 +9,10 @@ import lombok.Setter;
 import ru.coursework.gameselector.enums.scenario.CriterionCode;
 import ru.coursework.gameselector.enums.scenario.GoalType;
 
-/** SSR state, independent of JPA. Codes/directions are assigned by the server, never bound. */
+/**
+ * Хранит данные формы сценария. Сервер назначает коды и направления критериев независимо от параметров
+ * формы.
+ */
 public class ScenarioForm {
     @Getter
     @Setter
@@ -60,6 +63,7 @@ public class ScenarioForm {
         }
     }
 
+    /** Хранит параметры одной строки редактора критериев. */
     public static class Row {
         @Getter private final CriterionCode code;
         @Getter @Setter private boolean enabled = true;

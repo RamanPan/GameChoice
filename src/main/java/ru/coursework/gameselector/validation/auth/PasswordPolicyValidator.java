@@ -4,6 +4,7 @@ import jakarta.validation.ConstraintValidator;
 import jakarta.validation.ConstraintValidatorContext;
 import java.nio.charset.StandardCharsets;
 
+/** Проверяет соответствие пароля ограничениям {@link PasswordPolicy}. */
 public class PasswordPolicyValidator implements ConstraintValidator<PasswordPolicy, String> {
     private boolean strong;
 

@@ -14,6 +14,7 @@ import ru.coursework.gameselector.dto.response.auth.AccountResponse;
 import ru.coursework.gameselector.dto.response.auth.TokenResponse;
 import ru.coursework.gameselector.service.auth.AuthService;
 
+/** Предоставляет REST API для регистрации и работы с учётной записью. */
 @RestController
 @RequestMapping("/api/v1/auth")
 public class AuthController {
@@ -37,7 +38,7 @@ public class AuthController {
                 .body(auth.login(request.email(), request.password()));
     }
 
-    /** No server revocation: the client discards its Bearer token, valid until expiry. */
+    /** Подтверждает выход. Клиент удаляет токен, который остаётся действительным до истечения срока. */
     @PostMapping("/logout")
     ResponseEntity<Void> logout() {
         return ResponseEntity.noContent().cacheControl(CacheControl.noStore()).build();

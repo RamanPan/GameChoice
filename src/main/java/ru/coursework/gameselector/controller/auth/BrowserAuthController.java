@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import ru.coursework.gameselector.dto.request.auth.RegisterRequest;
 import ru.coursework.gameselector.security.jwt.JwtCookies;
 
+/** Обрабатывает вход и регистрацию через браузер и управляет cookie аутентификации. */
 @Controller
 public class BrowserAuthController {
     private final ru.coursework.gameselector.service.auth.AuthService auth;

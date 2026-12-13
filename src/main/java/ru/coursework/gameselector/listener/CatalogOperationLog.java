@@ -6,6 +6,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.transaction.event.TransactionalEventListener;
 import ru.coursework.gameselector.event.CatalogGameUpdated;
 
+/** Регистрирует изменения игр в журнале операций каталога. */
 @Component
 public class CatalogOperationLog {
     private static final Logger LOG = LoggerFactory.getLogger(CatalogOperationLog.class);

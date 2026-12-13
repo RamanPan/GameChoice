@@ -7,7 +7,7 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.AuthenticationException;
 import ru.coursework.gameselector.dto.request.auth.LoginRequest;
 
-/** Bounds credentials before BCrypt for every authentication entry point, regardless of URL spelling. */
+/** Ограничивает размер учётных данных перед проверкой пароля через BCrypt независимо от адреса входа. */
 public class CredentialAuthenticationProvider implements AuthenticationProvider {
     private final AuthenticationProvider delegate;
     private final Validator validator;

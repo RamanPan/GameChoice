@@ -11,6 +11,7 @@ import ru.coursework.gameselector.entity.selection.ResultItemEntity;
 import ru.coursework.gameselector.entity.selection.SelectionResultEntity;
 import ru.coursework.gameselector.mapper.MappingConfig;
 
+/** Преобразует сохранённые результаты в сводки истории и подробные позиции рейтинга. */
 @Mapper(config = MappingConfig.class)
 public interface SelectionMapper {
     @Mapping(target = "scenarioId", source = "originalScenarioId")

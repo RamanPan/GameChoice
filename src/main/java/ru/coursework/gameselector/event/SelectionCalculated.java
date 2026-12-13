@@ -3,5 +3,8 @@ package ru.coursework.gameselector.event;
 import java.util.UUID;
 import ru.coursework.gameselector.enums.selection.SelectionStatus;
 
-/** Published inside the result write transaction; handled only after commit. */
+/**
+ * Сообщает о записи результата подбора в текущей транзакции. Обработчик журналирует событие после фиксации
+ * изменений.
+ */
 public record SelectionCalculated(UUID resultId, SelectionStatus status, int rankedCount) {}

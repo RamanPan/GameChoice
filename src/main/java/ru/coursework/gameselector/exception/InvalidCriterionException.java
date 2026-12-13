@@ -2,6 +2,7 @@ package ru.coursework.gameselector.exception;
 
 import java.util.Map;
 
+/** Содержит ошибки отдельных полей цели для последующей привязки к критерию сценария. */
 public class InvalidCriterionException extends IllegalArgumentException {
     private final Map<String, String> fieldErrors;
 

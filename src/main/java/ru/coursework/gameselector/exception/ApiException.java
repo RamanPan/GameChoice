@@ -3,6 +3,7 @@ package ru.coursework.gameselector.exception;
 import java.util.Map;
 import org.springframework.http.HttpStatus;
 
+/** Передаёт HTTP-статус, код ошибки и сведения для формирования ответа клиенту. */
 public class ApiException extends RuntimeException {
     private final HttpStatus status;
     private final String errorCode;

@@ -1,5 +1,6 @@
 package ru.coursework.gameselector.enums.scenario;
 
+/** Связывает каждый критерий подбора с допустимым типом цели. */
 public enum CriterionCode {
     PRICE_RUB(GoalType.UPPER),
     PLAYER_RATING(GoalType.LOWER),

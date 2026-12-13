@@ -4,7 +4,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
-/** Display labels are independent of the codes stored in games and result snapshots. */
+/** Сопоставляет кодам из каталога и снимков результатов подписи для интерфейса. */
 public final class CatalogLabels {
     public static final List<String> VISIBLE_LANGUAGES = List.of("ru", "en", "es", "ja", "zh", "pl");
     private static final Map<String, String> LANGUAGES =

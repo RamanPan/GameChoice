@@ -5,7 +5,7 @@ import jakarta.persistence.Embeddable;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 
-/** Explicit aggregate audit: child-only changes must dirty/version the scenario root. */
+/** Отмечает изменения сценария, чтобы правка дочерних записей также приводила к обновлению версии сценария. */
 @Embeddable
 public class ScenarioAuditMetadata {
     @Column(name = "created_at", nullable = false, updatable = false)

@@ -8,6 +8,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import ru.coursework.gameselector.entity.profile.UserProfileEntity;
 
+/** Загружает профиль по идентификатору пользователя вместе с предпочтительными жанрами. */
 public interface UserProfileRepository extends JpaRepository<UserProfileEntity, UUID> {
 
     @EntityGraph(attributePaths = "preferredGenres")

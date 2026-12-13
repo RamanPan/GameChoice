@@ -24,6 +24,7 @@ import ru.coursework.gameselector.model.catalog.CatalogSort;
 import ru.coursework.gameselector.repository.catalog.GameRepository;
 import ru.coursework.gameselector.repository.specification.GameSpecifications;
 
+/** Выполняет поиск по каталогу и загружает подробные сведения об игре. */
 @Service
 @Validated
 @PreAuthorize("permitAll()")
@@ -39,6 +40,13 @@ public class CatalogReadService {
         this.genreMapper = genreMapper;
     }
 
+    /**
+     * Находит страницу игр по фильтрам и сортировке запроса. Для найденных идентификаторов отдельно
+     * загружает жанры и платформы всей страницы, избегая запросов для каждой карточки.
+     *
+     * @param query параметры поиска, сортировки и разбиения на страницы
+     * @return карточки игр и сведения о числе результатов и страниц
+     */
     public CatalogPageResponse search(@NotNull CatalogQuery query) {
         // Criteria owns allowlisted ordering. Pageable is intentionally unsorted.
         var page = games.findAll(GameSpecifications.matching(query), PageRequest.of(query.page(), query.size()));

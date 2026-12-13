@@ -11,6 +11,7 @@ import org.springframework.data.repository.query.Param;
 import ru.coursework.gameselector.entity.scenario.SelectionScenarioEntity;
 import ru.coursework.gameselector.repository.projection.scenario.ScenarioActiveCount;
 
+/** Выполняет выборку сценариев владельца и подсчёт их активных критериев. */
 public interface SelectionScenarioRepository extends JpaRepository<SelectionScenarioEntity, UUID> {
     @Query(
             "select s.id as scenarioId, count(c) as activeCount "

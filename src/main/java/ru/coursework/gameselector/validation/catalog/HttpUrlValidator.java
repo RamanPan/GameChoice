@@ -6,6 +6,7 @@ import java.net.URI;
 import java.util.Locale;
 import java.util.Set;
 
+/** Проверяет адреса по правилам аннотации {@link HttpUrl}. */
 public class HttpUrlValidator implements ConstraintValidator<HttpUrl, String> {
     @Override
     public boolean isValid(String value, ConstraintValidatorContext context) {

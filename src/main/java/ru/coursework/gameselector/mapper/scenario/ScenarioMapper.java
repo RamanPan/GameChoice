@@ -13,6 +13,7 @@ import ru.coursework.gameselector.entity.scenario.SelectionScenarioEntity;
 import ru.coursework.gameselector.mapper.MappingConfig;
 import ru.coursework.gameselector.model.scenario.CriterionGoal;
 
+/** Преобразует настройки сценария между запросами, сущностями и представлениями для клиента. */
 @Mapper(config = MappingConfig.class)
 public interface ScenarioMapper {
     @Mapping(target = "target", source = "targetValue")

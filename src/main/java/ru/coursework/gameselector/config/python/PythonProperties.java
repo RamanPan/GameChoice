@@ -4,6 +4,10 @@ import java.nio.file.*;
 import java.time.Duration;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
+/**
+ * Задаёт команду запуска Python, время ожидания и ограничения на число процессов и размер передаваемых
+ * данных.
+ */
 @ConfigurationProperties("app.python")
 public record PythonProperties(
         String executable,

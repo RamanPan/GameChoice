@@ -4,7 +4,7 @@ import java.util.Arrays;
 import java.util.Locale;
 import java.util.Set;
 
-/** Supported catalog codes. Persistent genres are maintained separately. */
+/** Перечисляет допустимые коды характеристик игр. Жанры хранятся отдельно в базе данных. */
 public final class CatalogReferenceValues {
     public static final Set<String> LANGUAGES = Set.copyOf(Arrays.asList(Locale.getISOLanguages()));
     public static final Set<String> PLATFORMS =

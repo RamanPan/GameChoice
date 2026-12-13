@@ -8,6 +8,7 @@ import java.util.Set;
 import ru.coursework.gameselector.dto.scenario.ScenarioFilters;
 import ru.coursework.gameselector.json.catalog.CatalogLongDeserializer;
 
+/** Задаёт имя, критерии, предпочтительные жанры и фильтры нового сценария. */
 public record ScenarioCreateRequest(
         @NotBlank @Size(max = 200) String name,
         @Size(max = 8) List<@NotNull @Valid ScenarioCriterionRequest> criteria,

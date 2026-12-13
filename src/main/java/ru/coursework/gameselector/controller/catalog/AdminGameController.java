@@ -16,6 +16,7 @@ import ru.coursework.gameselector.dto.request.catalog.GameUpdateRequest;
 import ru.coursework.gameselector.dto.response.catalog.GameResponse;
 import ru.coursework.gameselector.service.catalog.GameAdminService;
 
+/** Принимает административные REST-запросы для управления карточками игр. */
 @RestController
 @RequestMapping("/api/v1/admin/games")
 public class AdminGameController {

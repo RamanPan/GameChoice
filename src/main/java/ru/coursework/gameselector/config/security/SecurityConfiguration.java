@@ -35,6 +35,7 @@ import ru.coursework.gameselector.security.jwt.CookieTokenResolver;
 import ru.coursework.gameselector.security.jwt.JwtCookies;
 import ru.coursework.gameselector.security.jwt.JwtTokenService;
 
+/** Настраивает отдельные цепочки фильтров безопасности для REST API и браузерных страниц. */
 @Configuration(proxyBeanMethods = false)
 @EnableMethodSecurity
 public class SecurityConfiguration {

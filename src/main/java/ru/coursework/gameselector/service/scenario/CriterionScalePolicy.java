@@ -4,7 +4,7 @@ import java.math.BigDecimal;
 import ru.coursework.gameselector.model.scenario.CriterionGoal;
 import ru.coursework.gameselector.validation.scenario.CriterionRules;
 
-/** Scales are positive and depend exclusively on this scenario's goal, never candidates. */
+/** Определяет положительный масштаб нормирования по цели сценария. Состав каталога на масштаб не влияет. */
 public final class CriterionScalePolicy {
     private final CriterionRules rules;
 
@@ -12,6 +12,14 @@ public final class CriterionScalePolicy {
         this.rules = rules;
     }
 
+    /**
+     * Определяет делитель для нормирования отклонения. Для цены и диска использует заданный лимит, для
+     * рейтингов и жанров — 100, для сложности — 4, для года выпуска — 10. Для длительности берёт ширину
+     * интервала, но не менее одного часа, в том числе при совпадении границ.
+     *
+     * @param goal цель в исходных единицах критерия
+     * @return положительный масштаб, общий для всех игр сценария
+     */
     public BigDecimal scale(CriterionGoal goal) {
         rules.validate(goal);
         return switch (goal.code()) {

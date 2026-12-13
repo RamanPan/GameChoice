@@ -6,6 +6,7 @@ import com.fasterxml.jackson.databind.DeserializationContext;
 import com.fasterxml.jackson.databind.JsonDeserializer;
 import java.io.IOException;
 
+/** Читает целые числа типа {@code Long} из JSON по правилам каталога. */
 public class CatalogLongDeserializer extends JsonDeserializer<Long> {
     @Override
     public Long deserialize(JsonParser parser, DeserializationContext context) throws IOException {

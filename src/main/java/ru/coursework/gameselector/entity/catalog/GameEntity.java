@@ -21,6 +21,7 @@ import org.hibernate.annotations.BatchSize;
 import ru.coursework.gameselector.entity.base.LongEntity;
 import ru.coursework.gameselector.entity.embedded.AuditMetadata;
 
+/** Объединяет характеристики игры, жанры, платформы, языки и режимы для поиска и подбора. */
 @Entity
 @Table(name = "games")
 public class GameEntity extends LongEntity {

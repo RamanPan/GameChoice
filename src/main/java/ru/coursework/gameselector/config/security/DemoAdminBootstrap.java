@@ -16,7 +16,10 @@ import ru.coursework.gameselector.repository.auth.RoleRepository;
 import ru.coursework.gameselector.repository.auth.UserRepository;
 import ru.coursework.gameselector.service.auth.NewAccountProfile;
 
-/** Opt-in local demo bootstrap; never grants privileges to an existing account. */
+/**
+ * При явном включении создаёт локального демонстрационного администратора, сохраняя права существующих
+ * пользователей.
+ */
 @Component
 @Profile("demo")
 public class DemoAdminBootstrap implements ApplicationRunner {

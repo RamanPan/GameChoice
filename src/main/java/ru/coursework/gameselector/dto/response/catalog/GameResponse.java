@@ -5,6 +5,7 @@ import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.List;
 
+/** Передаёт подробные характеристики игры для просмотра и подготовки расчёта. */
 public record GameResponse(
         Long id,
         long version,

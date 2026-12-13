@@ -9,6 +9,7 @@ import ru.coursework.gameselector.entity.catalog.GenreEntity;
 import ru.coursework.gameselector.entity.profile.UserProfileEntity;
 import ru.coursework.gameselector.mapper.MappingConfig;
 
+/** Подготавливает данные профиля и предпочтений для ответа клиенту. */
 @Mapper(config = MappingConfig.class)
 public interface ProfileMapper {
     @Mapping(target = "userId", source = "profile.id")

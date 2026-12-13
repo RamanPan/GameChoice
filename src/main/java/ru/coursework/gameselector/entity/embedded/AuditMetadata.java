@@ -6,6 +6,7 @@ import java.time.Instant;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
+/** Содержит общие временные отметки для отслеживания изменений сущности. */
 @Embeddable
 public class AuditMetadata {
 

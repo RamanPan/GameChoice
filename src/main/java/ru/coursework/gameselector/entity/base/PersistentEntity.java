@@ -2,6 +2,7 @@ package ru.coursework.gameselector.entity.base;
 
 import org.hibernate.proxy.HibernateProxy;
 
+/** Сравнивает сущности по типу и присвоенному идентификатору с учётом прокси Hibernate. */
 public abstract class PersistentEntity<ID> {
 
     public abstract ID getId();

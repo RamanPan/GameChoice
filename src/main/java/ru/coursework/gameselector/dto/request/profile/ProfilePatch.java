@@ -9,7 +9,10 @@ import jakarta.validation.constraints.Size;
 import java.util.Set;
 import ru.coursework.gameselector.dto.profile.ComputerCharacteristics;
 
-/** Missing fields are unchanged. Explicit null is rejected; a provided collection replaces the old set. */
+/**
+ * Описывает частичное обновление профиля. Пропущенные поля сохраняются, явный {@code null} запрещён,
+ * переданные коллекции заменяют прежние целиком.
+ */
 public class ProfilePatch {
     @Size(min = 1, max = 100)
     private String displayName;

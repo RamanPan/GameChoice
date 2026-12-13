@@ -16,6 +16,7 @@ import ru.coursework.gameselector.model.catalog.CatalogQuery;
 import ru.coursework.gameselector.model.catalog.CatalogReferenceValues;
 import ru.coursework.gameselector.model.catalog.CatalogSort;
 
+/** Преобразует параметры HTTP-запроса в условия поиска и сортировки каталога. */
 @Component
 public class CatalogQueryParser {
     private static final Set<String> PARAMETERS =

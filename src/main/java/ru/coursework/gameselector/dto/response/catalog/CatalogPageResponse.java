@@ -2,6 +2,7 @@ package ru.coursework.gameselector.dto.response.catalog;
 
 import java.util.List;
 
+/** Описывает найденные игры, применённую сортировку и границы текущей страницы. */
 public record CatalogPageResponse(
         List<GameCardResponse> content,
         int page,

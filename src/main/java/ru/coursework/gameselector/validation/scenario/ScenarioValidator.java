@@ -12,6 +12,7 @@ import ru.coursework.gameselector.model.catalog.CatalogReferenceValues;
 import ru.coursework.gameselector.model.scenario.CriterionGoal;
 import ru.coursework.gameselector.repository.catalog.GenreRepository;
 
+/** Проверяет согласованность целей, жанров и фильтров при сохранении сценария и перед расчётом. */
 @Component
 public class ScenarioValidator {
     public static final int MINIMUM_ACTIVE = 6;
@@ -23,6 +24,16 @@ public class ScenarioValidator {
         this.genres = genres;
     }
 
+    /**
+     * Проверяет уникальность критериев, допустимость целей и наличие жанров в справочнике. Активная цель
+     * {@code GENRE_MATCH} требует хотя бы одного предпочтительного жанра.
+     *
+     * @param goals все заданные цели, включая отключённые
+     * @param preferred идентификаторы предпочтительных жанров
+     * @param filters ограничения отбора игр
+     * @param forCalculation при {@code true} дополнительно требует минимум шесть активных целей
+     * @return ошибки по путям полей или пустая карта при успешной проверке
+     */
     public Map<String, String> issues(
             List<CriterionGoal> goals, Set<Long> preferred, ScenarioFilters filters, boolean forCalculation) {
         Map<String, String> errors = new TreeMap<>();

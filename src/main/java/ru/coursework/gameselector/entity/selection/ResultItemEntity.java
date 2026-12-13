@@ -15,6 +15,7 @@ import org.hibernate.type.SqlTypes;
 import ru.coursework.gameselector.entity.base.LongEntity;
 import ru.coursework.gameselector.entity.catalog.GameEntity;
 
+/** Фиксирует место игры, её характеристики на момент расчёта и отклонения от целей. */
 @Entity
 @Table(name = "result_items")
 @Immutable

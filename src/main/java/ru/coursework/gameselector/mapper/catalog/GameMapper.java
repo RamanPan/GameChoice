@@ -15,6 +15,7 @@ import ru.coursework.gameselector.entity.catalog.GameEntity;
 import ru.coursework.gameselector.entity.catalog.GenreEntity;
 import ru.coursework.gameselector.mapper.MappingConfig;
 
+/** Заполняет поля сущности игры и формирует краткие и подробные представления каталога. */
 @Mapper(config = MappingConfig.class, uses = GenreMapper.class)
 public abstract class GameMapper {
     @Mapping(target = "createdAt", source = "audit.createdAt")

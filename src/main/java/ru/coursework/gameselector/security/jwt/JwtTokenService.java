@@ -14,6 +14,7 @@ import ru.coursework.gameselector.config.security.JwtProperties;
 import ru.coursework.gameselector.dto.response.auth.TokenResponse;
 import ru.coursework.gameselector.security.account.AccountPrincipal;
 
+/** Выпускает JWT с данными аутентифицированного пользователя и сроком действия. */
 @Component
 public class JwtTokenService {
     private final JwtEncoder encoder;

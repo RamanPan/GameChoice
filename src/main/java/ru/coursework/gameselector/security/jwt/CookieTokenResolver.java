@@ -7,6 +7,7 @@ import org.springframework.security.oauth2.server.resource.web.BearerTokenResolv
 import org.springframework.security.web.servlet.util.matcher.PathPatternRequestMatcher;
 import org.springframework.security.web.util.matcher.RequestMatcher;
 
+/** Извлекает JWT из cookie браузера и пропускает запрос к странице входа. */
 public class CookieTokenResolver implements BearerTokenResolver {
     private static final RequestMatcher LOGIN = PathPatternRequestMatcher.withDefaults().matcher("/login");
     private final String name;

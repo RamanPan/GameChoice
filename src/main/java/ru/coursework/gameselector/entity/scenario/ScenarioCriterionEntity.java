@@ -17,6 +17,7 @@ import ru.coursework.gameselector.entity.converter.GoalTypeConverter;
 import ru.coursework.gameselector.enums.scenario.CriterionCode;
 import ru.coursework.gameselector.enums.scenario.GoalType;
 
+/** Хранит настройки одного критерия сценария, включая вес и признак участия в расчёте. */
 @Entity
 @Table(name = "scenario_criteria")
 public class ScenarioCriterionEntity extends LongEntity {

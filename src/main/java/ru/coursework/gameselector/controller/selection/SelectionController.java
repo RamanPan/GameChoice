@@ -11,9 +11,11 @@ import ru.coursework.gameselector.dto.response.selection.SelectionResponse;
 import ru.coursework.gameselector.security.web.CurrentUserId;
 import ru.coursework.gameselector.service.selection.SelectionService;
 
+/** Принимает REST-запросы на запуск подбора, получение результата и просмотр истории владельца. */
 @RestController
 @RequestMapping("/api/v1/selections")
 public class SelectionController {
+    /** Указывает сценарий текущего пользователя, по которому нужно запустить подбор. */
     public record CreateRequest(@NotNull UUID scenarioId) {}
 
     private final SelectionService service;
@@ -22,6 +24,14 @@ public class SelectionController {
         this.service = service;
     }
 
+    /**
+     * Запускает подбор для текущего пользователя и указывает адрес сохранённого результата в заголовке
+     * {@code Location}.
+     *
+     * @param owner идентификатор из контекста аутентификации
+     * @param request ссылка на сценарий подбора
+     * @return ответ HTTP 201 с результатом расчёта
+     */
     @PostMapping
     ResponseEntity<SelectionResponse> create(@CurrentUserId UUID owner, @Valid @RequestBody CreateRequest request) {
         var result = service.create(owner, request.scenarioId());

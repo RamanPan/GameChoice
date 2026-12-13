@@ -6,6 +6,7 @@ import java.time.Instant;
 import java.util.*;
 import ru.coursework.gameselector.enums.selection.SelectionStatus;
 
+/** Содержит сохранённый результат подбора с рейтингом, снимком условий и статистикой исключения игр. */
 public record SelectionResponse(
         UUID id,
         UUID scenarioId,
@@ -18,6 +19,7 @@ public record SelectionResponse(
         JsonNode exclusions,
         JsonNode snapshot,
         List<Alternative> ranking) {
+    /** Представляет место игры в рейтинге и критерии с максимальным взвешенным отклонением. */
     public record Alternative(
             int rank,
             long gameId,

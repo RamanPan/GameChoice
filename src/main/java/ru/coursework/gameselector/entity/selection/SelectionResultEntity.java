@@ -27,6 +27,7 @@ import ru.coursework.gameselector.entity.catalog.GameEntity;
 import ru.coursework.gameselector.entity.scenario.SelectionScenarioEntity;
 import ru.coursework.gameselector.enums.selection.SelectionStatus;
 
+/** Хранит итог расчёта, снимок входных данных, причины исключения игр и позиции рейтинга. */
 @Entity
 @Table(name = "selection_results")
 @Immutable

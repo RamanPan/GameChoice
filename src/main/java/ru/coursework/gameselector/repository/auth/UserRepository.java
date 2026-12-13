@@ -6,6 +6,7 @@ import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 import ru.coursework.gameselector.entity.auth.UserEntity;
 
+/** Находит учётные записи по нормализованному адресу электронной почты. */
 public interface UserRepository extends JpaRepository<UserEntity, UUID> {
 
     @EntityGraph(attributePaths = "roles")

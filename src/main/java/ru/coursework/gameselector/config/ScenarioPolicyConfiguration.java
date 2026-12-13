@@ -6,6 +6,7 @@ import org.springframework.context.annotation.Configuration;
 import ru.coursework.gameselector.service.scenario.CriterionScalePolicy;
 import ru.coursework.gameselector.validation.scenario.CriterionRules;
 
+/** Создаёт компоненты проверки целей и выбора масштабов нормирования. */
 @Configuration(proxyBeanMethods = false)
 class ScenarioPolicyConfiguration {
     @Bean

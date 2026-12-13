@@ -9,6 +9,7 @@ import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 import ru.coursework.gameselector.enums.auth.RoleCode;
 
+/** Представляет учётную запись и полномочия пользователя в Spring Security. */
 public class AccountPrincipal implements UserDetails, CredentialsContainer {
     private final UUID id;
     private final String email;

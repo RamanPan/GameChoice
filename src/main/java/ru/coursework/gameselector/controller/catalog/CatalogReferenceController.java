@@ -8,6 +8,7 @@ import ru.coursework.gameselector.dto.response.catalog.GenreResponse;
 import ru.coursework.gameselector.dto.response.catalog.ReferenceValue;
 import ru.coursework.gameselector.service.catalog.CatalogReferenceService;
 
+/** Возвращает справочники для выбора жанров и характеристик игр через REST API. */
 @RestController
 @RequestMapping("/api/v1/reference")
 public class CatalogReferenceController {

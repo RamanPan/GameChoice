@@ -21,6 +21,7 @@ import ru.coursework.gameselector.service.catalog.CatalogReferenceService;
 import ru.coursework.gameselector.service.catalog.GameAdminService;
 import ru.coursework.gameselector.service.catalog.GenreAdminService;
 
+/** Обрабатывает браузерные формы управления каталогом для администратора. */
 @Controller
 @RequestMapping("/admin")
 public class AdminCatalogPages {

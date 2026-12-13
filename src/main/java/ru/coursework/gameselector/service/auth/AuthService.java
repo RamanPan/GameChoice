@@ -21,6 +21,7 @@ import ru.coursework.gameselector.repository.auth.UserRepository;
 import ru.coursework.gameselector.security.account.AccountPrincipal;
 import ru.coursework.gameselector.security.jwt.JwtTokenService;
 
+/** Регистрирует пользователей и выдаёт токены после проверки учётных данных. */
 @Service
 @RequiredArgsConstructor
 public class AuthService {
@@ -32,6 +33,16 @@ public class AuthService {
     private final AuthenticationManager authentication;
     private final JwtTokenService tokens;
 
+    /**
+     * Приводит адрес к нижнему регистру, сохраняет хеш пароля и назначает роль пользователя. Создаёт
+     * профиль в той же транзакции, что и учётную запись.
+     *
+     * @param email адрес электронной почты для входа
+     * @param password исходный пароль для хеширования
+     * @param displayName имя для отображения в профиле
+     * @return данные зарегистрированной учётной записи
+     * @throws ApiException если адрес уже зарегистрирован
+     */
     @Transactional
     public AccountResponse register(String email, String password, String displayName) {
         String normalized = email.strip().toLowerCase(Locale.ROOT);
@@ -52,6 +63,13 @@ public class AuthService {
         return accounts.response(user);
     }
 
+    /**
+     * Проверяет учётные данные через Spring Security и выпускает токен для подтверждённой учётной записи.
+     *
+     * @param email адрес электронной почты
+     * @param password пароль пользователя
+     * @return токен доступа со сроком действия
+     */
     public TokenResponse login(String email, String password) {
         var result = authentication.authenticate(UsernamePasswordAuthenticationToken.unauthenticated(email, password));
         return tokens.issue((AccountPrincipal) result.getPrincipal());

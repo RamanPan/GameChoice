@@ -18,7 +18,7 @@ import ru.coursework.gameselector.json.catalog.CatalogIntegerDeserializer;
 import ru.coursework.gameselector.json.catalog.CatalogLongDeserializer;
 import ru.coursework.gameselector.validation.catalog.HttpUrl;
 
-/** Complete writable game state shared by create and replace requests. */
+/** Объединяет полный набор редактируемых полей игры для создания и замены карточки. */
 public abstract class GameWriteRequest {
 
     @NotBlank

@@ -27,6 +27,7 @@ import ru.coursework.gameselector.entity.base.UuidEntity;
 import ru.coursework.gameselector.entity.embedded.scenario.PreferredGenreSnapshot;
 import ru.coursework.gameselector.entity.embedded.scenario.ScenarioAuditMetadata;
 
+/** Объединяет цели, фильтры и жанровые предпочтения в версионируемый сценарий одного владельца. */
 @Entity
 @Table(name = "selection_scenarios")
 public class SelectionScenarioEntity extends UuidEntity {

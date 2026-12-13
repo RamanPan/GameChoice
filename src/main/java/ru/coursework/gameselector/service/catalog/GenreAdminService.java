@@ -16,6 +16,7 @@ import ru.coursework.gameselector.exception.ApiException;
 import ru.coursework.gameselector.mapper.catalog.GenreMapper;
 import ru.coursework.gameselector.repository.catalog.GenreRepository;
 
+/** Управляет справочником жанров от имени администратора. */
 @Service
 @Validated
 @PreAuthorize("hasRole('ADMIN')")

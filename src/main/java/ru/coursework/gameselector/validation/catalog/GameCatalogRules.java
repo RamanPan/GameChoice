@@ -10,7 +10,7 @@ import ru.coursework.gameselector.dto.request.catalog.GameWriteRequest;
 import ru.coursework.gameselector.exception.ApiException;
 import ru.coursework.gameselector.model.catalog.CatalogReferenceValues;
 
-/** Cross-field catalog invariants, applied before any aggregate is changed. */
+/** Проверяет взаимосвязанные поля карточки игры до изменения данных каталога. */
 @Component
 public class GameCatalogRules {
     private final Clock clock;

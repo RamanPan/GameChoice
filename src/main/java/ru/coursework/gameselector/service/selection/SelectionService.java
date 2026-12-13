@@ -14,6 +14,10 @@ import ru.coursework.gameselector.dto.view.selection.SelectionHistoryView;
 import ru.coursework.gameselector.exception.ApiException;
 import ru.coursework.gameselector.exception.SelectionEngineException;
 
+/**
+ * Управляет подбором игр. Между чтением исходных данных и записью результата вызывает расчётный модуль вне
+ * транзакции.
+ */
 @Service
 @PreAuthorize("hasAnyRole('USER','ADMIN')")
 public class SelectionService {
@@ -27,6 +31,15 @@ public class SelectionService {
         this.engine = engine;
     }
 
+    /**
+     * Запускает подбор по снимку сценария и каталога. Если фильтрацию не прошла ни одна игра, сохраняет
+     * результат {@code NO_ALTERNATIVES} без вызова Python. При сбое модуля запись в истории не создаётся.
+     *
+     * @param owner идентификатор владельца сценария
+     * @param scenarioId идентификатор сценария для расчёта
+     * @return сохранённый результат с рейтингом и причинами исключения игр
+     * @throws ApiException если сценарий недоступен, не готов к расчёту или модуль не выдал допустимый результат
+     */
     @Transactional(propagation = Propagation.NEVER)
     public SelectionResponse create(UUID owner, UUID scenarioId) {
         var input = store.snapshot(owner, scenarioId);

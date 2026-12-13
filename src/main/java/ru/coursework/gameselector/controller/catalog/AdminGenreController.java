@@ -16,6 +16,7 @@ import ru.coursework.gameselector.dto.request.catalog.GenreUpdateRequest;
 import ru.coursework.gameselector.dto.response.catalog.GenreResponse;
 import ru.coursework.gameselector.service.catalog.GenreAdminService;
 
+/** Принимает административные REST-запросы для управления жанрами. */
 @RestController
 @RequestMapping("/api/v1/admin/genres")
 public class AdminGenreController {

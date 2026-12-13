@@ -26,6 +26,7 @@ import ru.coursework.gameselector.entity.base.PersistentEntity;
 import ru.coursework.gameselector.entity.catalog.GenreEntity;
 import ru.coursework.gameselector.entity.embedded.AuditMetadata;
 
+/** Хранит отображаемое имя, игровые предпочтения и характеристики компьютера пользователя. */
 @Entity
 @Table(name = "user_profiles")
 public class UserProfileEntity extends PersistentEntity<UUID> {

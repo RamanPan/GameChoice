@@ -4,6 +4,7 @@ import java.util.*;
 import ru.coursework.gameselector.exception.SelectionEngineException;
 import ru.coursework.gameselector.exception.SelectionEngineException.Reason;
 
+/** Сверяет ответ Python с запросом и проверяет согласованность оценок перед сохранением результата. */
 final class EngineResultValidator {
     private EngineResultValidator() {}
 
@@ -17,6 +18,15 @@ final class EngineResultValidator {
         return value != null && Double.isFinite(value) && value >= 0;
     }
 
+    /**
+     * Сверяет состав и порядок рейтинга, победителя, веса и исходные значения. Проверяет максимум и сумму
+     * по возвращённым отклонениям с допуском на погрешность суммирования. Формулу отклонения повторно не
+     * вычисляет.
+     *
+     * @param request данные, отправленные модулю
+     * @param result разобранный ответ Python
+     * @throws SelectionEngineException если ответ нарушает контракт расчёта
+     */
     static void validate(EngineRequest request, EngineResult result) {
         require(
                 result.status() != null

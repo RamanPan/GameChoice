@@ -10,6 +10,7 @@ import java.util.Objects;
 import ru.coursework.gameselector.entity.base.PersistentEntity;
 import ru.coursework.gameselector.enums.auth.RoleCode;
 
+/** Представляет роль, которую можно назначить нескольким пользователям. */
 @Entity
 @Table(name = "roles")
 public class RoleEntity extends PersistentEntity<RoleCode> {

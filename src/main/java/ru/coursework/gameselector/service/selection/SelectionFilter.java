@@ -8,13 +8,25 @@ import ru.coursework.gameselector.dto.response.catalog.GameResponse;
 import ru.coursework.gameselector.enums.scenario.CriterionCode;
 import ru.coursework.gameselector.service.scenario.PreparedScenario;
 
-/** Applies only explicit scenario filters and active goals; never reads a profile. */
+/** Отбирает игры по фильтрам и активным критериям сценария. Изменения профиля не влияют на условия отбора. */
 @Component
 public class SelectionFilter {
+    /** Перечисляет все выявленные причины исключения конкретной игры. */
     public record Exclusion(long gameId, String title, List<String> reasons) {}
 
+    /** Разделяет обработанный каталог на кандидатов для ранжирования и исключённые игры. */
     public record Evaluated(List<EngineRequest.Candidate> candidates, List<Exclusion> excluded) {}
 
+    /**
+     * Проверяет обязательные фильтры и наличие значений всех активных критериев. Для жанрового
+     * соответствия вычисляет процент предпочтительных жанров, представленных у игры. Например, совпадение
+     * двух жанров из четырёх даёт 50 процентов независимо от остальных жанров игры.
+     *
+     * @param scenario проверенные условия отбора и активные цели
+     * @param catalog игры на момент подготовки расчёта
+     * @return кандидаты с исходными значениями критериев и исключённые игры со всеми причинами отказа
+     * @throws IllegalArgumentException если включена оценка жанров без списка предпочтений
+     */
     public Evaluated evaluate(PreparedScenario scenario, List<GameResponse> catalog) {
         var candidates = new ArrayList<EngineRequest.Candidate>();
         var excluded = new ArrayList<Exclusion>();

@@ -20,6 +20,7 @@ import org.springframework.web.servlet.resource.NoResourceFoundException;
 import ru.coursework.gameselector.dto.response.ApiError;
 import ru.coursework.gameselector.exception.ApiException;
 
+/** Преобразует исключения приложения и ошибки проверки запросов в HTTP-ответы. */
 @RestControllerAdvice
 public class ApiExceptionHandler {
     private final ApiErrors errors;

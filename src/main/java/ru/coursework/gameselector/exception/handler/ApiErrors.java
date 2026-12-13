@@ -11,6 +11,7 @@ import org.springframework.http.MediaType;
 import org.springframework.stereotype.Component;
 import ru.coursework.gameselector.dto.response.ApiError;
 
+/** Формирует единое представление ошибок REST API и записывает его в HTTP-ответ. */
 @Component
 public class ApiErrors {
     private final ObjectMapper mapper;

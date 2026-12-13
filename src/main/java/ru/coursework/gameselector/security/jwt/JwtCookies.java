@@ -6,6 +6,7 @@ import org.springframework.http.ResponseCookie;
 import org.springframework.stereotype.Component;
 import ru.coursework.gameselector.config.security.JwtProperties;
 
+/** Формирует заголовки установки и удаления cookie с токеном браузерной сессии. */
 @Component
 public class JwtCookies {
     private final JwtProperties properties;

@@ -26,6 +26,7 @@ import ru.coursework.gameselector.repository.catalog.GameRepository;
 import ru.coursework.gameselector.repository.catalog.GenreRepository;
 import ru.coursework.gameselector.validation.catalog.GameCatalogRules;
 
+/** Проверяет и изменяет карточки игр, публикуя события об операциях администратора. */
 @Service
 @RequiredArgsConstructor
 @Validated
@@ -37,6 +38,13 @@ public class GameAdminService {
     private final GameCatalogRules rules;
     private final ApplicationEventPublisher events;
 
+    /**
+     * Проверяет характеристики и существование жанров до сохранения игры. После записи публикует событие о
+     * добавлении в каталог.
+     *
+     * @param request данные новой карточки
+     * @return созданная игра с присвоенным идентификатором
+     */
     @Transactional
     public GameResponse create(@NotNull @Valid GameCreateRequest request) {
         rules.validate(request);
@@ -58,6 +66,14 @@ public class GameAdminService {
         return mapper.response(required(id));
     }
 
+    /**
+     * Сверяет версию игры перед заменой характеристик, жанров, языков, платформ и режимов.
+     *
+     * @param id идентификатор игры
+     * @param request полная карточка и ожидаемая версия
+     * @return сохранённая карточка игры
+     * @throws ApiException если игра не найдена, версия устарела или настройки недопустимы
+     */
     @Transactional
     public GameResponse update(@NotNull @Positive Long id, @NotNull @Valid GameUpdateRequest request) {
         rules.validate(request);

@@ -4,6 +4,7 @@ import java.math.BigDecimal;
 import java.util.List;
 import java.util.Set;
 
+/** Объединяет условия поиска, сортировку и параметры страницы каталога. */
 public record CatalogQuery(
         String q,
         Set<Long> genreIds,
