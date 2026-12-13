@@ -46,12 +46,12 @@ public class JwtConfiguration {
         }
         if (properties.ttl() == null
                 || properties.ttl().compareTo(Duration.ofMinutes(1)) < 0
-                || properties.ttl().compareTo(Duration.ofMinutes(30)) > 0
+                || properties.ttl().compareTo(Duration.ofHours(1)) > 0
                 || properties.issuer() == null
                 || properties.issuer().isBlank()
                 || properties.audience() == null
                 || properties.audience().isBlank()) {
-            throw new IllegalStateException("JWT TTL must be 1-30 minutes; issuer and audience are required");
+            throw new IllegalStateException("JWT TTL must be 1-60 minutes; issuer and audience are required");
         }
         return new SecretKeySpec(bytes, "HmacSHA256");
     }

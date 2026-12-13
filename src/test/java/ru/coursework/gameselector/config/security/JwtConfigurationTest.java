@@ -147,7 +147,7 @@ class JwtConfigurationTest {
     private JwtProperties properties(String secret) {
         return new JwtProperties(
                 secret,
-                java.time.Duration.ofMinutes(15),
+                java.time.Duration.ofHours(1),
                 "game-selector",
                 "game-selector",
                 "game_selector_token",
@@ -161,7 +161,7 @@ class JwtConfigurationTest {
                 .audience(List.of("game-selector"))
                 .subject(UUID.randomUUID().toString())
                 .issuedAt(now.minusSeconds(1))
-                .expiresAt(now.plusSeconds(899))
+                .expiresAt(now.plusSeconds(3599))
                 .claim("roles", List.of("USER"));
     }
 }

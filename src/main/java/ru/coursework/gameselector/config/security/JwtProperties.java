@@ -8,7 +8,7 @@ import org.springframework.boot.context.properties.bind.DefaultValue;
 @ConfigurationProperties("app.jwt")
 public record JwtProperties(
         String secret,
-        @DefaultValue("15m") Duration ttl,
+        @DefaultValue("1h") Duration ttl,
         @DefaultValue("game-selector") String issuer,
         @DefaultValue("game-selector") String audience,
         @DefaultValue("game_selector_token") String cookieName,

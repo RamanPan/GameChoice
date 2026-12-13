@@ -360,7 +360,7 @@ class AuthSecurityIntegrationTest {
                                 .content(credentials(EMAIL, PASSWORD)))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.tokenType").value("Bearer"))
-                .andExpect(jsonPath("$.expiresIn").value(900))
+                .andExpect(jsonPath("$.expiresIn").value(3600))
                 .andExpect(jsonPath("$.expiresAt").exists())
                 .andExpect(header().string("Cache-Control", containsString("no-store")))
                 .andExpect(cookie().doesNotExist(COOKIE));
@@ -546,7 +546,7 @@ class AuthSecurityIntegrationTest {
         assertThat(cookie.isHttpOnly()).isTrue();
         assertThat(cookie.getSecure()).isTrue();
         assertThat(cookie.getSameSite()).isEqualTo("Lax");
-        assertThat(cookie.getMaxAge()).isEqualTo(900);
+        assertThat(cookie.getMaxAge()).isEqualTo(3600);
         assertThat(cookie.getPath()).isEqualTo("/");
         assertThat(cookie.getDomain()).isNull();
         var session = (org.springframework.mock.web.MockHttpSession) signedIn.getRequest().getSession(false);
