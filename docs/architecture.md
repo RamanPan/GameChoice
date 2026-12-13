@@ -1,5 +1,7 @@
 # Архитектурный контракт
 
+[Диаграммы последовательности основных пользовательских сценариев](sequence-diagrams.md)
+
 Статус: этапы 1–13: backend и SSR auth/profile, каталог, сценарии, результаты/сравнение/история.
 Проверки этапа14: [test-plan.md](test-plan.md), [performance.md](performance.md).
 Источник — DOCX из `docs/requirements/`, прочитанный через XML внутри архива.

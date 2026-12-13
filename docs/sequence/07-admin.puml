@@ -1,0 +1,40 @@
+@startuml
+hide footbox
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontColor #18324A
+skinparam sequenceArrowColor #225779
+skinparam sequenceArrowFontSize 14
+skinparam sequenceLifeLineBorderColor #8295A7
+skinparam sequenceParticipantBorderColor #45617A
+skinparam sequenceGroupBorderColor #8295A7
+skinparam sequenceGroupBackgroundColor #EAF0F5
+skinparam sequenceMessageAlign center
+title 07  Изменение игры администратором
+
+participant "Браузер\n**ADMIN**" as B #F1F5F9
+participant "Контроллер\n**AdminCatalogPages**" as C #DFEEFF
+participant "Сервис\n**GameAdminService**" as S #DCF5EF
+participant "Репозитории JPA\n**GenreRepository**\n**GameRepository**" as R #EDE9FE
+database "PostgreSQL" as D #EDE9FE
+
+B -> C : POST /admin/games/{id}\nGameForm с version
+C -> S : update(id, form)
+S -> S : rules.validate(request)
+S -> R : findAllById(genreIds)\nfindDetailedById(id)
+R -> D : Загрузить жанры и игру
+D --> R : Данные и текущая версия
+R --> S : Жанры и GameEntity
+alt Версия формы совпадает с версией игры
+    S -> S : replace(game, request, genres)
+    S -> R : flush()
+    R -> D : UPDATE games\nпо id и version
+    D --> R : Строка обновлена
+    R --> S : Изменения записаны
+    S --> C : GameResponse
+    C --> B : Переход на /games/{id}
+else Версия формы устарела
+    S --> C : ApiException · CONFLICT
+    C --> B : 409 · catalog/form
+end
+@enduml
