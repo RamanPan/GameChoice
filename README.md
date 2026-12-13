@@ -55,7 +55,9 @@ docker compose up -d --wait db
 
 Чтобы создать администратора, до запуска с профилем `demo` задайте `DEMO_ADMIN_EMAIL` и `DEMO_ADMIN_PASSWORD` в `.env`. Bootstrap создаёт новую учётную запись с ролями `USER` и `ADMIN` и сохраняет роль и пароль уже зарегистрированного пользователя. После создания администратора переменные можно удалить из `.env`.
 
-В демо-каталоге 27 существующих игр, в том числе Portal 2, Terraria и Hollow Knight. Числовые показатели, возрастные ограничения и характеристики ПК заданы для учебных расчётов. Такие записи помечены `is_demo=true`. У Firewatch намеренно отсутствует оценка критиков, чтобы показать исключение игры при активном критерии. [Миграция демо-каталога](src/main/resources/db/changelog/changes/007-demo-catalog.sql)
+В демо-каталоге 51 игра. К [исходным 27 играм](src/main/resources/db/changelog/changes/007-demo-catalog.sql) [добавлены 23 игры](src/main/resources/db/changelog/changes/011-demo-series.sql) из серий Grand Theft Auto, Mass Effect, Dragon Age, Persona, Call of Duty и FIFA, а также Stellar Blade. [Миграция 012](src/main/resources/db/changelog/changes/012-demo-descriptions-gta-vi.sql) заменяет шаблонные описания и добавляет Grand Theft Auto VI. Для поиска шестой части можно ввести `GTA 6` или `GTA VI`.
+
+Числовые показатели, возрастные ограничения и характеристики ПК заданы для учебных расчётов. Такие записи помечены `is_demo=true`. У Firewatch намеренно отсутствует оценка критиков, чтобы показать исключение игры при активном критерии. Для спортивных игр длительность соответствует примерному времени сезона в режиме карьеры.
 
 Для создания двух демонстрационных сценариев и проверки результатов задайте новый адрес в `DEMO_USER_EMAIL`, пароль в `DEMO_USER_PASSWORD` и запустите помощник:
 
@@ -119,7 +121,7 @@ git diff --check
 | `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD` | Имя БД, пользователь и пароль. Имя и пользователь по умолчанию — `game_selector` |
 | `POSTGRES_PORT` | Опубликованный порт PostgreSQL, по умолчанию `5432` |
 | `DB_URL`, `DB_USERNAME`, `DB_PASSWORD` | Переопределение JDBC-настроек |
-| `JWT_SECRET`, `JWT_TTL` | Обязательный ключ и срок действия токена, по умолчанию `15m` |
+| `JWT_SECRET`, `JWT_TTL` | Обязательный ключ и срок действия токена от 1 до 60 минут, по умолчанию `1h` с момента входа |
 | `JWT_COOKIE_SECURE`, `JWT_COOKIE_DOMAIN` | Флаг Secure и необязательный домен cookie. В профиле `local` Secure по умолчанию выключен |
 | `PYTHON_EXECUTABLE`, `PYTHON_SCRIPT` | Исполняемый файл и скрипт. По умолчанию `python3` и `python/selection_engine.py` |
 | `PYTHON_TIMEOUT`, `PYTHON_MAX_PROCESSES` | Тайм-аут расчёта `5s` и максимум два одновременных процесса по умолчанию |
