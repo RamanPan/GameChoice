@@ -15,12 +15,14 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import ru.coursework.gameselector.dto.form.scenario.ScenarioForm;
 import ru.coursework.gameselector.dto.request.scenario.ScenarioCreateRequest;
 import ru.coursework.gameselector.dto.request.scenario.ScenarioPatchRequest;
+import ru.coursework.gameselector.dto.response.catalog.ReferenceValue;
 import ru.coursework.gameselector.dto.response.scenario.ScenarioResponse;
 import ru.coursework.gameselector.enums.scenario.CriterionCode;
 import ru.coursework.gameselector.exception.ApiException;
 import ru.coursework.gameselector.mapper.scenario.ScenarioFormMapper;
 import ru.coursework.gameselector.security.web.CurrentUserId;
 import ru.coursework.gameselector.service.catalog.CatalogReferenceService;
+import ru.coursework.gameselector.service.profile.ProfileService;
 import ru.coursework.gameselector.service.scenario.ScenarioService;
 import ru.coursework.gameselector.service.selection.SelectionService;
 
@@ -31,6 +33,7 @@ public class ScenarioPages {
     private final ScenarioService scenarios;
     private final SelectionService selections;
     private final CatalogReferenceService refs;
+    private final ProfileService profiles;
     private final Clock clock;
     private static final Set<String> FIELDS = fields();
 
@@ -38,12 +41,14 @@ public class ScenarioPages {
             ScenarioService scenarios,
             SelectionService selections,
             CatalogReferenceService refs,
+            ProfileService profiles,
             Clock clock,
             ScenarioFormMapper forms) {
         this.forms = forms;
         this.scenarios = scenarios;
         this.selections = selections;
         this.refs = refs;
+        this.profiles = profiles;
         this.clock = clock;
     }
 
@@ -98,9 +103,15 @@ public class ScenarioPages {
         return "scenario/list";
     }
 
+    /** Подставляет предпочтения только при открытии новой формы, до правок пользователя. */
     @GetMapping("/scenarios/new")
-    String createForm(Model model) {
-        var form = new ScenarioForm();
+    String createForm(@CurrentUserId UUID owner, Model model) {
+        var form = profiles.findForPrefill(owner).map(forms::fromProfile).orElseGet(ScenarioForm::new);
+        model.addAttribute(
+                "prefilled",
+                !form.getPreferredGenreIds().isEmpty()
+                        || !form.getAllowedPlatforms().isEmpty()
+                        || !form.getAllowedLanguages().isEmpty());
         model.addAttribute("scenarioForm", form);
         options(model, null, form);
         return "scenario/form";
@@ -341,8 +352,21 @@ public class ScenarioPages {
         model.addAttribute("preferredOptions", List.copyOf(preferred.values()));
         model.addAttribute("genres", List.copyOf(available.values()));
         model.addAttribute("platforms", refs.platforms());
-        model.addAttribute("languages", refs.languages());
+        model.addAttribute("languages", languageOptions(form.getAllowedLanguages()));
         model.addAttribute("modes", refs.modes());
         model.addAttribute("ageRatings", refs.ageRatings());
+    }
+
+    /** Показывает и ранее выбранные языки, которых нет в кратком списке каталога. */
+    private List<ReferenceValue> languageOptions(Set<String> selected) {
+        var options = new LinkedHashMap<String, ReferenceValue>();
+        refs.languages().forEach(language -> options.put(language.code(), language));
+        for (String code : selected) {
+            if (code != null && !options.containsKey(code)) {
+                var name = Locale.forLanguageTag(code).getDisplayLanguage(Locale.forLanguageTag("ru"));
+                options.put(code, new ReferenceValue(code, name.isBlank() ? code : name));
+            }
+        }
+        return List.copyOf(options.values());
     }
 }

@@ -5,12 +5,14 @@ import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 import org.mapstruct.AfterMapping;
+import org.mapstruct.BeanMapping;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
 import ru.coursework.gameselector.dto.form.scenario.ScenarioForm;
 import ru.coursework.gameselector.dto.request.scenario.ScenarioCreateRequest;
 import ru.coursework.gameselector.dto.request.scenario.ScenarioCriterionRequest;
+import ru.coursework.gameselector.dto.response.profile.ProfileResponse;
 import ru.coursework.gameselector.dto.response.scenario.ScenarioResponse;
 import ru.coursework.gameselector.dto.scenario.ScenarioFilters;
 import ru.coursework.gameselector.mapper.MappingConfig;
@@ -23,6 +25,13 @@ public interface ScenarioFormMapper {
     ScenarioCreateRequest toCreateRequest(ScenarioForm form);
 
     ScenarioFilters filters(ScenarioForm form);
+
+    /** Копирует только предпочтения, сохраняя начальные настройки всех восьми критериев. */
+    @BeanMapping(ignoreByDefault = true)
+    @Mapping(target = "preferredGenreIds", source = "preferredGenreIds")
+    @Mapping(target = "allowedPlatforms", source = "preferredPlatforms")
+    @Mapping(target = "allowedLanguages", source = "preferredLanguages")
+    ScenarioForm fromProfile(ProfileResponse profile);
 
     @Mapping(target = "rows", ignore = true)
     @Mapping(target = "preferredGenreIds", source = "preferredGenres")

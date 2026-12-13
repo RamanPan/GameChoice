@@ -4,6 +4,7 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.util.HashSet;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
@@ -35,6 +36,12 @@ public class ProfileService {
     @Transactional(readOnly = true)
     public ProfileResponse get(UUID currentUserId) {
         return response(ownProfile(currentUserId));
+    }
+
+    /** Возвращает настройки для автозаполнения, если у пользователя уже есть профиль. */
+    @Transactional(readOnly = true)
+    public Optional<ProfileResponse> findForPrefill(UUID currentUserId) {
+        return profiles.findWithGenresByUserId(currentUserId).map(this::response);
     }
 
     @Transactional(readOnly = true)
