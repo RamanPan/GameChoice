@@ -101,15 +101,15 @@ $$
 
 ### Как получается жанровое соответствие
 
-Пусть $P$ — множество предпочитаемых жанров сценария, $G_j$ — множество жанров игры. Тогда при непустом $P$
+Пусть $P$ — множество предпочитаемых жанров сценария, $G_j$ — множество жанров игры. Тогда при непустых $P$ и $G_j$
 
 $$
-f_{\mathrm{genre},j}=100\cdot\frac{\lvert G_j\cap P\rvert}{\lvert P\rvert}.
+f_{\mathrm{genre},j}=100\cdot\frac{\lvert G_j\cap P\rvert}{\lvert G_j\rvert}.
 $$
 
-Если из четырёх желаемых жанров есть три, значение равно 75 %. Дополнительные жанры игры знаменатель не увеличивают. В проекте сравниваются идентификаторы жанров. Предпочитаемые жанры влияют на величину штрафа, а запрещённый жанр исключает игру.
+Если три из четырёх жанров игры входят в предпочтения, значение равно 75 %. Расширение предпочтений не уменьшает оценку. При активной цели игра без жанров исключается с причиной `MISSING_GENRE_MATCH`. В проекте сравниваются идентификаторы жанров. Предпочитаемые жанры влияют на величину штрафа, а запрещённый жанр исключает игру.
 
-В [Java, строки 50–57](../../src/main/java/ru/coursework/gameselector/service/selection/SelectionFilter.java#L50-L57) подсчитывается пересечение и выполняется деление с `MathContext.DECIMAL128`. Пустое множество при активной цели отвергает [`ScenarioValidator.issues`](../../src/main/java/ru/coursework/gameselector/validation/scenario/ScenarioValidator.java#L27-L68). В [Python, строки 74–75](../../python/selection_engine.py#L74-L75) проверяется готовое число от 0 до 100, затем применяется [LOWER](../../python/selection_engine.py#L164-L165). По одному числу Python не может проверить исходный состав жанров.
+В [Java, строки 62–72](../../src/main/java/ru/coursework/gameselector/service/selection/SelectionFilter.java#L62-L72) подсчитывается пересечение и выполняется деление с `MathContext.DECIMAL128`. Пустое множество при активной цели отвергает [`ScenarioValidator.issues`](../../src/main/java/ru/coursework/gameselector/validation/scenario/ScenarioValidator.java#L27-L68). В [Python, строки 74–75](../../python/selection_engine.py#L74-L75) проверяется готовое число от 0 до 100, затем применяется [LOWER](../../python/selection_engine.py#L164-L165). По одному числу Python не может проверить исходный состав жанров.
 
 <a id="weights"></a>
 
@@ -387,12 +387,12 @@ $$
 
 **Отличие от отчёта.** Здесь специально изменены цели, веса и предпочитаемые жанры, чтобы каждый из восьми критериев хотя бы однажды дал положительный штраф. Цены, оценки, часы, сложность, годы и диск взяты из проекта без изменений. Доля жанров пересчитана. Это пример на подмножестве каталога, поэтому общий победитель полного каталога с такими настройками может быть другим.
 
-Предпочтения — Adventure (900125) и RPG (900103). В [демонстрационных данных](../../src/main/resources/db/changelog/changes/007-demo-catalog.sql#L42-L73) Hollow Knight и Celeste имеют из этих двух жанров только Adventure, Terraria имеет оба. В [дополнении каталога](../../src/main/resources/db/changelog/changes/010-demo-taxonomy.sql#L13-L19) эти совпадения сохраняются.
+Для ручного примера примем условные наборы жанров. Пользователь выбрал Adventure и RPG. У Hollow Knight и Celeste в этом примере по два жанра, из которых совпадает только Adventure. У Terraria оба жанра совпадают. В полном каталоге у этих игр есть и другие жанры.
 
 - Hollow Knight и Celeste получают $100\cdot1/2=50$ %.
 - Terraria получает $100\cdot2/2=100$ %.
 
-[`SelectionFilter.evaluate`](../../src/main/java/ru/coursework/gameselector/service/selection/SelectionFilter.java#L50-L57) в приложении передаёт этот процент как `GENRE_MATCH`. При автономной проверке подставим его во входной JSON сами.
+[`SelectionFilter.evaluate`](../../src/main/java/ru/coursework/gameselector/service/selection/SelectionFilter.java#L62-L72) в приложении передаёт этот процент как `GENRE_MATCH`. При автономной проверке подставим его во входной JSON сами.
 
 | Игра | ID | ₽ | Игроки, % | Критики | Часы | Жанры, % | Сложность | Год | ГБ |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|

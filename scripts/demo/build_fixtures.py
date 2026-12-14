@@ -29,7 +29,7 @@ for n, (appid, title, price, player, critic, hours, difficulty, disk) in enumera
     if critic is None:
         description += ' Оценка критиков намеренно отсутствует для проверки исключения.'
     g = dict(id=900000+n, title=title, price=price, player=player, critic=critic,
-             hours=hours, difficulty=difficulty, year=year, disk=disk, genreIds=genre_ids)
+             hours=hours, difficulty=difficulty, year=year, disk=disk, genres={genres[i] for i in genre_ids})
     games.append(g)
     columns = ['id','title','description','developer','publisher','release_year','price_rub','player_rating',
                'critic_rating','critic_rating_source','critic_rating_updated_at','main_story_hours','difficulty','disk_gb',
@@ -56,7 +56,13 @@ sql += ["SELECT setval(pg_get_serial_sequence('games','id'),(SELECT max(id) FROM
         "SELECT setval(pg_get_serial_sequence('genres','id'),(SELECT max(id) FROM genres));"]
 (ROOT/'src/main/resources/db/changelog/changes/007-demo-catalog.sql').write_text('\n'.join(sql)+'\n', encoding='utf-8')
 
-# Keep 007 immutable. On a fresh database PostgreSQL assigns the next IDs in seed order.
+# Include the extra genre links from 010 in engine requests without changing seed 007.
+taxonomy = (ROOT/'src/main/resources/db/changelog/changes/010-demo-taxonomy.sql').read_text(encoding='utf-8')
+by_id = {game['id']: game for game in games}
+for game_id, name in re.findall(r"\((\d+), '([^']+)', '", taxonomy.split(') AS addition(game_id,name,label)')[0]):
+    by_id[int(game_id)]['genres'].add(name)
+
+# On a fresh database PostgreSQL assigns the next IDs in seed order.
 series = json.loads((ROOT/'scripts/demo/series.json').read_text(encoding='utf-8'))
 rows = []
 for position, g in enumerate(series, 1):
@@ -67,7 +73,7 @@ for position, g in enumerate(series, 1):
     fields.append(quote(g['age']))
     fields += [quote('|'.join(g[key])) for key in ('genres', 'platforms', 'languages', 'modes')]
     rows.append('    (' + ', '.join(fields) + ')')
-    games.append(dict(g, id=900001 + len(games), genreIds={25} if 'Adventure' in g['genres'] else set()))
+    games.append(dict(g, id=900001 + len(games), genres=set(g['genres'])))
 
 template = (ROOT/'scripts/demo/series.sql.in').read_text(encoding='utf-8')
 (ROOT/'src/main/resources/db/changelog/changes/011-demo-series.sql').write_text(
@@ -75,12 +81,18 @@ template = (ROOT/'scripts/demo/series.sql.in').read_text(encoding='utf-8')
 
 # GTA VI is seeded separately in 012 because it has no Steam app ID.
 games.append(dict(id=900051, price=5990, player=94, critic=96, hours=45,
-                  difficulty=3, year=2026, disk=150, genreIds={25}))
+                  difficulty=3, year=2026, disk=150, genres={'Action', 'Adventure', 'Open World'}))
+preferred = {25}
+preferred_names = {genres[i] for i in preferred}
+
+def genre_match(game):
+    return 100 * len(game['genres'] & preferred_names) / len(game['genres'])
+
 base = json.loads((ROOT/'python/examples/selection_request.json').read_text(encoding='utf-8'))
 base['excludedCount'] = 1
 base['candidates'] = [dict(gameId=g['id'], values=dict(zip(
     ['PRICE_RUB','PLAYER_RATING','CRITIC_RATING','MAIN_STORY_HOURS','GENRE_MATCH','DIFFICULTY','RELEASE_YEAR','DISK_GB'],
-    [g['price'],g['player'],g['critic'],g['hours'],100 if 25 in g['genreIds'] else 0,g['difficulty'],g['year'],g['disk']])))
+    [g['price'],g['player'],g['critic'],g['hours'],genre_match(g),g['difficulty'],g['year'],g['disk']])))
     for g in games if g['critic'] is not None]
 base['criterionGoals'][3].update(min=20, max=60, scale=40)
 base['criterionGoals'][4]['target'] = 100
@@ -93,6 +105,6 @@ for name, weight in [('balanced', 1), ('budget', 5)]:
     (destination/f'{name}-engine.json').write_text(json.dumps(request, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
     criteria = [{k: v for k, v in goal.items() if k != 'scale'} | {'enabled': True}
                 for goal in request['criterionGoals']]
-    scenario = dict(name=f'Demo {name}', criteria=criteria, preferredGenreIds=[900125], filters={})
+    scenario = dict(name=f'Demo {name}', criteria=criteria, preferredGenreIds=[900100+i for i in sorted(preferred)], filters={})
     (destination/f'{name}-scenario.json').write_text(json.dumps(scenario, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
 print(f"Generated {len(games)} games, {len(base['candidates'])} complete candidates, 2 engine + 2 API fixtures")

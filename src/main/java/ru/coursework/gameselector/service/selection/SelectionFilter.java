@@ -19,8 +19,8 @@ public class SelectionFilter {
 
     /**
      * Проверяет обязательные фильтры и наличие значений всех активных критериев. Для жанрового
-     * соответствия вычисляет процент предпочтительных жанров, представленных у игры. Например, совпадение
-     * двух жанров из четырёх даёт 50 процентов независимо от остальных жанров игры.
+     * соответствия вычисляет долю жанров игры, выбранных пользователем. Если жанры игры
+     * неизвестны, значение критерия отсутствует.
      *
      * @param scenario проверенные условия отбора и активные цели
      * @param catalog игры на момент подготовки расчёта
@@ -63,9 +63,12 @@ public class SelectionFilter {
                                 if (preferred.isEmpty()) {
                                     throw new IllegalArgumentException("Genre preferences required");
                                 }
-                                long count = preferred.stream().filter(genres::contains).count();
+                                if (genres.isEmpty()) {
+                                    yield null;
+                                }
+                                long count = genres.stream().filter(preferred::contains).count();
                                 yield BigDecimal.valueOf(count * 100)
-                                        .divide(BigDecimal.valueOf(preferred.size()), MathContext.DECIMAL128);
+                                        .divide(BigDecimal.valueOf(genres.size()), MathContext.DECIMAL128);
                             }
                         };
                 if (value == null) {

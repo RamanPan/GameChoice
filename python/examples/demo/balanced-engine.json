@@ -68,7 +68,7 @@
         "PLAYER_RATING": 98,
         "CRITIC_RATING": 95,
         "MAIN_STORY_HOURS": 8,
-        "GENRE_MATCH": 100,
+        "GENRE_MATCH": 25.0,
         "DIFFICULTY": 2,
         "RELEASE_YEAR": 2011,
         "DISK_GB": 8
@@ -81,7 +81,7 @@
         "PLAYER_RATING": 98,
         "CRITIC_RATING": 89,
         "MAIN_STORY_HOURS": 50,
-        "GENRE_MATCH": 0,
+        "GENRE_MATCH": 0.0,
         "DIFFICULTY": 2,
         "RELEASE_YEAR": 2016,
         "DISK_GB": 1
@@ -94,7 +94,7 @@
         "PLAYER_RATING": 96,
         "CRITIC_RATING": 93,
         "MAIN_STORY_HOURS": 50,
-        "GENRE_MATCH": 0,
+        "GENRE_MATCH": 0.0,
         "DIFFICULTY": 3,
         "RELEASE_YEAR": 2015,
         "DISK_GB": 50
@@ -107,7 +107,7 @@
         "PLAYER_RATING": 97,
         "CRITIC_RATING": 83,
         "MAIN_STORY_HOURS": 50,
-        "GENRE_MATCH": 100,
+        "GENRE_MATCH": 14.285714285714286,
         "DIFFICULTY": 3,
         "RELEASE_YEAR": 2011,
         "DISK_GB": 1
@@ -120,7 +120,7 @@
         "PLAYER_RATING": 97,
         "CRITIC_RATING": 87,
         "MAIN_STORY_HOURS": 27,
-        "GENRE_MATCH": 100,
+        "GENRE_MATCH": 16.666666666666668,
         "DIFFICULTY": 4,
         "RELEASE_YEAR": 2017,
         "DISK_GB": 9
@@ -133,7 +133,7 @@
         "PLAYER_RATING": 97,
         "CRITIC_RATING": 92,
         "MAIN_STORY_HOURS": 8,
-        "GENRE_MATCH": 100,
+        "GENRE_MATCH": 25.0,
         "DIFFICULTY": 5,
         "RELEASE_YEAR": 2018,
         "DISK_GB": 2
@@ -146,7 +146,7 @@
         "PLAYER_RATING": 98,
         "CRITIC_RATING": 93,
         "MAIN_STORY_HOURS": 22,
-        "GENRE_MATCH": 0,
+        "GENRE_MATCH": 0.0,
         "DIFFICULTY": 4,
         "RELEASE_YEAR": 2020,
         "DISK_GB": 15
@@ -159,7 +159,7 @@
         "PLAYER_RATING": 97,
         "CRITIC_RATING": 89,
         "MAIN_STORY_HOURS": 15,
-        "GENRE_MATCH": 100,
+        "GENRE_MATCH": 16.666666666666668,
         "DIFFICULTY": 4,
         "RELEASE_YEAR": 2018,
         "DISK_GB": 2
@@ -172,7 +172,7 @@
         "PLAYER_RATING": 97,
         "CRITIC_RATING": 89,
         "MAIN_STORY_HOURS": 12,
-        "GENRE_MATCH": 0,
+        "GENRE_MATCH": 0.0,
         "DIFFICULTY": 4,
         "RELEASE_YEAR": 2019,
         "DISK_GB": 1
@@ -185,7 +185,7 @@
         "PLAYER_RATING": 95,
         "CRITIC_RATING": 90,
         "MAIN_STORY_HOURS": 6,
-        "GENRE_MATCH": 0,
+        "GENRE_MATCH": 0.0,
         "DIFFICULTY": 4,
         "RELEASE_YEAR": 2018,
         "DISK_GB": 1
@@ -198,7 +198,7 @@
         "PLAYER_RATING": 95,
         "CRITIC_RATING": 84,
         "MAIN_STORY_HOURS": 12,
-        "GENRE_MATCH": 0,
+        "GENRE_MATCH": 0.0,
         "DIFFICULTY": 5,
         "RELEASE_YEAR": 2012,
         "DISK_GB": 1
@@ -211,7 +211,7 @@
         "PLAYER_RATING": 98,
         "CRITIC_RATING": 90,
         "MAIN_STORY_HOURS": 50,
-        "GENRE_MATCH": 0,
+        "GENRE_MATCH": 0.0,
         "DIFFICULTY": 4,
         "RELEASE_YEAR": 2020,
         "DISK_GB": 3
@@ -224,7 +224,7 @@
         "PLAYER_RATING": 97,
         "CRITIC_RATING": 87,
         "MAIN_STORY_HOURS": 60,
-        "GENRE_MATCH": 0,
+        "GENRE_MATCH": 0.0,
         "DIFFICULTY": 4,
         "RELEASE_YEAR": 2018,
         "DISK_GB": 1
@@ -237,7 +237,7 @@
         "PLAYER_RATING": 86,
         "CRITIC_RATING": 88,
         "MAIN_STORY_HOURS": 25,
-        "GENRE_MATCH": 0,
+        "GENRE_MATCH": 0.0,
         "DIFFICULTY": 3,
         "RELEASE_YEAR": 2016,
         "DISK_GB": 23
@@ -250,7 +250,7 @@
         "PLAYER_RATING": 90,
         "CRITIC_RATING": 91,
         "MAIN_STORY_HOURS": 60,
-        "GENRE_MATCH": 0,
+        "GENRE_MATCH": 0.0,
         "DIFFICULTY": 4,
         "RELEASE_YEAR": 2020,
         "DISK_GB": 8
@@ -263,7 +263,7 @@
         "PLAYER_RATING": 93,
         "CRITIC_RATING": 96,
         "MAIN_STORY_HOURS": 60,
-        "GENRE_MATCH": 0,
+        "GENRE_MATCH": 0.0,
         "DIFFICULTY": 5,
         "RELEASE_YEAR": 2022,
         "DISK_GB": 60
@@ -276,7 +276,7 @@
         "PLAYER_RATING": 96,
         "CRITIC_RATING": 96,
         "MAIN_STORY_HOURS": 65,
-        "GENRE_MATCH": 100,
+        "GENRE_MATCH": 16.666666666666668,
         "DIFFICULTY": 4,
         "RELEASE_YEAR": 2023,
         "DISK_GB": 150
@@ -289,7 +289,7 @@
         "PLAYER_RATING": 85,
         "CRITIC_RATING": 86,
         "MAIN_STORY_HOURS": 25,
-        "GENRE_MATCH": 0,
+        "GENRE_MATCH": 0.0,
         "DIFFICULTY": 3,
         "RELEASE_YEAR": 2020,
         "DISK_GB": 70
@@ -302,7 +302,7 @@
         "PLAYER_RATING": 94,
         "CRITIC_RATING": 81,
         "MAIN_STORY_HOURS": 30,
-        "GENRE_MATCH": 0,
+        "GENRE_MATCH": 0.0,
         "DIFFICULTY": 3,
         "RELEASE_YEAR": 2016,
         "DISK_GB": 12
@@ -315,7 +315,7 @@
         "PLAYER_RATING": 95,
         "CRITIC_RATING": 93,
         "MAIN_STORY_HOURS": 60,
-        "GENRE_MATCH": 100,
+        "GENRE_MATCH": 16.666666666666668,
         "DIFFICULTY": 4,
         "RELEASE_YEAR": 2017,
         "DISK_GB": 60
@@ -328,7 +328,7 @@
         "PLAYER_RATING": 94,
         "CRITIC_RATING": 91,
         "MAIN_STORY_HOURS": 23,
-        "GENRE_MATCH": 0,
+        "GENRE_MATCH": 0.0,
         "DIFFICULTY": 2,
         "RELEASE_YEAR": 2019,
         "DISK_GB": 20
@@ -341,7 +341,7 @@
         "PLAYER_RATING": 95,
         "CRITIC_RATING": 85,
         "MAIN_STORY_HOURS": 16,
-        "GENRE_MATCH": 100,
+        "GENRE_MATCH": 25.0,
         "DIFFICULTY": 3,
         "RELEASE_YEAR": 2020,
         "DISK_GB": 8
@@ -354,7 +354,7 @@
         "PLAYER_RATING": 96,
         "CRITIC_RATING": 87,
         "MAIN_STORY_HOURS": 30,
-        "GENRE_MATCH": 100,
+        "GENRE_MATCH": 20.0,
         "DIFFICULTY": 3,
         "RELEASE_YEAR": 2018,
         "DISK_GB": 20
@@ -367,7 +367,7 @@
         "PLAYER_RATING": 96,
         "CRITIC_RATING": 86,
         "MAIN_STORY_HOURS": 12,
-        "GENRE_MATCH": 100,
+        "GENRE_MATCH": 20.0,
         "DIFFICULTY": 3,
         "RELEASE_YEAR": 2013,
         "DISK_GB": 12
@@ -380,7 +380,7 @@
         "PLAYER_RATING": 96,
         "CRITIC_RATING": 92,
         "MAIN_STORY_HOURS": 7,
-        "GENRE_MATCH": 0,
+        "GENRE_MATCH": 0.0,
         "DIFFICULTY": 3,
         "RELEASE_YEAR": 2015,
         "DISK_GB": 1
@@ -393,7 +393,7 @@
         "PLAYER_RATING": 96,
         "CRITIC_RATING": 88,
         "MAIN_STORY_HOURS": 11,
-        "GENRE_MATCH": 0,
+        "GENRE_MATCH": 0.0,
         "DIFFICULTY": 5,
         "RELEASE_YEAR": 2017,
         "DISK_GB": 4
@@ -406,7 +406,7 @@
         "PLAYER_RATING": 72,
         "CRITIC_RATING": 69,
         "MAIN_STORY_HOURS": 16,
-        "GENRE_MATCH": 100,
+        "GENRE_MATCH": 33.333333333333336,
         "DIFFICULTY": 3,
         "RELEASE_YEAR": 2021,
         "DISK_GB": 8
@@ -419,7 +419,7 @@
         "PLAYER_RATING": 78,
         "CRITIC_RATING": 75,
         "MAIN_STORY_HOURS": 19,
-        "GENRE_MATCH": 100,
+        "GENRE_MATCH": 33.333333333333336,
         "DIFFICULTY": 3,
         "RELEASE_YEAR": 2021,
         "DISK_GB": 10
@@ -432,7 +432,7 @@
         "PLAYER_RATING": 81,
         "CRITIC_RATING": 77,
         "MAIN_STORY_HOURS": 32,
-        "GENRE_MATCH": 100,
+        "GENRE_MATCH": 33.333333333333336,
         "DIFFICULTY": 3,
         "RELEASE_YEAR": 2021,
         "DISK_GB": 27
@@ -445,7 +445,7 @@
         "PLAYER_RATING": 88,
         "CRITIC_RATING": 93,
         "MAIN_STORY_HOURS": 45,
-        "GENRE_MATCH": 100,
+        "GENRE_MATCH": 33.333333333333336,
         "DIFFICULTY": 3,
         "RELEASE_YEAR": 2020,
         "DISK_GB": 22
@@ -458,7 +458,7 @@
         "PLAYER_RATING": 89,
         "CRITIC_RATING": 96,
         "MAIN_STORY_HOURS": 32,
-        "GENRE_MATCH": 100,
+        "GENRE_MATCH": 33.333333333333336,
         "DIFFICULTY": 3,
         "RELEASE_YEAR": 2025,
         "DISK_GB": 105
@@ -471,7 +471,7 @@
         "PLAYER_RATING": 91,
         "CRITIC_RATING": 89,
         "MAIN_STORY_HOURS": 17,
-        "GENRE_MATCH": 0,
+        "GENRE_MATCH": 0.0,
         "DIFFICULTY": 3,
         "RELEASE_YEAR": 2007,
         "DISK_GB": 12
@@ -484,7 +484,7 @@
         "PLAYER_RATING": 95,
         "CRITIC_RATING": 94,
         "MAIN_STORY_HOURS": 25,
-        "GENRE_MATCH": 0,
+        "GENRE_MATCH": 0.0,
         "DIFFICULTY": 3,
         "RELEASE_YEAR": 2010,
         "DISK_GB": 15
@@ -497,7 +497,7 @@
         "PLAYER_RATING": 89,
         "CRITIC_RATING": 91,
         "MAIN_STORY_HOURS": 25,
-        "GENRE_MATCH": 0,
+        "GENRE_MATCH": 0.0,
         "DIFFICULTY": 3,
         "RELEASE_YEAR": 2012,
         "DISK_GB": 15
@@ -510,7 +510,7 @@
         "PLAYER_RATING": 75,
         "CRITIC_RATING": 72,
         "MAIN_STORY_HOURS": 28,
-        "GENRE_MATCH": 0,
+        "GENRE_MATCH": 0.0,
         "DIFFICULTY": 3,
         "RELEASE_YEAR": 2017,
         "DISK_GB": 55
@@ -523,7 +523,7 @@
         "PLAYER_RATING": 94,
         "CRITIC_RATING": 91,
         "MAIN_STORY_HOURS": 41,
-        "GENRE_MATCH": 0,
+        "GENRE_MATCH": 0.0,
         "DIFFICULTY": 4,
         "RELEASE_YEAR": 2009,
         "DISK_GB": 20
@@ -536,7 +536,7 @@
         "PLAYER_RATING": 82,
         "CRITIC_RATING": 79,
         "MAIN_STORY_HOURS": 27,
-        "GENRE_MATCH": 0,
+        "GENRE_MATCH": 0.0,
         "DIFFICULTY": 3,
         "RELEASE_YEAR": 2011,
         "DISK_GB": 10
@@ -549,7 +549,7 @@
         "PLAYER_RATING": 85,
         "CRITIC_RATING": 88,
         "MAIN_STORY_HOURS": 47,
-        "GENRE_MATCH": 0,
+        "GENRE_MATCH": 0.0,
         "DIFFICULTY": 3,
         "RELEASE_YEAR": 2014,
         "DISK_GB": 26
@@ -562,7 +562,7 @@
         "PLAYER_RATING": 74,
         "CRITIC_RATING": 82,
         "MAIN_STORY_HOURS": 36,
-        "GENRE_MATCH": 0,
+        "GENRE_MATCH": 0.0,
         "DIFFICULTY": 3,
         "RELEASE_YEAR": 2024,
         "DISK_GB": 100
@@ -575,7 +575,7 @@
         "PLAYER_RATING": 95,
         "CRITIC_RATING": 87,
         "MAIN_STORY_HOURS": 64,
-        "GENRE_MATCH": 0,
+        "GENRE_MATCH": 0.0,
         "DIFFICULTY": 3,
         "RELEASE_YEAR": 2024,
         "DISK_GB": 30
@@ -588,7 +588,7 @@
         "PLAYER_RATING": 96,
         "CRITIC_RATING": 92,
         "MAIN_STORY_HOURS": 68,
-        "GENRE_MATCH": 0,
+        "GENRE_MATCH": 0.0,
         "DIFFICULTY": 3,
         "RELEASE_YEAR": 2012,
         "DISK_GB": 14
@@ -601,7 +601,7 @@
         "PLAYER_RATING": 97,
         "CRITIC_RATING": 95,
         "MAIN_STORY_HOURS": 101,
-        "GENRE_MATCH": 0,
+        "GENRE_MATCH": 0.0,
         "DIFFICULTY": 3,
         "RELEASE_YEAR": 2019,
         "DISK_GB": 41
@@ -614,7 +614,7 @@
         "PLAYER_RATING": 93,
         "CRITIC_RATING": 94,
         "MAIN_STORY_HOURS": 7,
-        "GENRE_MATCH": 0,
+        "GENRE_MATCH": 0.0,
         "DIFFICULTY": 3,
         "RELEASE_YEAR": 2007,
         "DISK_GB": 8
@@ -627,7 +627,7 @@
         "PLAYER_RATING": 91,
         "CRITIC_RATING": 94,
         "MAIN_STORY_HOURS": 7,
-        "GENRE_MATCH": 0,
+        "GENRE_MATCH": 0.0,
         "DIFFICULTY": 3,
         "RELEASE_YEAR": 2009,
         "DISK_GB": 12
@@ -640,7 +640,7 @@
         "PLAYER_RATING": 92,
         "CRITIC_RATING": 88,
         "MAIN_STORY_HOURS": 8,
-        "GENRE_MATCH": 0,
+        "GENRE_MATCH": 0.0,
         "DIFFICULTY": 3,
         "RELEASE_YEAR": 2010,
         "DISK_GB": 12
@@ -653,7 +653,7 @@
         "PLAYER_RATING": 71,
         "CRITIC_RATING": 75,
         "MAIN_STORY_HOURS": 25,
-        "GENRE_MATCH": 0,
+        "GENRE_MATCH": 0.0,
         "DIFFICULTY": 2,
         "RELEASE_YEAR": 2020,
         "DISK_GB": 50
@@ -666,7 +666,7 @@
         "PLAYER_RATING": 76,
         "CRITIC_RATING": 78,
         "MAIN_STORY_HOURS": 30,
-        "GENRE_MATCH": 0,
+        "GENRE_MATCH": 0.0,
         "DIFFICULTY": 2,
         "RELEASE_YEAR": 2021,
         "DISK_GB": 50
@@ -679,7 +679,7 @@
         "PLAYER_RATING": 79,
         "CRITIC_RATING": 81,
         "MAIN_STORY_HOURS": 35,
-        "GENRE_MATCH": 0,
+        "GENRE_MATCH": 0.0,
         "DIFFICULTY": 2,
         "RELEASE_YEAR": 2022,
         "DISK_GB": 100
@@ -692,7 +692,7 @@
         "PLAYER_RATING": 94,
         "CRITIC_RATING": 83,
         "MAIN_STORY_HOURS": 23,
-        "GENRE_MATCH": 100,
+        "GENRE_MATCH": 33.333333333333336,
         "DIFFICULTY": 4,
         "RELEASE_YEAR": 2024,
         "DISK_GB": 75
@@ -705,7 +705,7 @@
         "PLAYER_RATING": 94,
         "CRITIC_RATING": 96,
         "MAIN_STORY_HOURS": 45,
-        "GENRE_MATCH": 100,
+        "GENRE_MATCH": 33.333333333333336,
         "DIFFICULTY": 3,
         "RELEASE_YEAR": 2026,
         "DISK_GB": 150
